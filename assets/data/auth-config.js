@@ -10,8 +10,8 @@ window.MATH_AUTH_CONFIG = {
   mode: "supabase",
   supabaseUrl: "https://gibwqnsrvbdobbreimxc.supabase.co",
   supabaseAnonKey: "sb_publishable_Nga3PaECDNg1qwazqZHU5g_gaVM5ISc",
-  // 學生輸入簡短學號（如 s101）時自動補上的虛擬網域（免去學生記長 Email 的麻煩）
-  studentEmailDomain: "mathnote.local",
+  // 學生輸入簡短學號（如 s101）時自動補上的虛擬網域（免去學生記長 Email 的麻煩，需使用合法 TLD 以通過 Supabase 驗證）
+  studentEmailDomain: "jingye-studio.com",
   // 老師管理後台呼叫的 Supabase Edge Function 名稱
   adminFunctionName: "teacher-admin"
 };
