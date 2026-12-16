@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>國中三年學習地圖｜競業私塾</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/notebook.css?v=20261211j">
+  <style>
+    .map-lane {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .lane-title {
+      font-family: var(--font-hand);
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .chain-row {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .node-card {
+      flex: 1 1 200px;
+      background: var(--surface-alt);
+      border: 2px solid var(--border-soft);
+      border-radius: 13px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: transform 0.12s ease, border-color 0.14s ease;
+    }
+    .node-card.ready {
+      background: var(--surface);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .node-card.ready:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    .node-card.planned {
+      border-style: dashed;
+      opacity: 0.72;
+    }
+    .arrow-sep {
+      display: inline-flex;
+      align-items: center;
+      font-weight: 900;
+      color: var(--ink-muted);
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap wrap-wide">
+    <div id="topbar-mount"></div>
+
+    <header class="unit-header">
+      <div class="unit-meta">
+        <span>國一打地基 → 國二攻多項式與二次方程式 → 國三整合幾何與函數</span>
+      </div>
+      <h1 class="unit-title"><span class="hl-mark">國中三年數學學習地圖</span></h1>
+    </header>
+
+    <section class="sheet">
+      <div class="sheet-head">
+        <span class="section-pill">🗺️ 四大核心能力主線</span>
+        <span class="section-sub">國中三個年級 22 個核心互動單元已全數點亮，點擊任一卡片即可直接學習！</span>
+      </div>
+      <div id="map-lanes"></div>
+    </section>
+
+    <div id="footer-mount"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="assets/data/auth-config.js?v=20261211j"></script>
+  <script src="assets/data/catalog.js?v=20261211j"></script>
+  <script src="assets/js/auth.js?v=20261211j"></script>
+  <script src="assets/js/core.js?v=20261211j"></script>
+  <script src="assets/js/tools.js?v=20261211j"></script>
+  <script>
+    (function () {
+      const TRACKS = [
+        {
+          title: "主線一｜數與計算底子（正負數 → 乘方陷阱 → 結合分配律 → 公因數倍數 → 根號加減 → 根號乘除 → 分母有理化 → 等差數列級數）",
+          ids: ["j7-neg", "j7-pow", "j7-ops", "j7-gcd", "j8-sqrt", "j8-sqrt-mul", "j8-sqrt-rat", "j8-seq"]
+        },
+        {
+          title: "主線二｜代數解題主幹（移項解方程式 → 怎麼設 x → 不等式 → 聯立消去 → 乘法公式 → 十字交乘 → 一元二次 → 二次函數配方）",
+          ids: ["j7-linear", "j7-setx", "j7-ineq", "j7-sys", "j8-poly", "j8-factor", "j8-quad", "j9-quadfunc"]
+        },
+        {
+          title: "主線三｜幾何比例、圓與三心（連比正反比 → 畢氏定理 → 相似三角形 → 圓與切線 → 外心・內心・重心）",
+          ids: ["j7-ratio", "j8-pyth", "j9-sim", "j9-circle", "j9-centers"]
+        },
+        {
+          title: "主線四｜資料統計與機率（比與比例 → 四分位數、盒狀圖與古典機率）",
+          ids: ["j7-ratio", "j9-stat"]
+        }
+      ];
+
+      function renderNode(id, progress) {
+        const u = window.MathCore.getUnitById(id);
+        if (!u) return "";
+        const visited = progress.visited && progress.visited[u.id];
+        const solved = window.MathCore.getUnitSolvedCount(u.id);
+        const badge = `<span class="stage-badge ${u.stage}">${u.grade}</span>`;
+        const hasAccess = window.MathAuth && window.MathAuth.hasSolveAccess();
+        const isLocked = u.zone === "solve" && !hasAccess;
+        const zoneTag = u.zone === "solve"
+          ? (hasAccess ? `<span class="zone-pill unlocked">🔓 解題</span>` : `<span class="zone-pill locked">🔒 會員</span>`)
+          : `<span class="zone-pill free">🆓 計算</span>`;
+        if (u.ready) {
+          return `
+            <a class="node-card ready" href="unit.html?u=${u.id}">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                <div style="display:flex;gap:5px;align-items:center;">${badge}${zoneTag}</div>
+                <span style="font-size:0.78rem;color:${isLocked ? "var(--bad)" : "var(--good)"};font-weight:800;">${isLocked ? "需登入" : (solved > 0 ? `✓ 解對 ${solved} 題` : (visited ? "已看過" : "可操作"))}</span>
+              </div>
+              <strong style="font-size:1rem;">${u.title}</strong>
+              <span style="font-size:0.82rem;color:var(--ink-soft);">${u.shortDesc.slice(0, 42)}⋯</span>
+            </a>
+          `;
+        }
+        return `
+          <div class="node-card planned">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              ${badge}
+              <span style="font-size:0.76rem;color:var(--ink-muted);">規劃中</span>
+            </div>
+            <strong style="font-size:0.96rem;">${u.title}</strong>
+            <span style="font-size:0.8rem;color:var(--ink-muted);">${u.shortDesc.slice(0, 40)}⋯</span>
+          </div>
+        `;
+      }
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        if (window.MathAuth && typeof window.MathAuth.init === "function") {
+          await window.MathAuth.init();
+        }
+        window.MathCore.renderTopbar("topbar-mount", { active: "map", backHref: "index.html", backLabel: "← 回單元目錄" });
+        window.MathCore.renderFooter("footer-mount");
+
+        const progress = window.MathCore.loadProgress();
+        document.getElementById("map-lanes").innerHTML = TRACKS.map((tr) => `
+          <div class="map-lane">
+            <h2 class="lane-title">📍 ${tr.title}</h2>
+            <div class="chain-row">
+              ${tr.ids.map((id, i) => `${renderNode(id, progress)}${i < tr.ids.length - 1 ? `<span class="arrow-sep">→</span>` : ""}`).join("")}
+            </div>
+          </div>
+        `).join("");
+      });
+    })();
+  </script>
+</body>
+</html>

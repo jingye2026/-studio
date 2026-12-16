@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>競業私塾｜專屬您的教育探險家・國中數學互動學習站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;600;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/notebook.css?v=20261211j">
+</head>
+<body>
+  <div class="wrap wrap-wide">
+    <div id="topbar-mount"></div>
+
+    <!-- 競業私塾品牌主視覺 + 三大明確入口 -->
+    <section class="sheet jy-hero">
+      <div class="jy-hero-grid">
+        <div class="jy-mascot-wrap">
+          <img class="jy-mascot-img" src="assets/img/detective-fox.png?v=20261211j" alt="競業私塾 教育探險家偵探狐狸">
+        </div>
+
+        <div>
+          <div class="jy-brand-kicker">
+            <span>五人以下小班制</span>
+            <span>｜</span>
+            <span>小六升國一精準評量</span>
+            <span>｜</span>
+            <span>國中三年數學互動站</span>
+          </div>
+
+          <h1 class="jy-brand-title">
+            <span class="jy-gold">競業</span><span class="jy-navy">私塾</span>
+          </h1>
+          <div class="jy-brand-sub">專屬您的教育探險家</div>
+          <p class="jy-brand-desc">
+            把國中數學最容易算錯的規則拆成「一眼看懂」的互動實驗室——先在<strong>免費計算核心區</strong>打穩基本功，再登入私塾學員帳號進攻<strong>解題實戰專區</strong>與會考雷區！
+          </p>
+
+          <div class="stats-row" id="home-stats" style="justify-content:flex-start;margin-top:14px;"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px;">
+            <a class="btn btn-sm" href="https://www.facebook.com/profile.php?id=61586266143871&locale=zh_TW" target="_blank" rel="noopener noreferrer"
+               style="background:var(--jy-navy);color:#fff;border-color:var(--jy-navy);">💬 臉書預約試聽評量／聯絡競業私塾 ↗</a>
+            <span id="resume-bar"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 三大超顯眼導覽路線（讓新生、家長 3 秒知道該往哪走！） -->
+      <div style="margin-top:22px;padding-top:18px;border-top:1.8px dashed var(--border-soft);">
+        <div style="font-weight:900;font-size:1rem;color:var(--jy-navy);margin-bottom:4px;">
+          🧭 第一次來到競業私塾？直接選你要去的地方：
+        </div>
+        <div class="wayfinder-grid">
+          <div class="wayfinder-card wf-calc">
+            <div class="wf-step">
+              <span style="color:var(--good);">路線 01｜免費公開</span>
+              <span class="zone-pill free">🆓 免登入</span>
+            </div>
+            <h2 class="wf-title">🧮 計算核心區（14 節）</h2>
+            <p class="wf-desc">適合所有國中生與小六升國一同學！直接練正負數、<code>-5²</code> 乘方陷阱、結合分配律、移項、根號三部曲與十字交乘。</p>
+            <button type="button" class="btn btn-primary btn-sm" id="wf-go-calc" style="align-self:flex-start;">前往免費計算區 ↓</button>
+          </div>
+
+          <div class="wayfinder-card wf-solve">
+            <div class="wf-step">
+              <span style="color:var(--jy-navy);">路線 02｜私塾學員限定</span>
+              <span class="zone-pill locked" id="wf-solve-pill">🔒 需登入</span>
+            </div>
+            <h2 class="wf-title">🔐 解題實戰專區（8 節）</h2>
+            <p class="wf-desc">競業私塾在班學員專屬！專攻「怎麼設 x 列式」、連比正反比、畢氏定理、等差數列、相似形、圓形切線、三心與機率。</p>
+            <button type="button" class="btn btn-accent btn-sm" id="wf-go-solve" style="align-self:flex-start;">進入解題實戰專區 ↓</button>
+          </div>
+
+          <div class="wayfinder-card wf-map">
+            <div class="wf-step">
+              <span style="color:var(--jy-gold);">路線 03｜全景導覽</span>
+              <span class="zone-pill" style="color:var(--jy-gold);background:var(--jy-gold-soft);">四大主線</span>
+            </div>
+            <h2 class="wf-title">🗺️ 國中三年學習地圖</h2>
+            <p class="wf-desc">不確定卡關是因為哪個先備觀念沒學好？點開學習地圖，一眼看穿國一到國三的知識銜接順序！</p>
+            <a class="btn btn-sm" href="map.html" style="align-self:flex-start;border-color:var(--jy-gold);color:var(--jy-gold);">打開學習地圖 →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 西裝老師 Q 版導引小叮嚀 -->
+      <div class="teacher-guide-bar">
+        <img class="teacher-avatar" src="assets/img/teacher-chibi.png?v=20261211j" alt="競業私塾老師小叮嚀">
+        <div style="font-size:0.92rem;">
+          <strong style="color:var(--jy-navy);">👩🏻‍🏫 老師的使用建議：</strong>
+          先在下方點選你的年級（<strong>七年級／八年級／九年級</strong>），每個單元都有「<strong>02 動手做圖解 → 04 馬上挑戰 → 05 會考與段考踩雷剖析</strong>」。
+          私塾在班同學點右上角<strong>「🔐 學員登入」</strong>輸入學號，即可立刻解鎖全部解題專區！
+        </div>
+      </div>
+    </section>
+
+    <!-- 雙版面單元目錄區 -->
+    <section class="sheet" id="catalog-section">
+      <div class="sheet-head">
+        <span class="section-pill">📚 單元選擇區</span>
+        <span class="section-sub">先切換「免費計算區」或「學員解題區」，再挑選你的年級</span>
+      </div>
+
+      <!-- 兩大版面切換卡片 -->
+      <div class="zone-switcher" id="zone-switcher">
+        <button type="button" class="zone-tab active-calc" data-zone="calc">
+          <div class="zone-tab-title">
+            <span>🧮 版面一：計算核心區</span>
+            <span class="zone-pill free">🆓 免費公開</span>
+          </div>
+          <div style="font-size:0.86rem;color:var(--ink-soft);">
+            免登入自由練習！正負數、負數乘方、結合分配律、移項去分母、不等式、聯立、乘法公式、根號三部曲、十字交乘、配方法（共 <strong id="cnt-calc">14</strong> 節）
+          </div>
+        </button>
+
+        <button type="button" class="zone-tab" data-zone="solve">
+          <div class="zone-tab-title">
+            <span>🔐 版面二：解題實戰專區</span>
+            <span class="zone-pill locked" id="solve-zone-badge">🔒 需學員登入</span>
+          </div>
+          <div style="font-size:0.86rem;color:var(--ink-soft);">
+            競業私塾學員限定！怎麼設 x 應用題、連比正反比、畢氏定理、等差數列級數、相似形、圓形切線、三角形三心、統計機率（共 <strong id="cnt-solve">8</strong> 節）
+          </div>
+        </button>
+      </div>
+
+      <!-- 清楚標示「你目前所在位置」 -->
+      <div id="where-am-i-wrap"></div>
+
+      <!-- 解題專區未登入引導橫幅 -->
+      <div id="solve-banner" style="display:none;margin-bottom:16px;"></div>
+
+      <div class="filter-bar">
+        <div class="filter-pills" id="stage-filters">
+          <button type="button" class="btn btn-sm active" data-stage="all">全部年級</button>
+          <button type="button" class="btn btn-sm" data-stage="g7">七年級（國一）</button>
+          <button type="button" class="btn btn-sm" data-stage="g8">八年級（國二）</button>
+          <button type="button" class="btn btn-sm" data-stage="g9">九年級（國三）</button>
+        </div>
+        <button type="button" class="btn btn-sm btn-soft" id="btn-show-all-zones">顯示全部 22 節（不分區）</button>
+      </div>
+
+      <div class="unit-grid" id="unit-grid"></div>
+    </section>
+
+    <div id="footer-mount"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="assets/data/auth-config.js?v=20261211j"></script>
+  <script src="assets/data/catalog.js?v=20261211j"></script>
+  <script src="assets/js/auth.js?v=20261211j"></script>
+  <script src="assets/js/core.js?v=20261211j"></script>
+  <script src="assets/js/tools.js?v=20261211j"></script>
+  <script>
+    (function () {
+      let zoneFilter = "calc"; // "calc" | "solve" | "all"
+      let stageFilter = "all";
+
+      function jumpToZone(z) {
+        zoneFilter = z;
+        renderHome();
+        const sec = document.getElementById("catalog-section");
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function renderHome() {
+        const units = window.MATH_CATALOG.units.filter((u) => u.ready);
+        const calcUnits = units.filter((u) => u.zone === "calc");
+        const solveUnits = units.filter((u) => u.zone === "solve");
+        const hasAccess = window.MathAuth && window.MathAuth.hasSolveAccess();
+        const session = window.MathAuth ? window.MathAuth.getSession() : null;
+        const progress = window.MathCore.loadProgress();
+        const visitedReady = units.filter((u) => progress.visited && progress.visited[u.id]).length;
+
+        document.getElementById("cnt-calc").textContent = calcUnits.length;
+        document.getElementById("cnt-solve").textContent = solveUnits.length;
+
+        const solveBadge = document.getElementById("solve-zone-badge");
+        const wfSolvePill = document.getElementById("wf-solve-pill");
+        if (hasAccess) {
+          const txt = session && session.role === "admin" ? "👑 老師全權限" : "🔓 學員已解鎖";
+          solveBadge.className = "zone-pill unlocked";
+          solveBadge.textContent = txt;
+          wfSolvePill.className = "zone-pill unlocked";
+          wfSolvePill.textContent = txt;
+        } else {
+          solveBadge.className = "zone-pill locked";
+          solveBadge.textContent = "🔒 需學員登入";
+          wfSolvePill.className = "zone-pill locked";
+          wfSolvePill.textContent = "🔒 需登入";
+        }
+
+        // 更新雙版面切換按鈕樣式
+        document.querySelectorAll("[data-zone]").forEach((btn) => {
+          const z = btn.getAttribute("data-zone");
+          btn.classList.remove("active-calc", "active-solve");
+          if (zoneFilter === z) {
+            btn.classList.add(z === "calc" ? "active-calc" : "active-solve");
+          }
+        });
+
+        const showAllBtn = document.getElementById("btn-show-all-zones");
+        showAllBtn.classList.toggle("active", zoneFilter === "all");
+
+        // 清楚標示「你目前所在位置」
+        const whereWrap = document.getElementById("where-am-i-wrap");
+        if (zoneFilter === "calc") {
+          whereWrap.innerHTML = `<div class="where-am-i calc">📍 目前位置：版面一・免費計算核心區（免登入，點任一卡片立即練習）</div>`;
+        } else if (zoneFilter === "solve") {
+          whereWrap.innerHTML = `<div class="where-am-i solve">📍 目前位置：版面二・競業私塾學員解題實戰專區（${hasAccess ? "已解鎖，點卡片即可進入" : "登入學員帳號即可解鎖"}）</div>`;
+        } else {
+          whereWrap.innerHTML = `<div class="where-am-i all">📍 目前位置：檢視全部 22 節單元（包含免費計算區＋學員解題專區）</div>`;
+        }
+
+        // 解題專區未登入引導橫幅
+        const banner = document.getElementById("solve-banner");
+        if (zoneFilter === "solve" && !hasAccess) {
+          banner.style.display = "block";
+          banner.innerHTML = `
+            <div class="callout warn" style="margin-top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+              <div>
+                <div class="callout-title" style="margin-bottom:2px;">🔒 目前尚未登入競業私塾學員帳號</div>
+                <div style="font-size:0.9rem;">下方解題實戰單元僅限在班學員登入使用。若你已是班內同學，請立即登入老師開通的學號！</div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="banner-login-btn">🔐 立即登入解鎖</button>
+            </div>
+          `;
+          banner.querySelector("#banner-login-btn").addEventListener("click", () => window.MathAuth.openLoginModal());
+        } else if (zoneFilter === "solve" && hasAccess) {
+          banner.style.display = "block";
+          banner.innerHTML = `
+            <div class="callout" style="margin-top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+              <div>
+                <div class="callout-title" style="margin-bottom:2px;">🔓 學員資格已驗證（${session.name}）</div>
+                <div style="font-size:0.9rem;">已解鎖全部 ${solveUnits.length} 個解題實戰單元，點選任一卡片即可開始練習！</div>
+              </div>
+              ${session.role === "admin" ? `<a class="btn btn-primary btn-sm" href="admin.html">👑 打開老師管理後台 →</a>` : ""}
+            </div>
+          `;
+        } else {
+          banner.style.display = "none";
+        }
+
+        document.getElementById("home-stats").innerHTML = `
+          <span class="stat-pill">🧮 免費計算：${calcUnits.length} 節</span>
+          <span class="stat-pill">🔐 解題專區：${solveUnits.length} 節</span>
+          <span class="stat-pill">我的進度：${visitedReady} / ${units.length} 節</span>
+        `;
+
+        const resumeEl = document.getElementById("resume-bar");
+        if (progress.lastUnit) {
+          const lastMeta = window.MathCore.getUnitById(progress.lastUnit);
+          if (lastMeta && lastMeta.ready) {
+            resumeEl.innerHTML = `<a class="btn btn-primary btn-sm" href="unit.html?u=${lastMeta.id}">▶ 繼續上次探險：${lastMeta.code}｜${lastMeta.title} →</a>`;
+          }
+        }
+
+        const filtered = units.filter((u) => {
+          if (zoneFilter !== "all" && u.zone !== zoneFilter) return false;
+          if (stageFilter !== "all" && u.stage !== stageFilter) return false;
+          return true;
+        });
+
+        const grid = document.getElementById("unit-grid");
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--ink-muted);padding:24px;">這個年級在此版面目前沒有單元，請切換「全部年級」看看！</div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map((u) => {
+          const solved = window.MathCore.getUnitSolvedCount(u.id);
+          const visited = progress.visited && progress.visited[u.id];
+          const isSolve = u.zone === "solve";
+          const isLocked = isSolve && !hasAccess;
+          const zoneBadge = isSolve
+            ? (hasAccess ? `<span class="zone-pill unlocked">🔓 學員解題</span>` : `<span class="zone-pill locked">🔒 會員限定</span>`)
+            : `<span class="zone-pill free">🆓 免費計算</span>`;
+
+          return `
+            <a class="unit-card ${isLocked ? "locked-card" : ""}" href="unit.html?u=${u.id}">
+              <div class="unit-card-top">
+                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                  <span class="stage-badge ${u.stage}">${u.grade}</span>
+                  ${zoneBadge}
+                </div>
+                <span style="font-size:0.8rem;color:var(--ink-muted);font-weight:700;">${u.code}</span>
+              </div>
+              <h3>${u.title}</h3>
+              <p>${u.shortDesc}</p>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                ${(u.tags || []).map((t) => `<span style="font-size:0.78rem;padding:2px 8px;border-radius:999px;background:var(--surface-alt);border:1px solid var(--border-soft);">#${t}</span>`).join("")}
+              </div>
+              <div class="unit-card-foot">
+                <span>${solved > 0 ? `<span class="done-tag">✓ 已解對 ${solved} 題</span>` : (visited ? "👀 已看過" : "✨ 尚未開始")}</span>
+                <strong style="color:${isLocked ? "var(--bad)" : "var(--accent)"};">${isLocked ? "🔒 登入後解鎖 →" : "進入動手做 →"}</strong>
+              </div>
+            </a>
+          `;
+        }).join("");
+      }
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        if (window.MathAuth && typeof window.MathAuth.init === "function") {
+          await window.MathAuth.init();
+        }
+        window.MathCore.renderTopbar("topbar-mount", { isHome: true, active: "home" });
+        window.MathCore.renderFooter("footer-mount");
+
+        document.getElementById("wf-go-calc").addEventListener("click", () => jumpToZone("calc"));
+        document.getElementById("wf-go-solve").addEventListener("click", () => jumpToZone("solve"));
+
+        document.querySelectorAll("[data-zone]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            zoneFilter = btn.getAttribute("data-zone");
+            renderHome();
+          });
+        });
+
+        document.getElementById("btn-show-all-zones").addEventListener("click", () => {
+          zoneFilter = "all";
+          renderHome();
+        });
+
+        document.querySelectorAll("[data-stage]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            stageFilter = btn.getAttribute("data-stage");
+            document.querySelectorAll("[data-stage]").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderHome();
+          });
+        });
+
+        renderHome();
+      });
+    })();
+  </script>
+</body>
+</html>
