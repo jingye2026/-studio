@@ -113,11 +113,13 @@
       <div class="topbar">
         <div class="topbar-left">
           ${opt.isHome
-            ? `<a class="brand-link" href="index.html"><span class="brand-dot" style="background:var(--jy-navy);color:#f8e2a0;">競</span><span><strong class="jy-gold">競業</strong><strong class="jy-navy">私塾</strong>｜國中數學探險站</span></a>`
+            ? `<a class="brand-link" href="index.html"><span class="brand-dot" style="background:var(--jy-navy);color:#f8e2a0;">競</span><span><strong class="jy-gold">競業</strong><strong class="jy-navy">私塾</strong>｜專屬您的教育探險家</span></a>`
             : `<a class="nav-pill" href="${backHref}">${backLabel}</a>`
           }
           <a class="nav-pill ${opt.active === "home" ? "active" : ""}" href="index.html">首頁目錄</a>
           <a class="nav-pill ${opt.active === "map" ? "active" : ""}" href="map.html">學習地圖</a>
+          <a class="nav-pill ${opt.active === "english" ? "active" : ""}" href="english.html">🎯 英文題庫</a>
+          <a class="nav-pill ${opt.active === "writing" ? "active" : ""}" href="writing.html">✍️ 作文批改</a>
         </div>
         <div class="topbar-right">
           ${authHTML}
@@ -150,9 +152,9 @@
     const fb = (window.MATH_CATALOG && window.MATH_CATALOG.facebookUrl) || "https://www.facebook.com/profile.php?id=61586266143871&locale=zh_TW";
     el.innerHTML = `
       <footer class="site-footer">
-        <div><strong class="jy-gold">競業</strong><strong class="jy-navy">私塾</strong>・<strong>專屬您的教育探險家</strong>｜五人以下小班制・小六升國一精準評量・國中數學互動學習站</div>
+        <div><strong class="jy-gold">競業</strong><strong class="jy-navy">私塾</strong>・<strong>專屬您的教育探險家</strong>｜高雄瑞祥高中後門・五人以下小班制・國小／國中全科・高中數學與國文</div>
         <div style="margin-top:6px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;">
-          <span>計算核心區免費公開・解題實戰區由私塾老師開通資格</span>
+          <span>數學計算區・會考／學測英文題庫・AI 作文批改免費公開；數學解題專區由老師開通資格</span>
           <a href="${fb}" target="_blank" rel="noopener noreferrer" style="font-weight:800;color:var(--jy-navy);">📘 聯絡競業私塾 Facebook（預約評量／詢問課程）↗</a>
         </div>
       </footer>
