@@ -202,8 +202,8 @@ html[data-theme="dark"] .tool-tab[aria-selected="true"] {
 
 .thumb-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
   margin-top: 10px;
 }
 
@@ -213,12 +213,13 @@ html[data-theme="dark"] .tool-tab[aria-selected="true"] {
   border-radius: 10px;
   overflow: hidden;
   background: var(--surface);
+  min-width: 140px;
 }
 
 .thumb img {
   display: block;
   width: 100%;
-  height: 110px;
+  height: 150px;
   object-fit: cover;
 }
 
@@ -378,10 +379,14 @@ html[data-theme="dark"] .btn-navy {
   border-top: 1.5px dashed var(--border-soft);
 }
 
+.diag-wrap {
+  overflow-x: auto;
+}
+
 .diag-table {
   width: 100%;
   border-collapse: collapse;
-  margin: 10px 0 16px;
+  margin: 8px 0 18px;
   font-size: 0.9rem;
 }
 
@@ -391,19 +396,45 @@ html[data-theme="dark"] .btn-navy {
   padding: 8px 10px;
   text-align: left;
   vertical-align: top;
-  line-height: 1.55;
+  line-height: 1.6;
+  word-break: break-word;
 }
 
 .diag-table th {
   background: var(--surface-alt);
   color: var(--jy-navy);
   font-weight: 800;
+  white-space: nowrap;
+}
+
+.diag-table tr {
+  break-inside: avoid;
+}
+
+/* 雙欄總表（如國寫七大項批改表、英文整體評語／修正全文表）：左欄固定精簡寬度並加粗 */
+.diag-table th:first-child:nth-last-child(2),
+.diag-table td:first-child:nth-last-child(2) {
+  width: 118px;
+  min-width: 96px;
+  font-weight: 800;
+  color: var(--jy-navy);
+  background: var(--surface-alt);
+}
+
+.print-page .diag-table td:first-child:nth-last-child(2) {
+  width: 92px;
+  min-width: 78px;
+  color: #0f172a;
+  background: #f8fafc;
 }
 
 .md-report h4,
 .md-report h5 {
-  margin: 16px 0 8px;
+  margin: 18px 0 8px;
   color: var(--jy-navy);
+  font-size: 1.05rem;
+  font-weight: 800;
+  break-after: avoid;
 }
 
 .md-report p,
@@ -821,17 +852,19 @@ html[data-theme="dark"] .studio-visit-box {
   }
 }
 
-/* 列印報告模式 */
+/* 列印報告模式（相容 print-mode 與 print-preview） */
 #print-toolbar,
 #print-sheet {
   display: none;
 }
 
-body.print-mode > *:not(#print-toolbar):not(#print-sheet) {
+body.print-mode > *:not(#print-toolbar):not(#print-sheet),
+body.print-preview > *:not(#print-toolbar):not(#print-sheet) {
   display: none !important;
 }
 
-body.print-mode #print-toolbar {
+body.print-mode #print-toolbar,
+body.print-preview #print-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -841,14 +874,16 @@ body.print-mode #print-toolbar {
   color: #fff;
 }
 
-body.print-mode #print-toolbar p {
+body.print-mode #print-toolbar p,
+body.print-preview #print-toolbar p {
   margin: 0;
   flex: 1;
   min-width: 240px;
   font-size: 0.9rem;
 }
 
-body.print-mode #print-sheet {
+body.print-mode #print-sheet,
+body.print-preview #print-sheet {
   display: block;
   max-width: 820px;
   margin: 20px auto;
@@ -857,11 +892,63 @@ body.print-mode #print-sheet {
   color: #111;
 }
 
+.print-page .print-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  border-bottom: 2px solid #1e293b;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  color: #111;
+}
+
+.print-page .print-head span {
+  font-size: 0.82em;
+  text-align: right;
+  color: #475569;
+}
+
+.print-page .diag-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 6px 0 12px;
+  font-size: inherit;
+}
+
+.print-page .diag-table th,
+.print-page .diag-table td {
+  border: 1px solid #334155;
+  padding: 5px 7px;
+  color: #111;
+  background: #fff;
+}
+
+.print-page .diag-table th {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.print-page .md-report h4,
+.print-page .md-report h5 {
+  margin: 12px 0 5px;
+  color: #0f172a;
+}
+
+.print-measure {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 725px;
+  visibility: hidden;
+}
+
 @media print {
   #print-toolbar {
     display: none !important;
   }
-  body.print-mode #print-sheet {
+  body.print-mode #print-sheet,
+  body.print-preview #print-sheet {
     margin: 0;
     padding: 0;
     max-width: none;
