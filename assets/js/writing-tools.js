@@ -1418,8 +1418,8 @@ function readAsDataUrl(file){
     reader.readAsDataURL(file);
   });
 }
-/* 照片送出前先縮圖：最寬 1600px、JPEG 品質 0.85（小於 1600px 不放大）。
-   只影響傳給後端的資料，頁面上的縮圖預覽不變；縮圖失敗才退回原圖。 */
+/* 照片送出前先縮圖：最長邊 1280px、JPEG 品質 0.78（小於 1280px 不放大），
+   大幅減少多張直式照片的傳送體積並加快 AI 讀圖速度；縮圖失敗才退回原圖。 */
 function imagePayload(item){
   function originalPayload(){
     return readAsDataUrl(item.file).then(function(dataUrl){
@@ -1433,7 +1433,8 @@ function imagePayload(item){
       try{
         var w=img.naturalWidth,h=img.naturalHeight;
         if(!w||!h)throw new Error("照片尺寸讀取失敗");
-        var scale=Math.min(1,1600/w);
+        var maxSide=1280;
+        var scale=Math.min(1,maxSide/Math.max(w,h));
         var canvas=document.createElement("canvas");
         canvas.width=Math.max(1,Math.round(w*scale));
         canvas.height=Math.max(1,Math.round(h*scale));
@@ -1441,7 +1442,7 @@ function imagePayload(item){
         ctx.fillStyle="#ffffff";
         ctx.fillRect(0,0,canvas.width,canvas.height);
         ctx.drawImage(img,0,0,canvas.width,canvas.height);
-        var shrunk=canvas.toDataURL("image/jpeg",0.85);
+        var shrunk=canvas.toDataURL("image/jpeg",0.78);
         resolve({mime_type:"image/jpeg",data:shrunk.slice(shrunk.indexOf(",")+1)});
       }catch(e){
         originalPayload().then(resolve,function(){resolve({mime_type:"image/jpeg",data:""})});
@@ -1542,8 +1543,8 @@ async function runAiGrade(prefix){
     var notice=document.createElement("div");
     notice.className="note-box fallback-note";
     notice.textContent=(photos.length&&!text.trim())
-      ?"目前連不到 AI 後端：照片批改需要連上公開網站的 AI 後端，文字初評無法處理照片。請到公開網站重新上傳照片批改，或先貼上作文文字再批改。"
-      :"目前連不到 AI 後端，以下先以文字規則初評。"+(detail?"（"+detail+"）":"");
+      ?"目前連不到 AI 後端：照片批改需要連上公開網站的 AI 後端，文字初評無法處理照片。"+(detail?"（原因："+detail+"）":"")
+      :"目前連不到 AI 後端，以下先以文字規則初評。"+(detail?"（原因："+detail+"）":"");
     resultEl.insertBefore(notice,resultEl.firstChild);
   }finally{
     clearInterval(tickTimer);
