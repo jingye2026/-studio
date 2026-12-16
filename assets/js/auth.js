@@ -305,10 +305,21 @@
     const fnName = cfg.adminFunctionName || "teacher-admin";
     const { data, error } = await sb.functions.invoke(fnName, { body });
     if (error) {
+      if (error.context && typeof error.context.json === "function") {
+        try {
+          const errBody = await error.context.json();
+          if (errBody && errBody.message) {
+            return { ok: false, message: errBody.message };
+          }
+        } catch {
+          // ignore JSON parse failure
+        }
+      }
+      const detail = error.message ? `（${error.message}）` : "";
       return {
         ok: false,
         edgeMissing: true,
-        message: `無法呼叫雲端管理函式「${fnName}」（請確認已在 Supabase 部署 supabase/functions/teacher-admin/index.ts）。`
+        message: `無法呼叫雲端管理函式「${fnName}」${detail}`
       };
     }
     return data || { ok: false, message: "伺服器未回傳結果。" };
