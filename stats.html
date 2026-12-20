@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>競業私塾｜用量統計</title>
+<style>
+  body{font-family:"Noto Sans TC",system-ui,sans-serif;background:#faf8f2;color:#24292f;margin:0;padding:20px}
+  .wrap{max-width:860px;margin:0 auto}
+  h1{color:#16325b;font-size:1.4rem}
+  .card{background:#fffefb;border:2px solid #2c3440;border-radius:14px;padding:16px;margin:14px 0;box-shadow:4px 4px 0 rgba(44,52,64,.15)}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:8px 10px;border-bottom:1px solid #e5e0d0;text-align:left}
+  th{color:#16325b}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+  .muted{color:#57606a;font-size:.9rem}
+  button{background:#16325b;color:#fff;border:0;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📊 競業私塾｜用量統計</h1>
+  <p class="muted">AI 批改／出題／分析共用 Gemini 免費額度約 500 次／天（台灣下午 4 點重置）。練習區不耗額度。這頁只顯示彙總次數，不含學生個人資料。</p>
+  <button id="reload">重新整理</button>
+  <div id="out"><p class="muted">讀取中…</p></div>
+</div>
+<script>
+const LABELS = {
+  grade_en:"✍️ 英文作文批改", grade_zh_intellectual:"🖋️ 國寫知性批改", grade_zh_emotional:"🖋️ 國寫感性批改",
+  ai_analyze:"🔍 AI 錯題分析", ai_vocab:"🤖 AI 仿學測出題",
+  practice_math:"🧮 國中數學練習", practice_science:"🔬 理化計算練習",
+  practice_cap_vocab:"📘 會考單題練習", practice_cap_cloze:"📗 會考克漏字練習",
+  practice_gsat_vocab:"📙 學測詞彙練習", practice_gsat_cloze:"📕 學測克漏字練習",
+  practice_vocab_timed:"⏱️ 單選計時練習",
+  view_home:"🏠 首頁瀏覽", view_math:"🧮 數學頁瀏覽", view_science:"🔬 理化頁瀏覽",
+  view_english:"🎯 英文題庫瀏覽", view_writing:"✍️ 批改頁瀏覽", view_vocab_timed:"⏱️ 計時頁瀏覽"
+};
+const AI_KINDS = ["grade_en","grade_zh_intellectual","grade_zh_emotional","ai_analyze","ai_vocab"];
+async function load(){
+  const out = document.getElementById("out");
+  out.innerHTML = '<p class="muted">讀取中…</p>';
+  try{
+    const res = await fetch("https://gibwqnsrvbdobbreimxc.supabase.co/functions/v1/ai-tools",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({action:"stats",days:8})
+    });
+    const data = await res.json();
+    if(data.error) throw new Error(data.error);
+    const days = Object.keys(data.byDay||{}).sort().reverse();
+    if(!days.length){ out.innerHTML = '<div class="card">還沒有紀錄。計數器上線後，學生批改或練習就會開始累積。</div>'; return; }
+    out.innerHTML = days.map(day=>{
+      const counts = data.byDay[day];
+      const aiTotal = AI_KINDS.reduce((s,k)=>s+(counts[k]||0),0);
+      const rows = Object.keys(LABELS).filter(k=>counts[k]).map(k=>
+        `<tr><td>${LABELS[k]}</td><td class="n">${counts[k]}</td></tr>`).join("");
+      return `<div class="card"><h2 style="margin:0 0 8px">${day}</h2>
+        <p class="muted">AI 共呼叫 <strong>${aiTotal}</strong> 次（免費額度約 500 次／天）</p>
+        <table><tr><th>項目</th><th class="n">次數</th></tr>${rows}</table></div>`;
+    }).join("");
+  }catch(e){
+    out.innerHTML = `<div class="card">讀不到統計：${e.message}<br><span class="muted">若計數器剛部署，請確認 SQL 已執行、ai-tools 已重新 Deploy。</span></div>`;
+  }
+}
+document.getElementById("reload").onclick = load;
+load();
+</script>
+</body>
+</html>

@@ -27,5 +27,42 @@
   <script src="assets/js/core.js?v=20261211j"></script>
   <script src="assets/js/tools.js?v=20261211j"></script>
   <script src="assets/js/unit-runner.js?v=20261211j"></script>
+<script>
+/* ---------- 用量計數（只記次數與種類，不記個人資料） ---------- */
+(function () {
+  var ENDPOINT = "https://gibwqnsrvbdobbreimxc.supabase.co/functions/v1/ai-tools";
+  function track(kind) {
+    try {
+      fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "track", kind: kind }),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  window.JYTrack = track;
+  var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
+  var viewKind = {
+    "": "view_home", "index.html": "view_home", "math.html": "view_math",
+    "science-calc.html": "view_science", "english.html": "view_english",
+    "writing.html": "view_writing", "vocab-timed.html": "view_vocab_timed",
+    "unit.html": "practice_math"
+  }[page];
+  if (viewKind) track(viewKind);
+  var startHooks = {
+    "cap-vocab-start": "practice_cap_vocab", "cap-vocab-again": "practice_cap_vocab",
+    "cap-cloze-start": "practice_cap_cloze", "cap-cloze-again": "practice_cap_cloze",
+    "vocab-past-start": "practice_gsat_vocab", "vocab-again": "practice_gsat_vocab",
+    "cloze-start": "practice_gsat_cloze", "cloze-again": "practice_gsat_cloze"
+  };
+  document.addEventListener("click", function (ev) {
+    var id = ev.target && ev.target.id;
+    if (id && startHooks[id]) track(startHooks[id]);
+    if (id === "startBtn" && page === "science-calc.html") track("practice_science");
+    if (id === "startBtn" && page === "vocab-timed.html") track("practice_vocab_timed");
+  }, true);
+})();
+</script>
 </body>
 </html>
