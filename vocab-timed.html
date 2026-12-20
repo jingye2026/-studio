@@ -3,34 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>(function(){try{var t=localStorage.getItem("math_note_theme")||"system";var r=t==="system"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):t;document.documentElement.setAttribute("data-theme",r);}catch(e){}})();</script>
 <title>英文計時作答｜競業私塾</title>
 <style>
-:root{--ink:#1f2a37;--muted:#5b6b7a;--line:#d7dee6;--accent:#1d4ed8;--accent-soft:#e8effc;--good:#15803d;--good-soft:#e7f6ec;--bad:#b91c1c;--bad-soft:#fdecec;--warn:#b45309;--bg:#f6f8fa;--card:#fff}
+:root{--ink:#24292f;--muted:#57606a;--line:rgba(44,52,64,.22);--border:#2c3440;--accent:#16325b;--accent2:#2563eb;--accent-soft:rgba(22,50,91,.10);--gold:#b58822;--gold-soft:rgba(181,136,34,.14);--junior:#0f766e;--good:#15803d;--good-soft:rgba(22,163,74,.12);--bad:#c81e1e;--bad-soft:rgba(220,38,38,.11);--warn:#b45309;--bg:#faf8f2;--card:#fffefb;--surface-alt:#f4f0e6;--on-accent:#fff;--shadow:4px 4px 0 rgba(36,41,47,.14);--grid-line:rgba(96,138,168,.13);--grid-bold:rgba(96,138,168,.22)}
+html[data-theme="dark"]{--ink:#eef2f6;--muted:#b6c0cc;--line:rgba(148,163,184,.25);--border:#94a3b8;--accent:#9ec0f5;--accent2:#60a5fa;--accent-soft:rgba(158,192,245,.14);--gold:#e2b857;--gold-soft:rgba(226,184,87,.16);--junior:#2dd4bf;--good:#4ade80;--good-soft:rgba(74,222,128,.15);--bad:#f87171;--bad-soft:rgba(248,113,113,.16);--warn:#fbbf24;--bg:#151921;--card:#1d232e;--surface-alt:#242b38;--on-accent:#111827;--shadow:4px 4px 0 rgba(0,0,0,.45);--grid-line:rgba(130,170,210,.08);--grid-bold:rgba(130,170,210,.14)}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background-color:var(--bg);background-image:linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px),linear-gradient(to right,var(--grid-bold) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-bold) 1px,transparent 1px);background-size:24px 24px,24px 24px,120px 120px,120px 120px;color:var(--ink);line-height:1.6}
 .wrap{max-width:980px;margin:0 auto;padding:16px}
 header{padding:10px 0 4px}
-header .brand{font-weight:700;letter-spacing:.15em;color:var(--accent)}
+header .brand{font-weight:800;letter-spacing:.18em;color:var(--accent);display:inline-block;border-bottom:3px solid var(--gold);padding-bottom:2px}
 h1{font-size:1.45rem;margin:4px 0 2px}
 .sub{color:var(--muted);margin:0 0 14px;font-size:.95rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:18px 22px 17px 21px / 16px 19px 21px 17px;box-shadow:var(--shadow);padding:18px;margin-bottom:20px}
 .label{font-weight:700;margin:14px 0 8px}
 .label:first-child{margin-top:0}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 16px;color:var(--ink)}
-button:hover{border-color:var(--accent)}
-button.sel{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
-button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700;padding:12px 26px;font-size:1.05rem}
+button{font:inherit;cursor:pointer;border:1.8px solid var(--border);background:var(--card);border-radius:10px 13px 11px 12px;padding:9px 16px;color:var(--ink);font-weight:600}
+button:hover{background:var(--surface-alt)}
+button.sel{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:800}
+button.primary{background:var(--ink);border-color:var(--ink);color:var(--card);font-weight:800;padding:12px 26px;font-size:1.05rem}
 button.danger{color:var(--bad);border-color:#f0c4c4}
 button:disabled{opacity:.45;cursor:not-allowed}
-select{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
-.hint{background:var(--accent-soft);border-radius:10px;padding:10px 14px;font-size:.95rem;margin-top:14px}
+select{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.hint{background:var(--gold-soft);border:1.8px dashed var(--gold);border-radius:12px;padding:10px 14px;font-size:.95rem;margin-top:14px}
 .meta{color:var(--muted);font-size:.92rem}
 .quiz{display:grid;grid-template-columns:1fr 190px;gap:16px;align-items:start}
 .timerbox{position:sticky;top:12px;text-align:center}
 .timerbox .tnum{font-size:3rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
 .timerbox .tnum.low{color:var(--bad)}
-.bar{height:10px;background:#e5ebf1;border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.bar{height:10px;background:var(--surface-alt);border-radius:99px;overflow:hidden;margin:10px 0 6px}
 .bar>div{height:100%;background:var(--accent);border-radius:99px;transition:width .1s linear}
 .bar>div.low{background:var(--bad)}
 .qmeta{color:var(--muted);font-size:.92rem;margin-bottom:6px}
@@ -64,12 +66,16 @@ select{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:
   .sentence{font-size:1.1rem}
   h1{font-size:1.25rem}
 }
+
+.theme-switch{float:right;display:inline-flex;border:1.8px solid var(--border);border-radius:999px;overflow:hidden;background:var(--surface-alt)}
+.theme-switch button{border:none;border-radius:0;background:transparent;padding:5px 12px;font-size:.85rem;font-weight:700;color:var(--muted)}
+.theme-switch button.active{background:var(--ink);color:var(--card)}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <div class="brand">競業私塾</div>
+  <div class="theme-switch" role="group" aria-label="切換深淺色主題"><button type="button" data-theme-btn="light">永晝</button><button type="button" data-theme-btn="dark">永夜</button><button type="button" data-theme-btn="system">系統</button></div><div class="brand">競業私塾</div>
   <p style="margin:6px 0 0"><a href="english.html" style="color:var(--accent);text-decoration:none;font-weight:700">← 回英文題庫</a></p>
   <h1>英文計時作答</h1>
   <p class="sub">學測／指考第一大題詞彙、會考單題與克漏字，選完立刻下一題，整大題做完才批改。</p>
@@ -120,7 +126,7 @@ select{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:
   <div class="quiz">
     <div class="card">
       <div class="qmeta" id="qMeta"></div>
-      <div class="sentence hidden" id="qPassage" style="font-size:1.05rem;background:#f6f8fa;border:1px solid var(--line);border-radius:12px;padding:14px 16px"></div>
+      <div class="sentence hidden" id="qPassage" style="font-size:1.05rem;background:var(--surface-alt);border:1.8px solid var(--line);border-radius:12px;padding:14px 16px"></div>
       <img id="qImg" class="hidden" alt="題目圖片" style="max-width:100%;border-radius:12px;margin-bottom:12px">
       <div class="sentence" id="qSentence"></div>
       <div class="opts" id="qOpts"></div>
@@ -191,8 +197,9 @@ function refreshCounts(){
 }
 function refreshYears(){
   const ys = yearsOf(state.exam);
+  const keep = $("yearSel").value;
   $("yearSel").innerHTML = ys.map(y=>'<option value="'+y+'">'+y+' 年</option>').join("");
-  $("yearSel").value = ys[ys.length-1];
+  $("yearSel").value = ys.includes(keep) ? keep : ys[ys.length-1];
   refreshRangeInfo();
 }
 function refreshRangeInfo(){
@@ -431,6 +438,25 @@ $("clearBtn").addEventListener("click", ()=>{
   refreshCounts(); refreshRangeInfo();
 });
 refreshYears(); refreshCounts();
+</script>
+<script>
+(function(){
+  var KEY="math_note_theme";
+  function apply(chosen){
+    var resolved=chosen==="system"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):chosen;
+    document.documentElement.setAttribute("data-theme",resolved);
+    document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-theme-btn")===chosen);});
+  }
+  var saved="system"; try{saved=localStorage.getItem(KEY)||"system";}catch(e){}
+  apply(saved);
+  document.querySelectorAll("[data-theme-btn]").forEach(function(b){
+    b.addEventListener("click",function(){try{localStorage.setItem(KEY,b.getAttribute("data-theme-btn"));}catch(e){}apply(b.getAttribute("data-theme-btn"));});
+  });
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){
+    var cur="system"; try{cur=localStorage.getItem(KEY)||"system";}catch(e){}
+    if(cur==="system") apply("system");
+  });
+})();
 </script>
 </body>
 </html>
