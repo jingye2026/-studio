@@ -47,78 +47,86 @@
         </div>
       </div>
 
-      <!-- 三大超顯眼導覽路線（讓新生、家長 3 秒知道該往哪走！） -->
+      <!-- A.首頁｜各功能入口（分頁導覽，顏色分明） -->
       <div style="margin-top:22px;padding-top:18px;border-top:1.8px dashed var(--border-soft);">
-        <div style="font-weight:900;font-size:1rem;color:var(--jy-navy);margin-bottom:4px;">
-          🧭 第一次來到競業私塾？直接選你要去的地方：
+        <div style="font-weight:900;font-size:1.05rem;color:var(--jy-navy);margin-bottom:10px;">
+          🏠 A．首頁｜各功能入口
         </div>
+        <nav aria-label="功能分頁" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+          <a class="btn btn-sm" href="index.html" style="background:var(--jy-navy);color:#fff;border-color:var(--jy-navy);">🏠 A 首頁</a>
+          <a class="btn btn-sm" href="#entry-math" style="border-color:#15803d;color:#15803d;">🧮 B 國中數學</a>
+          <a class="btn btn-sm" href="science-calc.html" style="border-color:#0f766e;color:#0f766e;">🔬 C 國中理化計算</a>
+          <a class="btn btn-sm" href="english.html#cap-vocab" style="border-color:#b58822;color:#b58822;">📘 D 國中會考英文</a>
+          <a class="btn btn-sm" href="#entry-gsat" style="border-color:#7c3aed;color:#7c3aed;">🎓 E 高中學測英文</a>
+          <a class="btn btn-sm" href="writing.html" style="border-color:#d94f3d;color:#d94f3d;">✍️ F AI 作文批改</a>
+        </nav>
         <div class="wayfinder-grid">
-          <div class="wayfinder-card wf-calc">
+          <div class="wayfinder-card" id="entry-math" style="border-color:#15803d;background:linear-gradient(180deg,var(--surface) 0%,rgba(22,163,74,.14) 100%);">
             <div class="wf-step">
-              <span style="color:var(--good);">路線 01｜免費公開</span>
-              <span class="zone-pill free">🆓 免登入</span>
+              <span style="color:#15803d;">B｜國中數學</span>
+              <span class="zone-pill free">🆓 免費區免登入</span>
             </div>
-            <h2 class="wf-title">🧮 計算核心區（14 節）</h2>
-            <p class="wf-desc">適合所有國中生與小六升國一同學！直接練正負數、<code>-5²</code> 乘方陷阱、結合分配律、移項、根號三部曲與十字交乘。</p>
-            <button type="button" class="btn btn-primary btn-sm" id="wf-go-calc" style="align-self:flex-start;">前往免費計算區 ↓</button>
-          </div>
-
-          <div class="wayfinder-card wf-solve">
-            <div class="wf-step">
-              <span style="color:var(--jy-navy);">路線 02｜私塾學員限定</span>
-              <span class="zone-pill locked" id="wf-solve-pill">🔒 需登入</span>
-            </div>
-            <h2 class="wf-title">🔐 解題實戰專區（8 節）</h2>
-            <p class="wf-desc">競業私塾在班學員專屬！專攻「怎麼設 x 列式」、連比正反比、畢氏定理、等差數列、相似形、圓形切線、三心與機率。</p>
-            <button type="button" class="btn btn-accent btn-sm" id="wf-go-solve" style="align-self:flex-start;">進入解題實戰專區 ↓</button>
-          </div>
-
-          <div class="wayfinder-card wf-map">
-            <div class="wf-step">
-              <span style="color:var(--jy-gold);">路線 03｜全景導覽</span>
-              <span class="zone-pill" style="color:var(--jy-gold);background:var(--jy-gold-soft);">四大主線</span>
-            </div>
-            <h2 class="wf-title">🗺️ 國中三年學習地圖</h2>
-            <p class="wf-desc">不確定卡關是因為哪個先備觀念沒學好？點開學習地圖，一眼看穿國一到國三的知識銜接順序！</p>
-            <a class="btn btn-sm" href="map.html" style="align-self:flex-start;border-color:var(--jy-gold);color:var(--jy-gold);">打開學習地圖 →</a>
-          </div>
-
-          <div class="wayfinder-card wf-calc">
-            <div class="wf-step">
-              <span style="color:var(--good);">路線 04｜英文刷題與錯題本</span>
-              <span class="zone-pill free">🆓 免登入</span>
-            </div>
-            <h2 class="wf-title">🎯 會考・學測英文題庫</h2>
-            <p class="wf-desc">收錄 111–115 年國中會考單題（102 題含圖）與克漏字、106–115 年學測詞彙＋AI 仿學測與克漏字，答錯自動收入「我的錯題本」。</p>
+            <h2 class="wf-title">🧮 國中數學</h2>
+            <p class="wf-desc">免費計算核心 14 節：正負數、乘方陷阱、移項、根號、十字交乘；學員解題實戰 8 節：設 x 列式、畢氏定理、相似形、圓形切線、三心與機率。</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
-              <a class="btn btn-primary btn-sm" href="english.html#cap-vocab">會考單題練習 →</a>
+              <button type="button" class="btn btn-primary btn-sm" id="wf-go-calc">免費計算區（14 節）↓</button>
+              <button type="button" class="btn btn-accent btn-sm" id="wf-go-solve">解題實戰（8 節）↓</button>
+              <span class="zone-pill locked" id="wf-solve-pill">🔒 解題區需登入</span>
+              <a class="btn btn-sm" href="map.html" style="border-color:#15803d;color:#15803d;">🗺️ 學習地圖</a>
+            </div>
+          </div>
+
+          <div class="wayfinder-card" id="entry-science" style="border-color:#0f766e;background:linear-gradient(180deg,var(--surface) 0%,rgba(13,148,136,.14) 100%);">
+            <div class="wf-step">
+              <span style="color:#0f766e;">C｜國中理化計算</span>
+              <span class="zone-pill free">🆓 免登入</span>
+            </div>
+            <h2 class="wf-title">🔬 國中理化計算</h2>
+            <p class="wf-desc">國二＋國三 23 個計算題型、基礎與中等共 92 題。先寫公式再計算，答錯一步一步看算式，每一步都有「看不懂」說明。</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
+              <a class="btn btn-primary btn-sm" href="science-calc.html">開始練習 →</a>
+              <a class="btn btn-sm" href="science-calc.html#mistakeBook">我的錯題本</a>
+            </div>
+          </div>
+
+          <div class="wayfinder-card" id="entry-cap" style="border-color:#b58822;background:linear-gradient(180deg,var(--surface) 0%,rgba(181,136,34,.16) 100%);">
+            <div class="wf-step">
+              <span style="color:#b58822;">D｜國中會考英文</span>
+              <span class="zone-pill free">🆓 免登入</span>
+            </div>
+            <h2 class="wf-title">📘 國中會考英文</h2>
+            <p class="wf-desc">111–115 年會考第一大題單題 102 題（含看圖題）＋克漏字 5 篇，一次 5 題、答完立刻解析，錯題自動進錯題本。</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
+              <a class="btn btn-primary btn-sm" href="english.html#cap-vocab">會考單題 →</a>
+              <a class="btn btn-sm" href="english.html#cap-cloze" style="border-color:#b58822;color:#b58822;">會考克漏字 →</a>
               <a class="btn btn-sm" href="english.html#wrongbook">我的錯題本</a>
             </div>
           </div>
 
-          <div class="wayfinder-card wf-map">
+          <div class="wayfinder-card" id="entry-gsat" style="border-color:#7c3aed;background:linear-gradient(180deg,var(--surface) 0%,rgba(124,58,237,.13) 100%);">
             <div class="wf-step">
-              <span style="color:var(--jy-navy);">路線 05｜AI 批改工具</span>
+              <span style="color:#7c3aed;">E｜高中學測英文</span>
               <span class="zone-pill free">🆓 免登入</span>
             </div>
-            <h2 class="wf-title">✍️ 英文作文與國寫批改</h2>
-            <p class="wf-desc">貼上文字或拍照上傳手寫稿，立即依大考中心標準取得 20 分制英文作文診斷或國寫知性／感性評分與範文，支援列印與存 PDF。</p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
-              <a class="btn btn-accent btn-sm" href="writing.html">批改英文作文 →</a>
-              <a class="btn btn-sm" href="writing.html#zh">批改國寫</a>
+            <h2 class="wf-title">🎓 高中學測英文</h2>
+            <p class="wf-desc">學測英文分三種練法，點下面 a／b／c 直接進：</p>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:auto;">
+              <a class="btn btn-sm" href="english.html#vocab" style="justify-content:flex-start;border-color:#7c3aed;color:#7c3aed;">a．學測英文單選（詞彙歷屆＋AI 仿題）→</a>
+              <a class="btn btn-sm" href="english.html#cloze" style="justify-content:flex-start;border-color:#7c3aed;color:#7c3aed;">b．學測英文克漏字（25 篇）→</a>
+              <a class="btn btn-accent btn-sm" href="vocab-timed.html" style="justify-content:flex-start;">c．⏱️ 學測英文單選計時（40／50／60 秒）→</a>
             </div>
           </div>
 
-          <div class="wayfinder-card wf-solve">
+          <div class="wayfinder-card" id="entry-writing" style="border-color:#d94f3d;background:linear-gradient(180deg,var(--surface) 0%,rgba(217,79,61,.11) 100%);">
             <div class="wf-step">
-              <span style="color:var(--junior-color);">路線 06｜理化計算練習</span>
+              <span style="color:#d94f3d;">F｜AI 批改工具</span>
               <span class="zone-pill free">🆓 免登入</span>
             </div>
-            <h2 class="wf-title">🔬 國二・國三理化計算</h2>
-            <p class="wf-desc">23 個計算題型、基礎與中等共 92 題。先看公式小抄與範例再練習，答錯一步一步列出算式，每一步都有「看不懂」說明，錯題自動收入錯題本。</p>
+            <h2 class="wf-title">✍️ 英文作文與國寫批改</h2>
+            <p class="wf-desc">貼上文字或拍照上傳手寫稿，依大考中心標準取得英文作文 20 分制診斷或國寫知性／感性評分與範文，支援列印與存 PDF。</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
-              <a class="btn btn-primary btn-sm" href="science-calc.html">開始練習 →</a>
-              <a class="btn btn-sm" href="science-calc.html#mistakeBook">我的錯題本</a>
+              <a class="btn btn-accent btn-sm" href="writing.html">批改英文作文 →</a>
+              <a class="btn btn-sm" href="writing.html#zh">批改國寫</a>
             </div>
           </div>
         </div>
