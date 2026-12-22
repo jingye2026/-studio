@@ -118,8 +118,10 @@
           }
           <a class="nav-pill ${opt.active === "home" ? "active" : ""}" href="index.html">首頁目錄</a>
           <a class="nav-pill ${opt.active === "map" ? "active" : ""}" href="map.html">學習地圖</a>
-          <a class="nav-pill ${opt.active === "english" ? "active" : ""}" href="english.html">🎯 英文題庫</a>
+          <a class="nav-pill ${opt.active === "english-cap" ? "active" : ""}" href="english.html?track=cap">📘 會考英文</a>
+          <a class="nav-pill ${opt.active === "english-gsat" ? "active" : ""}" href="english.html?track=gsat">🎓 學測英文</a>
           <a class="nav-pill ${opt.active === "writing" ? "active" : ""}" href="writing.html">✍️ 作文批改</a>
+          <a class="nav-pill ${opt.active === "earth" ? "active" : ""}" href="earth.html">🌍 互動地球</a>
         </div>
         <div class="topbar-right">
           ${authHTML}
