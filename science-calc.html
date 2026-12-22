@@ -575,7 +575,12 @@ $("scratch").addEventListener("input", e=>autoCalcScratch(e.target));
   $("symbols").appendChild(b);
 });
 refreshSetup();
+window.addEventListener("jy:records-synced", ()=>{ try{ refreshSetup(); }catch(e){} });
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/data/auth-config.js?v=20261223a"></script>
+<script src="assets/js/auth.js?v=20261223a"></script>
+<script src="assets/js/practice-sync.js?v=20261223a"></script>
 <script>
 (function(){
   var KEY="math_note_theme";

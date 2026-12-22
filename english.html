@@ -423,7 +423,7 @@
           </div>
         </div>
         <div class="note-box" id="wrongbook-clear-msg" hidden aria-live="polite"></div>
-        <p class="practice-note">紀錄儲存在這台裝置的瀏覽器裡（localStorage），免登入即可使用。</p>
+        <p class="practice-note">本機已啟用雙重備份（localStorage＋IndexedDB），登入右上角「🔐 學員登入」後將自動雲端同步，關掉手機或換裝置也能完整保留錯題紀錄。</p>
         <div class="wrongbook-list" id="wrongbook-list"></div>
       </div>
     </section>
@@ -433,11 +433,12 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="assets/data/auth-config.js?v=20261217a"></script>
-  <script src="assets/js/auth.js?v=20261217a"></script>
+  <script src="assets/js/auth.js?v=20261223a"></script>
+  <script src="assets/js/practice-sync.js?v=20261223a"></script>
   <script src="assets/js/core.js?v=20261217a"></script>
   <script src="assets/js/ai-client.js?v=20261217a"></script>
   <script src="assets/data/english-banks.js?v=20261217a"></script>
-  <script src="assets/js/english-practice.js?v=20261217a"></script>
+  <script src="assets/js/english-practice.js?v=20261223a"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async function () {
       if (window.MathAuth && typeof window.MathAuth.init === "function") {
