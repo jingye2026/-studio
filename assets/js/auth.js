@@ -520,7 +520,16 @@
 
     const close = () => modal.classList.remove("open");
     modal.querySelector("#login-close-btn").addEventListener("click", close);
-    modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+
+    // 只有「按下與放開」都在背景遮罩上才關閉，避免反白拖曳刪除文字時滑出邊界導致登入視窗閃退
+    let backdropDown = false;
+    modal.addEventListener("pointerdown", (e) => {
+      backdropDown = e.target === modal;
+    });
+    modal.addEventListener("click", (e) => {
+      if (backdropDown && e.target === modal) close();
+      backdropDown = false;
+    });
 
     modal.querySelectorAll("[data-fill-login]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -578,6 +587,8 @@
 
   window.MathAuth = {
     init,
+    getConfig,
+    getSupabaseClient,
     isSupabaseMode,
     fetchMembers,
     getSession,
