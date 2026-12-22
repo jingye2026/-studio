@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>互動地球與地圖投影｜競業私塾</title>
+<style>
+:root{--paper:#faf8f2;--card:#fffdf7;--navy:#16325b;--gold:#b58822;--ink:#263238;--muted:#6b7280;--line:#e3ddcf;--highlight:#d9a441;--compare:#2e7d6b;--panel:rgba(255,253,247,.95)}
+html[data-theme="dark"]{--paper:#0b1424;--card:#16233c;--navy:#dbe6f5;--gold:#d9b45c;--ink:#e8edf5;--muted:#9fb0c3;--line:#2c3d5c;--highlight:#f0c95c;--compare:#5fd3b3;--panel:rgba(18,30,52,.95)}
+*{box-sizing:border-box}
+html,body{height:100%;max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+header{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--panel);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(181,136,34,.55),0 6px 18px rgba(10,26,50,.08);z-index:30;flex-wrap:wrap}
+header h1{font-size:17.5px;margin:0;color:var(--navy);letter-spacing:1px;white-space:nowrap}
+header .sub{font-size:12px;color:var(--muted);white-space:nowrap}
+a.home{color:var(--navy);text-decoration:none;font-weight:700;border:1.5px solid var(--navy);border-radius:999px;padding:4px 12px;font-size:13.5px;background:var(--card);white-space:nowrap;flex-shrink:0}
+.search-row{display:flex;gap:6px;flex:1;min-width:160px;max-width:380px;margin-left:auto}
+.search-row input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;background:var(--card);color:var(--ink)}
+.search-row button{border:none;background:var(--navy);color:#fff;border-radius:999px;padding:6px 14px;font-size:13.5px;cursor:pointer;font-weight:700;flex-shrink:0}
+html[data-theme="dark"] .search-row button{color:#0b1424}
+.theme-btns{display:flex;gap:3px;flex-shrink:0}
+.theme-btns button{border:1.5px solid var(--gold);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 10px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.theme-btns button.on{background:var(--gold);color:#fff;font-weight:700}
+main{flex:1;display:flex;min-height:0;min-width:0}
+nav.stations{width:172px;flex:none;background:var(--panel);border-right:1.5px solid var(--line);padding:12px 10px;overflow-y:auto;z-index:20}
+nav.stations h2{font-size:12.5px;color:var(--muted);margin:2px 6px 8px;letter-spacing:2px}
+.station{display:block;width:100%;text-align:left;border:1px solid transparent;background:none;color:var(--ink);border-radius:12px;padding:10px 11px;font-size:14.5px;cursor:pointer;margin-bottom:5px;font-weight:600;transition:background .18s,transform .18s,box-shadow .18s}
+.station:hover{background:rgba(181,136,34,.12);transform:translateX(2px)}
+.station .no{color:var(--gold);font-weight:800;margin-right:7px;font-size:13px}
+.station.on{background:linear-gradient(135deg,#1d4476,#16325b);color:#fff;border-color:rgba(217,180,92,.7);box-shadow:0 6px 16px rgba(22,50,91,.35)}
+html[data-theme="dark"] .station.on{color:#0b1424;background:linear-gradient(135deg,#e5c675,#c99a2e)}
+html[data-theme="dark"] .station.on .no{color:#0b1424}
+.stage{flex:1;position:relative;min-width:0;min-height:0;overflow:hidden;
+background:
+ radial-gradient(1.5px 1.5px at 12% 22%,rgba(255,255,255,.85),transparent 60%),
+ radial-gradient(1px 1px at 32% 68%,rgba(255,255,255,.65),transparent 60%),
+ radial-gradient(1.6px 1.6px at 58% 14%,rgba(255,255,255,.8),transparent 60%),
+ radial-gradient(1px 1px at 74% 42%,rgba(255,255,255,.6),transparent 60%),
+ radial-gradient(1.4px 1.4px at 86% 78%,rgba(255,255,255,.75),transparent 60%),
+ radial-gradient(1px 1px at 44% 88%,rgba(255,255,255,.55),transparent 60%),
+ radial-gradient(1.2px 1.2px at 6% 82%,rgba(255,255,255,.65),transparent 60%),
+ radial-gradient(1px 1px at 92% 10%,rgba(255,255,255,.7),transparent 60%),
+ radial-gradient(ellipse 60% 45% at 22% 18%,rgba(70,110,165,.22),transparent 70%),
+ radial-gradient(ellipse 55% 40% at 82% 78%,rgba(20,115,135,.22),transparent 70%),
+ radial-gradient(ellipse at 50% 48%,#112a4a 0%,#091a32 55%,#040b17 100%)}
+#landCanvas{position:absolute;pointer-events:none;z-index:1;display:block}
+svg#map{position:relative;z-index:2;display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+svg#map:active{cursor:grabbing}
+svg#map.hover-land{cursor:pointer}
+.graticule{fill:none;stroke:#c8e3f8;stroke-width:.4;stroke-opacity:.26}
+.sphere{fill:none;stroke:rgba(150,208,255,.82);stroke-width:1.4;filter:drop-shadow(0 0 22px rgba(72,158,255,.5)) drop-shadow(0 0 60px rgba(40,108,200,.28))}
+.important-lat{fill:none;stroke:rgba(255,220,100,.72);stroke-width:.85;stroke-dasharray:5 4}
+.lat-label{font-size:10.5px;fill:#ffe38a;font-weight:700;paint-order:stroke;stroke:rgba(5,16,34,.9);stroke-width:3;stroke-linejoin:round}
+.place-label{font-size:11.5px;fill:#fff;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:rgba(5,16,34,.92);stroke-width:3.6;stroke-linejoin:round;font-weight:700}
+.place-label.tier2{font-size:10.5px;font-weight:500;fill:rgba(244,249,255,.92)}
+.ocean-label{font-size:13px;fill:rgba(186,226,255,.9);font-style:italic;text-anchor:middle;pointer-events:none;letter-spacing:4px;paint-order:stroke;stroke:rgba(5,16,34,.68);stroke-width:3}
+.deform{fill:rgba(255,213,77,.18);stroke:rgba(255,213,77,.92);stroke-width:1.1}
+.compare-label{font-size:14px;font-weight:800;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:#16325b;stroke-width:4.5;stroke-linejoin:round;pointer-events:none}
+.mode-switch{position:absolute;left:12px;top:12px;display:flex;gap:0;background:rgba(10,26,50,.78);backdrop-filter:blur(6px);border:1.5px solid rgba(255,255,255,.3);border-radius:999px;padding:3px;z-index:10}
+.mode-switch button{border:none;background:none;color:#cfe4f7;border-radius:999px;padding:5px 15px;font-size:13.5px;cursor:pointer;font-weight:700}
+.mode-switch button.on{background:var(--gold);color:#fff}
+.layer-wrap{position:absolute;right:12px;top:12px;z-index:12;text-align:right}
+.layer-wrap>button{border:1.5px solid rgba(255,255,255,.3);background:rgba(10,26,50,.78);backdrop-filter:blur(6px);color:#fff;border-radius:999px;padding:6px 14px;font-size:13.5px;cursor:pointer;font-weight:700}
+.layer-menu{display:none;margin-top:7px;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;text-align:left;box-shadow:0 8px 24px rgba(0,0,0,.35);min-width:205px}
+.layer-menu.open{display:block}
+.layer-title{font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:1px;margin:2px 0 6px}
+.basemap-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.basemap-btns button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:6px 8px;font-size:13px;font-weight:700;cursor:pointer}
+.basemap-btns button.on{border-color:var(--gold);background:var(--gold);color:#fff}
+label.check{display:flex;align-items:center;gap:8px;font-size:13.5px;padding:4px 0;cursor:pointer;white-space:nowrap}
+label.check input{width:16px;height:16px;accent-color:var(--gold)}
+.map-tools{position:absolute;right:12px;bottom:14px;display:flex;flex-direction:column;gap:7px;z-index:10}
+.map-tools button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.36);background:rgba(10,26,50,.74);backdrop-filter:blur(6px);color:#fff;font-size:16px;cursor:pointer;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:all .16s}
+.map-tools button:hover{background:rgba(29,68,118,.92);transform:scale(1.06)}
+.map-tools button.on{background:var(--gold);border-color:var(--gold)}
+.map-status{position:absolute;left:62px;bottom:15px;font-size:12px;color:#eaf4ff;background:rgba(10,26,50,.78);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.26);border-radius:8px;padding:4px 10px;z-index:10;max-width:calc(100% - 125px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.compass{position:absolute;left:12px;bottom:12px;width:42px;height:42px;pointer-events:none;z-index:10}
+.info-box{position:absolute;left:12px;bottom:62px;max-width:285px;background:var(--panel);border:1.5px solid var(--gold);border-radius:14px;padding:10px 28px 10px 13px;font-size:13px;line-height:1.65;z-index:11;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.info-box.hidden{display:none}
+.info-box .close-info{position:absolute;right:6px;top:6px;border:none;background:none;color:var(--muted);font-size:16px;line-height:1;cursor:pointer;padding:2px 5px;border-radius:6px}
+.info-box .close-info:hover{background:rgba(181,136,34,.15);color:var(--ink)}
+.info-box .name{font-size:17px;font-weight:800;color:var(--navy)}
+.info-box .en{color:var(--muted);font-size:12px}
+.hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);color:#eaf4ff;background:rgba(10,26,50,.6);backdrop-filter:blur(4px);border-radius:999px;padding:5px 15px;font-size:12.5px;z-index:9;pointer-events:none;white-space:nowrap}
+
+aside.panel{width:342px;flex:none;background:var(--panel);backdrop-filter:blur(10px);border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(10,26,50,.10);display:flex;flex-direction:column;z-index:20;min-height:0}
+.drawer-handle{display:none}
+.tabs{display:flex;border-bottom:2px solid var(--line);flex-shrink:0}
+.tabs button{flex:1;border:none;background:none;color:var(--muted);font-size:14.5px;font-weight:700;padding:12px 4px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button.on{color:var(--navy);border-bottom-color:var(--gold)}
+.tab-page,.station-page{display:none;padding:14px 15px;overflow-y:auto;font-size:13.5px;line-height:1.68}
+.tab-page.on,.station-page.on{display:block}
+.tab-page h3,.station-page h3{margin:0 0 4px;font-size:18.5px;color:var(--navy);letter-spacing:.4px}
+.kicker{color:var(--gold);font-weight:800;font-size:12px;letter-spacing:1.8px}
+.station-head{background:linear-gradient(150deg,rgba(29,68,118,.12),rgba(181,136,34,.12));border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:11px}
+.proj-btns{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.proj-btns button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 6px;font-size:13.5px;cursor:pointer;transition:all .15s;box-shadow:0 1px 2px rgba(10,26,50,.05)}
+.proj-btns button:hover{border-color:var(--gold)}
+.proj-btns button.on{border-color:var(--gold);background:linear-gradient(135deg,#c99a2e,#b58822);color:#fff;font-weight:800;box-shadow:0 4px 12px rgba(181,136,34,.35)}
+.flatten{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin:12px 0 8px}
+.flatten input[type=range]{flex:1;accent-color:var(--gold)}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:6px}
+.primary-btn{width:100%;border:none;background:linear-gradient(135deg,#1d4476,#16325b);color:#fff;border-radius:10px;padding:10px 8px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(22,50,91,.3)}
+html[data-theme="dark"] .primary-btn{color:#0b1424;background:linear-gradient(135deg,#e5c675,#c99a2e)}
+.ghost-btn{width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 8px;font-size:13.5px;font-weight:700;cursor:pointer}
+.ghost-btn.on{border-color:var(--gold);background:rgba(181,136,34,.16);color:var(--navy)}
+.compare-btns{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.compare-btns button{border:1.5px solid var(--compare);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 11px;font-size:14px;cursor:pointer;text-align:left}
+.compare-btns button.on{background:var(--compare);color:#fff;font-weight:800}
+.bar-wrap{margin:10px 0}
+.bar-item{margin-bottom:7px;font-size:12.5px}
+.bar-head{display:flex;justify-content:space-between;margin-bottom:2px}
+.bar-track{height:10px;background:rgba(22,50,91,.1);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;transition:width .35s}
+.guide ol{margin:8px 0;padding-left:20px}
+.guide button,.pill-btns button{border:1.5px solid var(--gold);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:12.5px;cursor:pointer;margin:4px 4px 0 0;font-weight:600}
+.pill-btns button.on{background:var(--gold);color:#fff}
+.dest-btns,.mode-btns{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0;background:rgba(22,50,91,.07);border:1px solid var(--line);border-radius:11px;padding:4px}
+.dest-btns button,.mode-btns button{border:1px solid transparent;background:transparent;color:var(--ink);border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;font-weight:600}
+.dest-btns button:hover,.mode-btns button:hover{background:rgba(181,136,34,.16)}
+.dest-btns button.on,.mode-btns button.on{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:800}
+.clock-list{margin:6px 0}
+.clock-row{display:flex;justify-content:space-between;align-items:center;width:100%;border:none;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:6px 6px;font-size:13.5px;cursor:pointer;text-align:left;border-radius:7px;transition:background .15s}
+.clock-row:hover{background:rgba(181,136,34,.10)}
+.clock-row b{font-variant-numeric:tabular-nums;color:var(--navy)}
+.legend{font-size:12px;line-height:1.95;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:8px 11px;margin:8px 0}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:5px;margin-left:6px;vertical-align:-2px;border:1px solid rgba(0,0,0,.22)}
+.legend i:first-child{margin-left:0}
+.note{font-size:11.5px;color:var(--muted);line-height:1.55;margin:8px 0 0}
+.explain-card{background:linear-gradient(160deg,rgba(29,68,118,.09),rgba(181,136,34,.09));border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:13px;line-height:1.7}
+.explain-card strong{color:var(--navy)}
+.ctrl-row{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px}
+.ctrl-row select{flex:1;border:1.5px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--card);color:var(--ink);font-size:13px}
+.mini-svg{width:100%;height:auto;display:block;border-radius:10px;background:var(--card);border:1px solid var(--line);margin:8px 0}
+
+.graticule,.deform,.lat-label,.place-label,.ocean-label,.compare-label,.tz-label,.ov-label,.plate-label,.plate-line,.wind-arrow,.flight-line,.enso-pulse,.idl-line,.cell-arc{pointer-events:none}
+.tz-label,.ov-label{font-size:11px;fill:#fff;font-weight:700;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:rgba(5,16,34,.92);stroke-width:3.2;stroke-linejoin:round}
+.tz-label{font-size:10px;fill:#ffe8a3}
+.idl-line{fill:none;stroke:#ff7043;stroke-width:1.7;stroke-dasharray:6 4}
+.plate-line{fill:none;stroke:rgba(255,120,72,.92);stroke-width:1.8;stroke-dasharray:7 4;stroke-linecap:round}
+.plate-label{font-size:11.5px;fill:#ffc1a8;font-weight:800;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:rgba(5,16,34,.92);stroke-width:3.5;stroke-linejoin:round}
+.marker{cursor:pointer;stroke:rgba(255,255,255,.95);stroke-width:1.3;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+.wind-arrow{fill:none;stroke:rgba(255,228,140,.88);stroke-width:1.65;stroke-dasharray:4 6;stroke-linecap:round;animation:dashmove 1.1s linear infinite}
+.wind-arrow.paused,.current-warm.paused,.current-cold.paused{animation-play-state:paused}
+.stream-dot{fill:#ffe082;filter:drop-shadow(0 0 4px rgba(255,213,77,.95));pointer-events:none}
+.current-warm{fill:none;stroke:rgba(255,107,94,.95);stroke-width:2.5;stroke-dasharray:8 5;stroke-linecap:round;animation:dashmove 1s linear infinite;cursor:pointer;filter:drop-shadow(0 0 4px rgba(255,107,94,.55))}
+.current-cold{fill:none;stroke:rgba(79,195,247,.95);stroke-width:2.5;stroke-dasharray:8 5;stroke-linecap:round;animation:dashmove 1s linear infinite;cursor:pointer;filter:drop-shadow(0 0 4px rgba(79,195,247,.55))}
+.flight-line{fill:none;stroke:#ffd54d;stroke-width:2.4;stroke-dasharray:7 5;stroke-linecap:round;animation:dashmove .8s linear infinite;filter:drop-shadow(0 0 5px rgba(255,213,77,.75))}
+.pressure-capsule{pointer-events:none}
+.pressure-capsule rect{fill:rgba(165,78,34,.9);stroke:rgba(255,255,255,.6);stroke-width:.8}
+.pressure-capsule text{font-size:10.5px;fill:#fff;font-weight:800;text-anchor:middle}
+@keyframes dashmove{to{stroke-dashoffset:-22}}
+.enso-pulse{animation:ensopulse 2.4s ease-in-out infinite}
+@keyframes ensopulse{0%,100%{fill-opacity:.34}50%{fill-opacity:.62}}
+
+footer{padding:5px 14px;font-size:11px;color:var(--muted);line-height:1.55;background:var(--panel);border-top:1px solid var(--line)}
+#error{display:none;background:#fdecea;border:1.5px solid #c0392b;color:#7b1d12;border-radius:12px;padding:16px;margin:14px;font-size:15px;line-height:1.7}
+#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#09182e;color:#eaf4ff;font-size:16px;z-index:50;pointer-events:none}
+
+@media(max-width:820px){
+ header{padding:6px 10px;gap:6px}
+ header h1{font-size:15px}
+ header .sub{display:none}
+ a.home{padding:3px 10px;font-size:12.5px}
+ .theme-btns{display:none}
+ .search-row{min-width:0;max-width:none;flex:1 1 100%;order:3;margin-left:0}
+ .search-row input{padding:5px 12px;font-size:13.5px}
+ .search-row button{padding:5px 12px;font-size:13.5px}
+ main{flex-direction:column}
+ nav.stations{width:100%;order:0;display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:6px 8px;border-right:none;border-bottom:1.5px solid var(--line);flex-shrink:0}
+ nav.stations::-webkit-scrollbar{display:none}
+ nav.stations h2{display:none}
+ .station{width:auto;flex:0 0 auto;padding:6px 11px;font-size:13px;margin:0 5px 0 0;border-radius:999px;white-space:nowrap}
+ .stage{order:1;flex:1 1 auto;min-height:44dvh}
+ aside.panel{order:2;width:100%;border-left:none;border-top:2px solid var(--gold);max-height:38dvh;border-radius:16px 16px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.3);flex-shrink:0}
+ aside.panel.collapsed{max-height:74px}
+ .drawer-handle{display:block;width:48px;height:5px;border-radius:99px;background:var(--muted);border:none;margin:7px auto 2px;cursor:pointer;padding:0;flex-shrink:0}
+ .tabs button{padding:8px 4px;font-size:13.5px}
+ .tab-page,.station-page{padding:10px 13px}
+ .mode-switch{left:8px;top:8px;padding:2px}
+ .mode-switch button{padding:4px 11px;font-size:12.5px}
+ .layer-wrap{right:8px;top:8px}
+ .layer-wrap>button{padding:5px 11px;font-size:12.5px}
+ .map-tools{right:8px;bottom:10px;gap:5px}
+ .map-tools button{width:35px;height:35px;font-size:15px}
+ .compass{left:8px;bottom:8px;width:36px;height:36px}
+ .map-status{left:50px;bottom:10px;font-size:11px;padding:3px 7px;max-width:calc(100% - 104px)}
+ .info-box{left:8px;bottom:50px;max-width:calc(100% - 62px);font-size:12.5px;padding:8px 26px 8px 11px}
+ .info-box .name{font-size:15.5px}
+ .hint{display:none}
+ footer{display:none}
+}
+</style>
+</head>
+<body>
+<div id="loading">正在載入高解析地球圖層…</div>
+<header>
+<a class="home" href="index.html">← 回首頁</a>
+<div><h1>競業私塾｜互動地球</h1><div class="sub">拖曳地球、攤平地圖，點一點國家看資訊</div></div>
+<div class="search-row"><input id="searchInput" list="countryList" placeholder="搜尋國家（按 / 快速輸入），如：臺灣 / Japan"><datalist id="countryList"></datalist><button id="searchBtn">定位</button></div>
+<div class="theme-btns" id="themeBtns"><button data-theme="light">永晝</button><button data-theme="dark">永夜</button><button data-theme="system">系統</button></div>
+</header>
+<div id="error"></div>
+<main id="app" style="display:none">
+<nav class="stations" aria-label="探險站">
+<h2>探險站</h2>
+<button class="station on" data-station="1"><span class="no">01</span>地圖投影</button>
+<button class="station" data-station="2"><span class="no">02</span>時區與航程</button>
+<button class="station" data-station="3"><span class="no">03</span>山河與板塊</button>
+<button class="station" data-station="4"><span class="no">04</span>風帶與洋流</button>
+<button class="station" data-station="5"><span class="no">05</span>氣候與聖嬰</button>
+<button class="station" data-station="6"><span class="no">06</span>世界人口</button>
+</nav>
+<section class="stage" id="stage">
+<canvas id="landCanvas" width="960" height="600" aria-hidden="true"></canvas>
+<svg id="map" viewBox="0 0 960 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="互動地球儀與世界地圖"></svg>
+<div class="hint">拖曳旋轉・滾輪縮放・點國家看資訊</div>
+<div class="mode-switch"><button id="modeGlobe" class="on">球體</button><button id="modeFlat">平面</button></div>
+<div class="layer-wrap"><button id="layerBtn">圖層 ▾</button>
+<div class="layer-menu" id="layerMenu">
+<div class="layer-title">底圖樣式</div>
+<div class="basemap-btns" id="basemapBtns"><button data-base="relief" class="on">地形浮雕</button><button data-base="satellite">衛星影像</button></div>
+<div class="layer-title">疊加圖層</div>
+<label class="check"><input type="checkbox" id="layerGraticule" checked>經緯線與重要緯線</label>
+<label class="check"><input type="checkbox" id="layerLabels" checked>地名標示</label>
+<label class="check"><input type="checkbox" id="layerBorders" checked>國家與地區界線</label>
+<label class="check"><input type="checkbox" id="layerDeform">變形圓（半徑約 556 公里）</label>
+</div></div>
+<svg class="compass" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="rgba(10,26,50,.76)" stroke="#d9b45c" stroke-width="1.5"/><polygon points="22,5 26,22 22,19 18,22" fill="#e9b949"/><polygon points="22,39 26,22 22,25 18,22" fill="#cfe4f7"/><text x="22" y="15" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">N</text></svg>
+<div class="map-status" id="mapStatus">—</div>
+<div class="info-box" id="infoBox"><button class="close-info" id="closeInfo" aria-label="關閉資訊卡">×</button><div id="infoBody">點地圖上的國家，這裡會顯示它的資訊。</div></div>
+<div class="map-tools">
+<button id="autoRotateBtn" class="on" title="自動旋轉開／關">⟳</button>
+<button id="locateTaiwan" title="定位臺灣">◎</button>
+<button id="resetView" title="重設視角">⌂</button>
+<button id="zoomIn" title="放大">＋</button>
+<button id="zoomOut" title="縮小">－</button>
+</div>
+</section>
+<aside class="panel" id="panel">
+<button class="drawer-handle" id="drawerHandle" aria-label="展開或收合面板"></button>
+<div class="tabs">
+<button data-tab="proj" class="on">投影方式</button>
+<button data-tab="compare">面積比較</button>
+<button data-tab="task">老師任務</button>
+</div>
+<div class="tab-page on" id="tab-proj">
+<div class="station-head"><div class="kicker">01・地圖投影站</div><h3>地球怎麼攤平？</h3><div>球面攤成平面，一定會變形。切換不同投影並拖動攤平滑桿，觀察面積與形狀的變化。</div></div>
+<div class="proj-btns" id="projBtns"></div>
+<div class="flatten"><span>球體</span><input type="range" id="flattenRange" min="0" max="100" value="0" aria-label="攤平進度"><span>平面</span><span id="flattenPct">0%</span></div>
+<div class="btn-row"><button class="primary-btn" id="flattenBtn">攤平地球</button><button class="ghost-btn" id="deformToggleBtn">顯示變形圓</button></div>
+<div class="explain-card"><p class="proj-desc" id="projDesc" style="margin:0"></p></div>
+</div>
+<div class="tab-page" id="tab-compare">
+<div class="station-head"><div class="kicker">面積比較</div><h3>看起來一樣大，真的嗎？</h3><div>選一組同圖比較，切換「麥卡托」與「等積投影」，對照視覺大小與真實面積的差距。</div></div>
+<div class="compare-btns" id="compareBtns"></div>
+<div class="bar-wrap" id="compareBars"></div>
+<div class="explain-card" id="compareResult">選一組比較，看看地圖上的大小和真實面積差多少。</div>
+</div>
+<div class="tab-page guide" id="tab-task">
+<div class="station-head"><div class="kicker">老師任務</div><h3>找找看</h3><div>哪一種投影讓格陵蘭和非洲的面積比例最接近真實？照步驟點點看：</div></div>
+<ol><li>先切到麥卡托投影，開「格陵蘭 ↔ 非洲」比較，格陵蘭看起來有多大？</li>
+<li>再切到等積投影，同樣的比較，比例變了嗎？</li>
+<li>打開變形圓，看看高緯度的圓被拉長了多少。</li></ol>
+<button data-guide="mercator">① 麥卡托＋比較</button><button data-guide="mollweide">② 等積投影</button><button data-guide="deform">③ 變形圓</button>
+</div>
+
+<div class="station-page" id="station-2">
+<div class="station-head"><div class="kicker">02・時區與航程站</div><h3>現在幾點？飛多久？</h3><div>地球每 15 經度差 1 小時。深藍陰影是黑夜（晨昏線），橘紅虛線是國際換日線，國家與地名皆清楚可見。</div></div>
+<label class="check"><input type="checkbox" id="st2DayNight" checked>顯示晝夜晨昏線與太陽直射點</label>
+<div class="flatten" style="margin:6px 0"><span>UTC</span><input type="range" id="utcSlider" min="0" max="1439" value="720" aria-label="UTC 時間"><span id="utcText">12:00</span></div>
+<div class="pill-btns" id="seasonBtns">
+<button data-season="now" class="on">現在</button><button data-season="spring">春分</button><button data-season="summer">夏至</button><button data-season="autumn">秋分</button><button data-season="winter">冬至</button>
+</div>
+<div class="clock-list" id="clockList"></div>
+<div style="margin-top:8px"><strong>從臺北出發的大圓航線：</strong></div>
+<div class="ctrl-row"><span>巡航時速</span><select id="flightSpeed"><option value="650">650 km/h</option><option value="750">750 km/h</option><option value="850" selected>850 km/h（客機）</option><option value="950">950 km/h</option></select></div>
+<div class="dest-btns" id="flightBtns"></div>
+<div class="explain-card" id="flightResult">選目的地，看看大圓航線、距離與約飛行時間。</div>
+<p class="note">飛行時間為直線大圓距離估算，不含起降與轉機；時區與換日線為教學示意。</p>
+</div>
+
+<div class="station-page" id="station-3">
+<div class="station-head"><div class="kicker">03・山河與板塊站</div><h3>山河在哪裡？</h3><div>橘色虛線是主要板塊邊界，臺灣位在歐亞板塊與菲律賓海板塊交界，所以地震多、山脈高聳。點標記看介紹。</div></div>
+<div class="pill-btns" id="st3FocusBtns">
+<button data-focus="121,23.5,2.2">聚焦臺灣</button><button data-focus="145,25,1.0">環太平洋</button><button data-focus="85,28,1.5">喜馬拉雅</button><button data-focus="-28,15,1.1">大西洋中洋脊</button>
+</div>
+<div style="margin-top:8px">
+<label class="check"><input type="checkbox" id="st3Plate" checked>板塊邊界與板塊名稱</label>
+<label class="check"><input type="checkbox" id="st3Mount" checked>主要山脈（▲）</label>
+<label class="check"><input type="checkbox" id="st3River" checked>主要河川（●）</label>
+<label class="check"><input type="checkbox" id="st3Volcano" checked>著名火山（◆）</label>
+</div>
+<div class="explain-card"><strong>觀察重點：</strong>把「地形浮雕」底圖與板塊邊界對照看，可以發現喜馬拉雅山脈、安地斯山脈與環太平洋火山帶都緊貼著板塊交界！</div>
+<p class="note">板塊邊界為簡化示意線，山高與河長為約數。</p>
+</div>
+
+<div class="station-page" id="station-4">
+<div class="station-head"><div class="kicker">04・風帶與洋流站</div><h3>風往哪吹？水往哪流？</h3><div>低緯信風往西吹、中緯西風往東吹；洋流紅色為暖流、藍色為涼流，點洋流可看名稱與影響。</div></div>
+<div class="mode-btns" id="st4ModeBtns"><button data-st4="both" class="on">疊圖</button><button data-st4="wind">行星風系</button><button data-st4="current">表層洋流</button></div>
+<label class="check"><input type="checkbox" id="st4Pressure" checked>顯示氣壓帶與球外三圈環流</label>
+<div class="btn-row"><button class="ghost-btn" id="st4PauseBtn">暫停流向動畫</button><button class="ghost-btn" id="st4EquatorBtn">正視赤道</button></div>
+<div class="legend"><i style="background:#ff6b5e"></i>暖流（暖水帶往高緯）<br><i style="background:#4fc3f7"></i>涼流（涼水帶往低緯）</div>
+<div class="explain-card"><strong>三圈環流口訣：</strong>赤道受熱上升（低壓）→ 30° 副熱帶下沉（高壓，乾燥多沙漠）→ 60° 副極地上升（低壓）→ 兩極冷空氣下沉（高壓）。</div>
+<p class="note">風帶緯度與洋流路徑為教學示意。</p>
+</div>
+
+<div class="station-page" id="station-5">
+<div class="station-head"><div class="kicker">05・氣候與聖嬰站</div><h3>哪裡熱？哪裡冷？</h3><div>半透明色塊呈現主要氣候帶，地形與國界仍看得見。切換聖嬰／反聖嬰觀察赤道太平洋剖面與海水變化。</div></div>
+<div class="mode-btns" id="ensoBtns"><button data-enso="normal" class="on">正常年</button><button data-enso="elnino">聖嬰年</button><button data-enso="lanina">反聖嬰年</button></div>
+<svg class="mini-svg" id="ensoDiagram" viewBox="0 0 300 112" aria-label="赤道太平洋斜溫層剖面圖"></svg>
+<div class="explain-card" id="ensoDesc"></div>
+<div class="legend"><i style="background:#e4572e"></i>熱帶<i style="background:#e9c46a"></i>乾燥<i style="background:#7fb069"></i>溫帶<i style="background:#5e8b7e"></i>寒帶<i style="background:#cfe8f5"></i>極地</div>
+<div style="margin-top:8px"><strong>代表城市氣候圖（月均溫／月雨量）：</strong></div>
+<div class="ctrl-row"><select id="climateCitySel"></select></div>
+<svg class="mini-svg" id="climateChart" viewBox="0 0 300 132" aria-label="城市氣候圖"></svg>
+<p class="note">氣候帶依緯度與主要地區簡化；城市月均溫與降水量為氣候常年約數。</p>
+</div>
+
+<div class="station-page" id="station-6">
+<div class="station-head"><div class="kicker">06・世界人口站</div><h3>人住在哪裡？</h3><div>世界人口約 <strong>82 億</strong>。國家依人口分級半透明填色，地形仍透得出來；點洲別或國家可飛過去觀察。</div></div>
+<div class="legend"><i style="background:#7f1d1d"></i>5 億+<i style="background:#c0392b"></i>1–5 億<i style="background:#e67e22"></i>5千萬–1億<i style="background:#f1c40f"></i>2–5千萬<i style="background:#a9dfbf"></i>5百萬–2千萬<i style="background:#d5f5e3"></i>5百萬以下</div>
+<div><strong>各洲人口分布（點選定位）：</strong></div>
+<div class="bar-wrap" id="contPopBars"></div>
+<div><strong>人口前五大國家：</strong></div>
+<div class="clock-list" id="topPopList"></div>
+<p class="note">人口為聯合國近年估計約數，教學示意。</p>
+</div>
+</aside>
+</main>
+<footer>資料來源：衛星影像與高程資料為 NASA Blue Marble &amp; Topography（公開領域，經 three-globe 整理，本頁即時合成地形暈渲浮雕）；國家邊界為 Natural Earth（公開領域，經 world-atlas 整理，countries-50m 高解析海岸線，失敗自動改用 110m）；繪圖函式庫 D3.js、d3-geo-projection 與 TopoJSON Client（BSD 授權，jsDelivr CDN）。面積、人口、板塊、風帶、洋流、氣候與時區為教學示意約數。</footer>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3-geo-projection@4"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-simplify@3"></script>
+<script>
+(function(){
+"use strict";
+var W=960,H=600;
+function showError(msg){document.getElementById("loading").style.display="none";var e=document.getElementById("error");e.style.display="block";e.innerHTML="<strong>地球圖層載入失敗。</strong><br>"+msg+"<br>請確認網路連線後重新整理頁面；若學校網路擋住 CDN，請換一個網路再試。";}
+if(typeof d3==="undefined"||typeof topojson==="undefined"){showError("繪圖函式庫（D3 / TopoJSON）沒有載入成功。");return;}
+
+/* === 主題切換（localStorage key：math_note_theme） === */
+var THEME_KEY="math_note_theme";
+function applyTheme(mode){var dark=mode==="dark"||(mode==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",dark?"dark":"light");document.querySelectorAll("#themeBtns button").forEach(function(b){b.classList.toggle("on",b.dataset.theme===mode);});}
+var savedTheme="system";try{savedTheme=localStorage.getItem(THEME_KEY)||"system";}catch(e){}
+applyTheme(savedTheme);
+document.querySelectorAll("#themeBtns button").forEach(function(b){b.addEventListener("click",function(){savedTheme=b.dataset.theme;try{localStorage.setItem(THEME_KEY,savedTheme);}catch(e){}applyTheme(savedTheme);});});
+
+/* === 基礎資料 === */
+var ZH={"Taiwan":"臺灣","China":"中國","Japan":"日本","South Korea":"南韓","North Korea":"北韓","Mongolia":"蒙古","Philippines":"菲律賓","Vietnam":"越南","Thailand":"泰國","Myanmar":"緬甸","Malaysia":"馬來西亞","Indonesia":"印尼","Singapore":"新加坡","Cambodia":"柬埔寨","Laos":"寮國","India":"印度","Pakistan":"巴基斯坦","Bangladesh":"孟加拉","Nepal":"尼泊爾","Sri Lanka":"斯里蘭卡","Kazakhstan":"哈薩克","Uzbekistan":"烏茲別克","Turkmenistan":"土庫曼","Afghanistan":"阿富汗","Iran":"伊朗","Iraq":"伊拉克","Saudi Arabia":"沙烏地阿拉伯","Turkey":"土耳其","Israel":"以色列","Yemen":"葉門","Oman":"阿曼","United Arab Emirates":"阿拉伯聯合大公國","Qatar":"卡達","Kuwait":"科威特","Jordan":"約旦","Syria":"敘利亞","Lebanon":"黎巴嫩","Russia":"俄羅斯","Ukraine":"烏克蘭","Belarus":"白俄羅斯","Poland":"波蘭","Germany":"德國","France":"法國","Spain":"西班牙","Portugal":"葡萄牙","Italy":"義大利","United Kingdom":"英國","Ireland":"愛爾蘭","Netherlands":"荷蘭","Belgium":"比利時","Switzerland":"瑞士","Austria":"奧地利","Czechia":"捷克","Slovakia":"斯洛伐克","Hungary":"匈牙利","Romania":"羅馬尼亞","Bulgaria":"保加利亞","Greece":"希臘","Sweden":"瑞典","Norway":"挪威","Finland":"芬蘭","Denmark":"丹麥","Iceland":"冰島","Estonia":"愛沙尼亞","Latvia":"拉脫維亞","Lithuania":"立陶宛","Croatia":"克羅埃西亞","Serbia":"塞爾維亞","Bosnia and Herz.":"波士尼亞","Albania":"阿爾巴尼亞","North Macedonia":"北馬其頓","Montenegro":"蒙特內哥羅","Slovenia":"斯洛維尼亞","Moldova":"摩爾多瓦","United States of America":"美國","Canada":"加拿大","Mexico":"墨西哥","Guatemala":"瓜地馬拉","Cuba":"古巴","Haiti":"海地","Dominican Rep.":"多明尼加","Panama":"巴拿馬","Costa Rica":"哥斯大黎加","Colombia":"哥倫比亞","Venezuela":"委內瑞拉","Ecuador":"厄瓜多","Peru":"祕魯","Brazil":"巴西","Bolivia":"玻利維亞","Paraguay":"巴拉圭","Chile":"智利","Argentina":"阿根廷","Uruguay":"烏拉圭","Guyana":"蓋亞那","Suriname":"蘇利南","Greenland":"格陵蘭","Egypt":"埃及","Libya":"利比亞","Tunisia":"突尼西亞","Algeria":"阿爾及利亞","Morocco":"摩洛哥","Sudan":"蘇丹","S. Sudan":"南蘇丹","Ethiopia":"衣索比亞","Somalia":"索馬利亞","Kenya":"肯亞","Tanzania":"坦尚尼亞","Uganda":"烏干達","Mozambique":"莫三比克","Madagascar":"馬達加斯加","South Africa":"南非","Namibia":"納米比亞","Botswana":"波札那","Zimbabwe":"辛巴威","Zambia":"尚比亞","Angola":"安哥拉","Dem. Rep. Congo":"剛果民主共和國","Congo":"剛果共和國","Nigeria":"奈及利亞","Cameroon":"喀麥隆","Chad":"查德","Niger":"尼日","Mali":"馬利","Mauritania":"茅利塔尼亞","Burkina Faso":"布吉納法索","Ghana":"迦納","Ivory Coast":"象牙海岸","Guinea":"幾內亞","Senegal":"塞內加爾","Central African Rep.":"中非共和國","Eritrea":"厄利垂亞","Djibouti":"吉布地","Rwanda":"盧安達","Burundi":"蒲隆地","Malawi":"馬拉威","Lesotho":"賴索托","eSwatini":"史瓦帝尼","Gabon":"加彭","Eq. Guinea":"赤道幾內亞","Benin":"貝南","Togo":"多哥","Liberia":"賴比瑞亞","Sierra Leone":"獅子山","Guinea-Bissau":"幾內亞比索","Gambia":"甘比亞","W. Sahara":"西撒哈拉","Australia":"澳洲","New Zealand":"紐西蘭","Papua New Guinea":"巴布亞紐幾內亞","Fiji":"斐濟","Solomon Is.":"索羅門群島","Vanuatu":"萬那杜","New Caledonia":"新喀里多尼亞","Antarctica":"南極洲","Fr. S. Antarctic Lands":"法屬南極領地","Puerto Rico":"波多黎各"};
+var CONTINENT={};
+function setCont(names,c){names.split(",").forEach(function(n){CONTINENT[n.trim()]=c;});}
+setCont("Taiwan,China,Japan,South Korea,North Korea,Mongolia,Philippines,Vietnam,Thailand,Myanmar,Malaysia,Indonesia,Singapore,Cambodia,Laos,India,Pakistan,Bangladesh,Nepal,Sri Lanka,Kazakhstan,Uzbekistan,Turkmenistan,Afghanistan,Iran,Iraq,Saudi Arabia,Turkey,Israel,Yemen,Oman,United Arab Emirates,Qatar,Kuwait,Jordan,Syria,Lebanon,Bhutan,Brunei,Timor-Leste,Kyrgyzstan,Tajikistan,Georgia,Armenia,Azerbaijan,Cyprus,Palestine","亞洲");
+setCont("Russia,Ukraine,Belarus,Poland,Germany,France,Spain,Portugal,Italy,United Kingdom,Ireland,Netherlands,Belgium,Switzerland,Austria,Czechia,Slovakia,Hungary,Romania,Bulgaria,Greece,Sweden,Norway,Finland,Denmark,Iceland,Estonia,Latvia,Lithuania,Croatia,Serbia,Bosnia and Herz.,Albania,North Macedonia,Montenegro,Slovenia,Moldova,Luxembourg,Kosovo","歐洲");
+setCont("United States of America,Canada,Mexico,Guatemala,Cuba,Haiti,Dominican Rep.,Panama,Costa Rica,Greenland,Belize,Honduras,El Salvador,Nicaragua,Jamaica,Bahamas,Puerto Rico,Trinidad and Tobago","北美洲");
+setCont("Colombia,Venezuela,Ecuador,Peru,Brazil,Bolivia,Paraguay,Chile,Argentina,Uruguay,Guyana,Suriname,Falkland Is.","南美洲");
+setCont("Egypt,Libya,Tunisia,Algeria,Morocco,Sudan,S. Sudan,Ethiopia,Somalia,Kenya,Tanzania,Uganda,Mozambique,Madagascar,South Africa,Namibia,Botswana,Zimbabwe,Zambia,Angola,Dem. Rep. Congo,Congo,Nigeria,Cameroon,Chad,Niger,Mali,Mauritania,Burkina Faso,Ghana,Ivory Coast,Guinea,Senegal,Central African Rep.,Eritrea,Djibouti,Rwanda,Burundi,Malawi,Lesotho,eSwatini,Gabon,Eq. Guinea,Benin,Togo,Liberia,Sierra Leone,Guinea-Bissau,Gambia,W. Sahara","非洲");
+setCont("Australia,New Zealand,Papua New Guinea,Fiji,Solomon Is.,Vanuatu,New Caledonia","大洋洲");
+setCont("Antarctica,Fr. S. Antarctic Lands","南極洲");
+var AFRICA_IDS=["012","024","072","108","120","140","148","178","180","204","226","231","232","262","266","270","288","324","384","404","426","430","434","450","454","466","478","504","508","516","562","566","624","686","694","706","710","716","728","729","732","748","768","788","800","834","854","894"];
+var AREA_PAIRS=[
+ {key:"gl-af",label:"格陵蘭 ↔ 非洲",view:[-15,-15],a:{name:"格陵蘭",ids:["304"],area:216,lon:-42,lat:72},b:{name:"非洲",ids:AFRICA_IDS,area:3037,lon:20,lat:5}},
+ {key:"ru-af",label:"俄羅斯 ↔ 非洲",view:[-45,-25],a:{name:"俄羅斯",ids:["643"],area:1709,lon:95,lat:62},b:{name:"非洲",ids:AFRICA_IDS,area:3037,lon:20,lat:5}},
+ {key:"ca-au",label:"加拿大 ↔ 澳洲",view:[170,-20],a:{name:"加拿大",ids:["124"],area:998,lon:-106,lat:57},b:{name:"澳洲",ids:["036"],area:769,lon:134,lat:-25}}];
+var PROJECTIONS=[
+ {key:"robinson",name:"折衷投影（Robinson）",raw:function(){return d3.geoRobinsonRaw;},desc:"面積與形狀都不完全正確，但整體比例最自然順眼，課本世界地圖最常用。適合認識全球分布。"},
+ {key:"mercator",name:"麥卡托投影",raw:function(){return d3.geoMercatorRaw;},desc:"角度正確、航海定向方便；但高緯度面積被大幅放大，格陵蘭看起來快和非洲一樣大，其實非洲約是它的 14 倍。"},
+ {key:"mollweide",name:"等積投影（Mollweide）",raw:function(){return d3.geoMollweideRaw;},desc:"面積比例完全正確，格陵蘭和非洲的大小關係最接近真實；代價是邊緣形狀被壓扁。"},
+ {key:"sinusoidal",name:"正弦曲線投影",raw:function(){return d3.geoSinusoidalRaw;},desc:"面積正確，中央經線與赤道附近形狀也準；離中央越遠，邊緣越歪斜。適合比較各國面積。"},
+ {key:"equirectangular",name:"等距圓柱投影",raw:function(){return d3.geoEquirectangularRaw;},desc:"經緯線都是直線、間距相等，最好讀座標；越靠近兩極東西向拉得越開，面積嚴重放大。"}];
+var POP={"India":1450,"China":1410,"United States of America":340,"Indonesia":283,"Pakistan":251,"Nigeria":232,"Brazil":216,"Bangladesh":173,"Russia":144,"Mexico":130,"Ethiopia":129,"Japan":124,"Philippines":115,"Egypt":116,"Vietnam":101,"Iran":91,"Turkey":87,"Germany":84,"Thailand":71,"United Kingdom":69,"France":66,"Italy":59,"South Africa":63,"Tanzania":67,"Myanmar":54,"South Korea":51,"Colombia":52,"Kenya":56,"Uganda":50,"Argentina":46,"Algeria":46,"Sudan":50,"Iraq":45,"Afghanistan":41,"Poland":38,"Canada":41,"Morocco":37,"Saudi Arabia":33,"Ukraine":38,"Uzbekistan":36,"Peru":34,"Malaysia":34,"Angola":36,"Mozambique":33,"Ghana":34,"Yemen":40,"Nepal":29,"Venezuela":28,"Madagascar":31,"Cameroon":28,"Ivory Coast":31,"North Korea":26,"Australia":26,"Niger":26,"Taiwan":23,"Sri Lanka":21,"Burkina Faso":23,"Mali":23,"Chile":19,"Romania":19,"Kazakhstan":20,"Zambia":20,"Guatemala":18,"Ecuador":18,"Netherlands":17,"Cambodia":17,"Chad":19,"Somalia":18,"Zimbabwe":16,"Guinea":14,"Rwanda":14,"Benin":13,"Tunisia":12,"Bolivia":12,"Belgium":11,"Cuba":11,"Haiti":11,"Jordan":11,"Czechia":10,"Portugal":10,"Sweden":10,"Greece":10,"Azerbaijan":10,"Hungary":10,"Belarus":9,"United Arab Emirates":9,"Tajikistan":10,"Austria":9,"Switzerland":8,"Israel":9,"Togo":8,"Sierra Leone":8,"Laos":7,"Paraguay":6,"Bulgaria":6,"Serbia":6,"Nicaragua":6,"El Salvador":6,"Singapore":6,"Denmark":5,"Finland":5,"Norway":5,"Slovakia":5,"Ireland":5,"New Zealand":5,"Costa Rica":5,"Panama":4,"Croatia":3,"Mongolia":3,"Uruguay":3,"Lithuania":2,"Slovenia":2,"Latvia":1,"Estonia":1,"Cyprus":1,"Fiji":0.9,"Greenland":0.06,"Iceland":0.4,"Qatar":2,"Kuwait":4,"Oman":4,"Lebanon":5,"Mauritania":4,"Eritrea":3,"Gambia":2,"Botswana":2,"Namibia":3,"Gabon":2,"Lesotho":2,"eSwatini":1,"Djibouti":1,"Eq. Guinea":1,"Guinea-Bissau":2,"Liberia":5,"Central African Rep.":5,"Congo":6,"Dem. Rep. Congo":105,"S. Sudan":11,"Libya":7,"Senegal":17,"Burundi":13,"Malawi":20,"Papua New Guinea":10,"Bhutan":0.8,"Brunei":0.4,"Timor-Leste":1,"Kyrgyzstan":6,"Turkmenistan":6,"Armenia":2,"Georgia":3,"Moldova":2,"Albania":2,"North Macedonia":1,"Montenegro":0.6,"Bosnia and Herz.":3,"Luxembourg":0.6};
+var CONT_POP=[{name:"亞洲",pop:48.0,pct:58.5,color:"#d97706",view:[-100,-28]},{name:"非洲",pop:15.2,pct:18.5,color:"#16a34a",view:[-20,-4]},{name:"歐洲",pop:7.4,pct:9.0,color:"#2563eb",view:[-15,-50]},{name:"北美洲",pop:6.1,pct:7.4,color:"#9333ea",view:[98,-38]},{name:"南美洲",pop:4.4,pct:5.4,color:"#db2777",view:[60,15]},{name:"大洋洲",pop:0.46,pct:0.6,color:"#0891b2",view:[-138,24]}];
+var CITIES=[["臺北",121.5,25,"Asia/Taipei"],["東京",139.7,35.7,"Asia/Tokyo"],["首爾",127,37.5,"Asia/Seoul"],["新加坡",103.8,1.35,"Asia/Singapore"],["曼谷",100.5,13.8,"Asia/Bangkok"],["雪梨",151.2,-33.9,"Australia/Sydney"],["倫敦",-0.1,51.5,"Europe/London"],["巴黎",2.3,48.9,"Europe/Paris"],["紐約",-74,40.7,"America/New_York"],["洛杉磯",-118.2,34,"America/Los_Angeles"]];
+var FLIGHTS=[["東京",139.7,35.7],["大阪",135.5,34.7],["首爾",127,37.5],["曼谷",100.5,13.8],["新加坡",103.8,1.35],["雪梨",151.2,-33.9],["洛杉磯",-118.2,34],["倫敦",-0.1,51.5]];
+var PLATES=[
+ {name:"太平洋板塊",label:[-158,-8],line:[[-170,55],[-160,52],[-145,60],[-130,48],[-125,40],[-112,28],[-105,18],[-95,12],[-85,5],[-80,-5],[-75,-25],[-73,-45],[-75,-55],[-140,-58],[-175,-52],[175,-45],[178,-30],[172,-15],[168,-5],[160,5],[155,15],[150,25],[145,35],[142,45],[150,52],[160,55],[170,58]]},
+ {name:"菲律賓海板塊",label:[134,18],line:[[142,45],[140,35],[138,30],[132,28],[128,26],[124,24],[122,22],[121,18],[122,14],[126,10],[130,6],[135,5],[140,8],[144,12],[146,20],[145,30],[142,40]]},
+ {name:"歐亞板塊",label:[82,48],line:[[122,22],[118,28],[110,32],[100,34],[90,35],[80,36],[72,38],[62,36],[52,34],[45,38],[38,39],[30,39],[20,40],[12,42],[2,44],[-6,44],[-12,48],[-20,55],[-18,65],[-10,70],[20,72],[60,72],[100,74],[140,72],[170,68],[178,64]]},
+ {name:"大西洋中洋脊",label:[-24,5],line:[[-18,66],[-20,52],[-28,40],[-40,25],[-42,12],[-28,0],[-14,-15],[-12,-30],[-15,-45],[-18,-54]]},
+ {name:"安地斯山脈帶",label:[-70,-22],line:[[-78,5],[-76,-5],[-72,-18],[-70,-30],[-72,-42],[-74,-52]]},
+ {name:"東非裂谷",label:[38,2],line:[[40,14],[38,8],[36,0],[34,-8],[35,-18]]}];
+var MOUNTAINS=[["喜馬拉雅山脈",85,28,"聖母峰約 8,849 公尺"],["安地斯山脈",-70,-20,"阿空加瓜山約 6,961 公尺"],["洛磯山脈",-112,42,"埃爾伯特山約 4,401 公尺"],["阿爾卑斯山脈",9,46.5,"白朗峰約 4,808 公尺"],["中央山脈",121,23.8,"玉山約 3,952 公尺"],["阿特拉斯山脈",-6,31,"圖卜卡勒山約 4,167 公尺"],["大分水嶺",149,-30,"科修斯科山約 2,228 公尺"],["天山山脈",80,42,"托木爾峰約 7,439 公尺"]];
+var RIVERS=[["尼羅河",31,22,"約 6,650 公里"],["亞馬孫河",-62,-3,"約 6,400 公里"],["長江",112,31,"約 6,300 公里"],["密西西比河",-91,35,"約 3,730 公里"],["恆河",86,24,"約 2,525 公里"],["濁水溪",120.7,23.8,"約 187 公里，臺灣最長"],["多瑙河",22,45,"約 2,850 公里"],["黃河",110,37,"約 5,464 公里"]];
+var VOLCANOES=[["大屯火山群",121.55,25.18,"臺灣北部活火山群，有溫泉與噴氣孔"],["富士山",138.73,35.36,"日本最高峰（3,776 公尺），成層火山"],["基勞威亞火山",-155.29,19.41,"夏威夷熱點火山，全球最活躍之一"],["維蘇威火山",14.43,40.82,"義大利名火山，西元 79 年掩埋龐貝城"],["喀拉喀托火山",105.42,-6.10,"印尼巽他海峽著名火山"]];
+var CURRENTS=[
+ ["黑潮",1,[[122,24],[128,29],[133,33],[138,35],[142,37],[146,40]]],
+ ["北赤道洋流",1,[[155,12],[140,13],[125,14]]],
+ ["加利福尼亞洋流",0,[[-128,42],[-124,35],[-120,28],[-115,22]]],
+ ["秘魯涼流",0,[[-76,-45],[-76,-32],[-78,-20],[-82,-8],[-90,0]]],
+ ["北大西洋暖流",1,[[-78,32],[-70,38],[-55,42],[-40,48],[-25,55],[-10,60]]],
+ ["巴西暖流",1,[[-42,-18],[-48,-28],[-54,-38]]],
+ ["東澳暖流",1,[[154,-24],[154,-32],[152,-40]]],
+ ["阿古拉斯洋流",1,[[38,-22],[36,-30],[32,-38],[26,-42]]],
+ ["西澳涼流",0,[[108,-35],[110,-26],[112,-18]]],
+ ["拉布拉多涼流",0,[[-55,56],[-52,48],[-48,42]]]];
+var DENSE=[["東亞",118,32],["南亞",79,22],["東南亞",106,12],["西歐",6,50],["北美東岸",-76,39],["尼羅河三角洲",31,30],["巴西東南",-47,-22],["日本本州",138,37]];
+var PLACES=[
+ ["臺灣",121,23.5,1],["中國",104,35,1],["日本",138,36.5,1],["印度",79,22,1],["俄羅斯",95,62,1],
+ ["美國",-98,39,1],["加拿大",-106,57,1],["巴西",-52,-10,1],["澳洲",134,-25,1],["埃及",30,27,1],
+ ["南非",25,-29,1],["法國",2,47,1],["格陵蘭",-42,72,1],
+ ["南韓",127.8,36.5,2],["菲律賓",122,13,2],["泰國",101,15.5,2],["越南",107,15,2],["印尼",114,-2,2],
+ ["蒙古",104,47,2],["哈薩克",67,48,2],["沙烏地阿拉伯",45,24,2],["土耳其",35,39,2],["英國",-2,54,2],
+ ["德國",10,51,2],["西班牙",-4,40,2],["義大利",12.5,42.5,2],["烏克蘭",32,49,2],["墨西哥",-102,23,2],
+ ["阿根廷",-64,-35,2],["祕魯",-75,-10,2],["哥倫比亞",-74,4,2],["奈及利亞",8,10,2],["衣索比亞",40,9,2],
+ ["肯亞",38,1,2],["阿爾及利亞",2,28,2],["紐西蘭",172,-42,2]];
+var OCEANS=[["大西洋",-32,16],["印度洋",78,-22],["北冰洋",0,84]];
+var IMPORTANT_LATS=[{lat:66.5,name:"北極圈 66.5°N"},{lat:23.5,name:"北回歸線 23.5°N"},{lat:0,name:"赤道 0°"},{lat:-23.5,name:"南回歸線 23.5°S"},{lat:-66.5,name:"南極圈 66.5°S"}];
+var CLIMATE_CITIES=[
+ {name:"臺北（副熱帶季風）",lon:121.5,lat:25,t:[16,16.5,18.5,22,25.5,28,29.5,29,27.5,24.5,21.5,18],p:[85,170,180,175,235,325,245,320,310,150,80,75]},
+ {name:"新加坡（熱帶雨林）",lon:103.8,lat:1.35,t:[26.5,27,27.5,28,28.5,28.5,28,28,27.5,27.5,27,26.5],p:[240,160,170,155,170,160,150,170,165,190,250,290]},
+ {name:"開羅（熱帶沙漠）",lon:31.2,lat:30,t:[14,15.5,18,21.5,25,28,28.5,28.5,26.5,23.5,19,15],p:[5,4,4,2,1,0,0,0,0,1,4,6]},
+ {name:"倫敦（溫帶海洋）",lon:-0.1,lat:51.5,t:[5,5.5,7.5,10,13.5,16.5,18.5,18,15.5,12,8,5.5],p:[55,41,42,44,49,45,45,50,49,68,59,55]},
+ {name:"東京（溫帶季風）",lon:139.7,lat:35.7,t:[5.5,6,9.5,14.5,19,22,26,27,23.5,18,12.5,7.5],p:[52,56,118,125,153,168,154,168,210,198,92,51]},
+ {name:"雪梨（南半球溫帶）",lon:151.2,lat:-33.9,t:[23,23,21.5,19,16,13.5,12.5,13.5,16,18.5,20,22],p:[102,118,130,127,120,132,97,81,68,77,84,78]}
+];
+
+function fmtPop(m){return m>=100?(m/100).toFixed(m%100?1:0)+" 億":m>=1?Math.round(m*100)+" 萬":Math.round(m*1000)+" 千";}
+function popColor(m){if(m==null)return"#9aa5b1";if(m>=500)return"#7f1d1d";if(m>=100)return"#c0392b";if(m>=50)return"#e67e22";if(m>=20)return"#f1c40f";if(m>=5)return"#a9dfbf";return"#d5f5e3";}
+function wrapLon(lon){return((((lon+180)%360)+360)%360)-180;}
+function clampLat(lat){return Math.max(-90,Math.min(90,lat));}
+function fmtCoord(lon,lat){lon=wrapLon(lon);lat=clampLat(lat);return Math.abs(lat).toFixed(1)+"°"+(lat>=0?"N":"S")+" "+Math.abs(lon).toFixed(1)+"°"+(lon>=0?"E":"W");}
+
+/* === 狀態 === */
+var nowDate=new Date();
+var state={
+ t:0,projKey:"robinson",rotate:[-160,-12],zoom:0.78,
+ selectedId:null,compareKey:null,auto:true,pauseUntil:0,
+ station:1,flight:null,enso:"normal",basemap:"relief",
+ utcMin:nowDate.getUTCHours()*60+nowDate.getUTCMinutes(),
+ sunDec:23.44*Math.sin(((Math.floor((nowDate-new Date(nowDate.getUTCFullYear(),0,0))/86400000)-81)/365)*2*Math.PI),
+ st4Mode:"both",st4Paused:false,highlightCont:null
+};
+var countries=[],byId={},countryBordersMesh=null,landMesh=null,hoverId=null;
+var svg=d3.select("#map");
+var gSphere=svg.append("g"),gGrat=svg.append("g"),gDeform=svg.append("g"),gStation=svg.append("g"),gLat=svg.append("g"),gLabel=svg.append("g");
+var spherePath=gSphere.append("path").attr("class","sphere");
+var gratPath=gGrat.append("path").attr("class","graticule");
+var graticule=d3.geoGraticule10();
+var latPaths=IMPORTANT_LATS.map(function(d){return{d:d,path:gLat.append("path").attr("class","important-lat"),text:gLat.append("text").attr("class","lat-label").text(d.name)};});
+var deformPaths=[];
+for(var la=-60;la<=60;la+=30)for(var lo=-150;lo<=180;lo+=60){deformPaths.push(gDeform.append("path").attr("class","deform").datum(d3.geoCircle().center([lo,la]).radius(5)()));}
+var compareLabels=[gLabel.append("text").attr("class","compare-label"),gLabel.append("text").attr("class","compare-label")];
+
+/* === 投影與連續 Morph（無裁切破圖） === */
+function currentRaw(){return PROJECTIONS.filter(function(x){return x.key===state.projKey;})[0].raw();}
+function outlineGeom(){
+ var latMax=state.projKey==="mercator"?90-5*state.t:90;
+ if(latMax>=89.99)return{type:"Sphere"};
+ var ring=[],lon;
+ for(lon=-180;lon<=180;lon+=4)ring.push([lon,latMax]);
+ for(lon=180;lon>=-180;lon-=4)ring.push([lon,-latMax]);
+ ring.push(ring[0]);
+ return{type:"Polygon",coordinates:[ring]};
+}
+var flatScaleCache={};
+function flatScale(rawFn){
+ var key=state.projKey;
+ if(flatScaleCache[key])return flatScaleCache[key];
+ var s;
+ if(key==="mercator"){
+  var maxY=Math.log(Math.tan(Math.PI/4+85*Math.PI/360));
+  s=Math.min((W-76)/(2*Math.PI),(H-76)/(2*maxY));
+ }else{
+  s=d3.geoProjection(rawFn).fitExtent([[38,38],[W-38,H-38]],{type:"Sphere"}).scale();
+ }
+ flatScaleCache[key]=s;
+ return s;
+}
+var projection=d3.geoProjection(function(x,y){
+ var t=state.t;
+ var o=d3.geoOrthographicRaw(x,y);
+ if(t<=0.0001)return o;
+ var f=currentRaw()(x,y);
+ if(t>=0.9999)return f;
+ return[o[0]*(1-t)+f[0]*t,o[1]*(1-t)+f[1]*t];
+});
+var pathGen=d3.geoPath(projection);
+function updateProjection(){
+ var t=state.t;
+ var globeScale=Math.min(W,H)/2*0.92;
+ var fs=flatScale(currentRaw());
+ projection.rotate([state.rotate[0],state.rotate[1]*(1-t)])
+  .translate([W/2,H/2])
+  .scale((globeScale*(1-t)+fs*t)*state.zoom)
+  .clipAngle(t<0.02?90:null)
+  .clipExtent([[0,0],[W,H]])
+  .precision(0.2);
+}
+function visible(lon,lat){
+ if(state.t>0.5)return true;
+ return d3.geoDistance([lon,lat],[-state.rotate[0],-state.rotate[1]*(1-state.t)])<Math.PI/2-0.02+state.t*1.1;
+}
+
+/* === 精準反投影 === */
+var robinsonTable=null;
+function robinsonInvert(X,Y){
+ if(!robinsonTable){robinsonTable=[];var raw=d3.geoRobinsonRaw;
+  for(var i=0;i<=180;i++){var phi=(i-90)*Math.PI/180;var p=raw(1,phi);robinsonTable.push({phi:phi,y:p[1],kx:p[0]});}}
+ if(Y<robinsonTable[0].y||Y>robinsonTable[180].y)return null;
+ var lo=0,hi=180;
+ while(hi-lo>1){var mid=(lo+hi)>>1;if(robinsonTable[mid].y<Y)lo=mid;else hi=mid;}
+ var a=robinsonTable[lo],b=robinsonTable[hi],k=(Y-a.y)/((b.y-a.y)||1);
+ var phi=a.phi+(b.phi-a.phi)*k,kx=a.kx+(b.kx-a.kx)*k;
+ var lam=X/kx;
+ if(Math.abs(lam)>Math.PI)return null;
+ return[lam,phi];
+}
+function flatRawInvert(X,Y,flatRaw){
+ var inv=state.projKey==="robinson"?robinsonInvert(X,Y):(flatRaw.invert?flatRaw.invert(X,Y):null);
+ if(!inv||!isFinite(inv[0])||!isFinite(inv[1]))return null;
+ if(Math.abs(inv[0])>Math.PI||Math.abs(inv[1])>Math.PI/2)return null;
+ if(state.projKey==="mercator"&&Math.abs(inv[1])>85*Math.PI/180)return null;
+ return inv;
+}
+function screenToLonLat(px,py){
+ var t=state.t,S=projection.scale();
+ var X=(px-W/2)/S,Y=(H/2-py)/S;
+ var flatRaw=currentRaw();
+ var lam,phi;
+ if(t<0.001){
+  var rho2=X*X+Y*Y;if(rho2>1)return null;
+  var rho=Math.sqrt(rho2),cc=Math.asin(Math.min(1,rho));
+  var sinC=Math.sin(cc),cosC=Math.cos(cc);
+  phi=Math.asin(Math.max(-1,Math.min(1,rho===0?0:(Y*sinC)/rho)));
+  lam=Math.atan2(X*sinC,rho*cosC);
+ }else if(t>0.999){
+  var inv=flatRawInvert(X,Y,flatRaw);if(!inv)return null;
+  lam=inv[0];phi=inv[1];
+ }else{
+  var init=flatRawInvert(X,Y,flatRaw);
+  lam=init?init[0]:Math.max(-Math.PI,Math.min(Math.PI,X));
+  phi=init?init[1]:Math.max(-1.45,Math.min(1.45,Y));
+  for(var it=0;it<10;it++){
+   var cf=Math.cos(phi),ox=cf*Math.sin(lam),oy=Math.sin(phi),f=flatRaw(lam,phi);
+   var qx=ox*(1-t)+f[0]*t,qy=oy*(1-t)+f[1]*t;
+   var dx=X-qx,dy=Y-qy;
+   if(Math.abs(dx)<0.0015&&Math.abs(dy)<0.0015)break;
+   var e=0.008,cf2=Math.cos(phi+e),f1=flatRaw(lam+e,phi),f2=flatRaw(lam,phi+e);
+   var ja=(cf*Math.sin(lam+e)*(1-t)+f1[0]*t-qx)/e;
+   var jb=(cf2*Math.sin(lam)*(1-t)+f2[0]*t-qx)/e;
+   var jc=(oy*(1-t)+f1[1]*t-qy)/e;
+   var jd=(Math.sin(phi+e)*(1-t)+f2[1]*t-qy)/e;
+   var det=ja*jd-jb*jc;if(!det||!isFinite(det))return null;
+   lam+=(dx*jd-dy*jb)/det;phi+=(dy*ja-dx*jc)/det;
+   if(phi>1.565)phi=1.565;if(phi<-1.565)phi=-1.565;
+   if(lam>Math.PI)lam=Math.PI;if(lam<-Math.PI)lam=-Math.PI;
+  }
+  var cfF=Math.cos(phi),fF=flatRaw(lam,phi);
+  if(Math.hypot(X-(cfF*Math.sin(lam)*(1-t)+fF[0]*t),Y-(Math.sin(phi)*(1-t)+fF[1]*t))>0.04)return null;
+ }
+ var lam0=state.rotate[0]*Math.PI/180,phi0=state.rotate[1]*(1-t)*Math.PI/180;
+ var cosP=Math.cos(phi0),sinP=Math.sin(phi0);
+ var cosPhi=Math.cos(phi),sinPhi=Math.sin(phi);
+ var x3=cosPhi*Math.sin(lam),y3=sinPhi,z3=cosPhi*Math.cos(lam);
+ var y4=y3*cosP-z3*sinP,z4=y3*sinP+z3*cosP;
+ return[wrapLon((Math.atan2(x3,z4)-lam0)*180/Math.PI),clampLat(Math.asin(Math.max(-1,Math.min(1,y4)))*180/Math.PI)];
+}
+
+/* === Canvas 排版（避免清空未重繪） === */
+var landCanvas=document.getElementById("landCanvas"),lctx=landCanvas.getContext("2d");
+var canvasPath=d3.geoPath(projection,lctx);
+function layoutCanvas(){
+ var stage=document.getElementById("stage"),sw=stage.clientWidth,sh=stage.clientHeight;
+ if(!sw||!sh)return;
+ var scale=Math.min(sw/W,sh/H),cw=W*scale,ch=H*scale;
+ var dpr=Math.min(2,window.devicePixelRatio||1);
+ var nw=Math.round(W*dpr),nh=Math.round(H*dpr);
+ if(landCanvas.width!==nw||landCanvas.height!==nh){
+  landCanvas.width=nw;landCanvas.height=nh;
+ }
+ landCanvas.style.width=cw+"px";landCanvas.style.height=ch+"px";
+ landCanvas.style.left=((sw-cw)/2)+"px";landCanvas.style.top=((sh-ch)/2)+"px";
+ lctx.setTransform(dpr,0,0,dpr,0,0);
+}
+if(typeof ResizeObserver!=="undefined"){
+ new ResizeObserver(function(){layoutCanvas();if(countries.length)render();}).observe(document.getElementById("stage"));
+}
+
+/* === 雙底圖紋理系統：NASA Blue Marble 衛星 + 即時合成 ETOPO 地形浮雕 === */
+var satData=null,reliefData=null,texW=2048,texH=1024;
+function activeTex(){return state.basemap==="relief"?(reliefData||satData):(satData||reliefData);}
+function buildReliefTexture(sat,topo){
+ var out=new Uint8ClampedArray(sat.length);
+ for(var y=0;y<texH;y++){
+  var ym=Math.max(0,y-1),yp=Math.min(texH-1,y+1);
+  for(var x=0;x<texW;x++){
+   var idx=(y*texW+x)*4;
+   var r=sat[idx],g=sat[idx+1],b=sat[idx+2];
+   var isOcean=(b>r+14&&b>g+6&&r<80);
+   var elev=topo?topo[idx]:0;
+   var shade=1.0;
+   if(topo){
+    var xm=(x-1+texW)%texW,xp=(x+1)%texW;
+    var dx=(topo[(y*texW+xp)*4]-topo[(y*texW+xm)*4])/255;
+    var dy=(topo[(yp*texW+x)*4]-topo[(ym*texW+x)*4])/255;
+    // 西北側光源立體山脊陰影
+    shade=Math.max(0.62,Math.min(1.38,1.0-dx*2.4-dy*2.4));
+   }
+   if(isOcean){
+    // 深藍海溝 → 淺藍大陸棚質感
+    var shelf=Math.min(1,Math.max(0,(g-25)/90));
+    out[idx]=Math.min(255,(18+shelf*52+r*0.25)*shade);
+    out[idx+1]=Math.min(255,(68+shelf*98+g*0.32)*shade);
+    out[idx+2]=Math.min(255,(125+shelf*82+b*0.35)*shade);
+   }else{
+    // 分層設色地形暈渲（融合衛星植被與高程：綠平原 → 金黃高原 → 紫褐高山 → 白雪）
+    var hr,hg,hb;
+    if(elev<24){hr=92;hg=168;hb=92;}
+    else if(elev<65){var k1=(elev-24)/41;hr=92+k1*118;hg=168+k1*12;hb=92-k1*24;}
+    else if(elev<125){var k2=(elev-65)/60;hr=210-k2*45;hg=180-k2*72;hb=68+k2*18;}
+    else if(elev<185){var k3=(elev-125)/60;hr=165-k3*25;hg=108-k3*18;hb=86+k3*34;}
+    else{hr=232;hg=236;hb=242;}
+    // 與衛星原色調和，保留沙漠、雨林、極地冰原自然特徵
+    var mix=topo?0.52:0.25;
+    // 極地冰雪直接保留白色
+    if(r>175&&g>175&&b>175){mix=0.15;}
+    out[idx]=Math.min(255,((r*(1-mix)+hr*mix)+8)*shade);
+    out[idx+1]=Math.min(255,((g*(1-mix)+hg*mix)+8)*shade);
+    out[idx+2]=Math.min(255,((b*(1-mix)+hb*mix)+6)*shade);
+   }
+   out[idx+3]=255;
+  }
+ }
+ return out;
+}
+(function loadTextures(){
+ var satImg=new Image(),topoImg=new Image();
+ satImg.crossOrigin="anonymous";topoImg.crossOrigin="anonymous";
+ var topoRaw=null;
+ function tryBuild(){
+  if(!satData)return;
+  reliefData=buildReliefTexture(satData,topoRaw);
+  if(countries.length)scheduleRender();
+ }
+ satImg.onload=function(){
+  try{
+   var c=document.createElement("canvas");c.width=texW;c.height=texH;
+   var cx=c.getContext("2d");cx.drawImage(satImg,0,0,texW,texH);
+   var d=cx.getImageData(0,0,texW,texH).data;
+   var sat=new Uint8ClampedArray(d.length);
+   for(var i=0;i<d.length;i+=4){
+    var r=d[i],g=d[i+1],b=d[i+2],isOcean=(b>r+14&&b>g+6&&r<75);
+    sat[i]=Math.min(255,isOcean?r*1.02+6:r*1.1+10);
+    sat[i+1]=Math.min(255,isOcean?g*1.08+14:g*1.1+10);
+    sat[i+2]=Math.min(255,isOcean?b*1.12+22:b*1.05+6);
+    sat[i+3]=255;
+   }
+   satData=sat;tryBuild();
+  }catch(e){}
+ };
+ topoImg.onload=function(){
+  try{
+   var c=document.createElement("canvas");c.width=texW;c.height=texH;
+   var cx=c.getContext("2d");cx.drawImage(topoImg,0,0,texW,texH);
+   topoRaw=cx.getImageData(0,0,texW,texH).data;
+   tryBuild();
+  }catch(e){}
+ };
+ satImg.src="https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-blue-marble.jpg";
+ topoImg.src="https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png";
+})();
+
+function terrainColor(d){
+ var en=countryName(d),c=d3.geoCentroid(d),lon=c[0],lat=c[1],a=Math.abs(lat);
+ if(en==="Greenland"||en==="Antarctica"||en==="Fr. S. Antarctic Lands")return"#e8f0f5";
+ if(en==="Australia")return"#c88d55";
+ if(["Egypt","Libya","Algeria","Mali","Niger","Chad","Sudan","Mauritania","Morocco","Tunisia","W. Sahara","Saudi Arabia","Yemen","Oman","Iraq","Iran"].indexOf(en)>=0)return"#d6b776";
+ if(en==="Brazil"||en==="Dem. Rep. Congo"||en==="Indonesia"||en==="Papua New Guinea")return"#3f8856";
+ if(a<14)return"#4e9a62";
+ if(a<26)return(lon>-20&&lon<55)||(lon>110&&lon<155&&lat<0)?"#cca866":"#6ca362";
+ if(a<40)return"#85aa6e";
+ if(a<55)return"#6e9458";
+ if(a<68)return"#648263";
+ return"#9db2a5";
+}
+
+var sampleCanvas=document.createElement("canvas");
+function sampleTexture(tex,w,h){
+ sampleCanvas.width=w;sampleCanvas.height=h;
+ var sctx=sampleCanvas.getContext("2d");
+ var img=sctx.createImageData(w,h),out=img.data;
+ var t=state.t,S=projection.scale();
+ var lam0=state.rotate[0]*Math.PI/180,phi0=state.rotate[1]*(1-t)*Math.PI/180;
+ var cosP=Math.cos(phi0),sinP=Math.sin(phi0);
+ var flatRaw=currentRaw();
+ var isMerc=state.projKey==="mercator",isRob=state.projKey==="robinson";
+ var maxMercPhi=85*Math.PI/180;
+ // 02 站晝夜晨昏線（太陽直射經緯度）
+ var showDayNight=(state.station===2&&document.getElementById("st2DayNight").checked);
+ var subLonRad=wrapLon((720-state.utcMin)*0.25)*Math.PI/180;
+ var subLatRad=state.sunDec*Math.PI/180;
+ var sinSubLat=Math.sin(subLatRad),cosSubLat=Math.cos(subLatRad);
+
+ for(var y=0;y<h;y++){
+  var py=(y+0.5)/h*H,Y=(H/2-py)/S;
+  var prevLam=0,prevPhi=0,hasPrev=false;
+  for(var x=0;x<w;x++){
+   var px=(x+0.5)/w*W,X=(px-W/2)/S;
+   var lam,phi;
+   if(t<0.001){
+    var rho2=X*X+Y*Y;if(rho2>1.0005)continue;
+    var rho=Math.sqrt(Math.min(1,rho2)),cc=Math.asin(rho);
+    var sinC=Math.sin(cc),cosC=Math.cos(cc);
+    phi=Math.asin(Math.max(-1,Math.min(1,rho===0?0:(Y*sinC)/rho)));
+    lam=Math.atan2(X*sinC,rho*cosC);
+   }else if(t>0.999){
+    var inv=isRob?robinsonInvert(X,Y):(flatRaw.invert?flatRaw.invert(X,Y):null);
+    if(!inv||!isFinite(inv[0])||!isFinite(inv[1]))continue;
+    lam=inv[0];phi=inv[1];
+    if(Math.abs(lam)>Math.PI||Math.abs(phi)>Math.PI/2)continue;
+    if(isMerc&&Math.abs(phi)>maxMercPhi)continue;
+   }else{
+    if(hasPrev){lam=prevLam;phi=prevPhi;}
+    else{
+     var init=isRob?robinsonInvert(X,Y):(flatRaw.invert?flatRaw.invert(X,Y):null);
+     lam=init?init[0]:Math.max(-3.1,Math.min(3.1,X));
+     phi=init?init[1]:Math.max(-1.45,Math.min(1.45,Y));
+    }
+    var ok=false;
+    for(var it=0;it<5;it++){
+     var cf=Math.cos(phi),ox=cf*Math.sin(lam),oy=Math.sin(phi),f=flatRaw(lam,phi);
+     var qx=ox*(1-t)+f[0]*t,qy=oy*(1-t)+f[1]*t;
+     var dx=X-qx,dy=Y-qy;
+     if(dx*dx+dy*dy<0.00004){ok=true;break;}
+     var e=0.01,cf2=Math.cos(phi+e),f1=flatRaw(lam+e,phi),f2=flatRaw(lam,phi+e);
+     var ja=(cf*Math.sin(lam+e)*(1-t)+f1[0]*t-qx)/e;
+     var jb=(cf2*Math.sin(lam)*(1-t)+f2[0]*t-qx)/e;
+     var jc=(oy*(1-t)+f1[1]*t-qy)/e;
+     var jd=(Math.sin(phi+e)*(1-t)+f2[1]*t-qy)/e;
+     var det=ja*jd-jb*jc;if(!det||!isFinite(det))break;
+     lam+=(dx*jd-dy*jb)/det;phi+=(dy*ja-dx*jc)/det;
+     if(phi>1.565)phi=1.565;if(phi<-1.565)phi=-1.565;
+     if(lam>3.15)lam=3.15;if(lam<-3.15)lam=-3.15;
+    }
+    if(!ok){
+     var cfE=Math.cos(phi),fE=flatRaw(lam,phi);
+     if(Math.hypot(X-(cfE*Math.sin(lam)*(1-t)+fE[0]*t),Y-(Math.sin(phi)*(1-t)+fE[1]*t))>0.045){hasPrev=false;continue;}
+    }
+    if(Math.abs(lam)>Math.PI+0.02){hasPrev=false;continue;}
+    prevLam=lam;prevPhi=phi;hasPrev=true;
+   }
+   var cosPhi=Math.cos(phi),sinPhi=Math.sin(phi);
+   var x3=cosPhi*Math.sin(lam),y3=sinPhi,z3=cosPhi*Math.cos(lam);
+   var y4=y3*cosP-z3*sinP,z4=y3*sinP+z3*cosP;
+   var lon=Math.atan2(x3,z4)-lam0;
+   var lat=Math.asin(Math.max(-1,Math.min(1,y4)));
+   var u=((((lon+Math.PI)/(2*Math.PI))%1)+1)%1;
+   var v=0.5-lat/Math.PI;
+   var tx=Math.min(texW-1,(u*texW)|0),ty=Math.max(0,Math.min(texH-1,(v*texH)|0));
+   var si=(ty*texW+tx)*4,di=(y*w+x)*4;
+   var r=tex[si],g=tex[si+1],b=tex[si+2];
+   if(showDayNight){
+    var cosZ=Math.sin(lat)*sinSubLat+Math.cos(lat)*cosSubLat*Math.cos(lon-subLonRad);
+    if(cosZ<0.08){
+     var night=Math.max(0,Math.min(1,(0.08-cosZ)/0.22));
+     var dim=1-night*0.52;
+     r=r*dim;g=g*dim+night*6;b=b*dim+night*22;
+    }
+   }
+   out[di]=r;out[di+1]=g;out[di+2]=b;out[di+3]=255;
+  }
+ }
+ sctx.putImageData(img,0,0);
+ return sampleCanvas;
+}
+
+function bandGeom(lon1,lon2,lat1,lat2){
+ if(lon1>=lon2||lat1>=lat2)return null;
+ var ring=[],lon;
+ for(lon=lon1;lon<=lon2;lon+=5)ring.push([lon,lat2]);
+ if(ring[ring.length-1][0]!==lon2)ring.push([lon2,lat2]);
+ for(lon=lon2;lon>=lon1;lon-=5)ring.push([lon,lat1]);
+ if(ring[ring.length-1][0]!==lon1)ring.push([lon1,lat1]);
+ ring.push(ring[0]);
+ return{type:"Polygon",coordinates:[ring]};
+}
+
+/* === Canvas 繪製（無任何破圖 clip） === */
+function drawLand(){
+ var dpr=Math.min(2,window.devicePixelRatio||1);
+ lctx.setTransform(dpr,0,0,dpr,0,0);
+ lctx.clearRect(0,0,W,H);
+ if(!countries.length)return;
+ var outline=outlineGeom();
+ var tex=activeTex();
+ lctx.save();
+ // 只有在 t<0.01（純球體）或 t>0.99（純平面）才使用外框裁切；中間 morph 直接由 sampleTexture 精準透明邊緣繪製，絕不發生水平裁切破圖！
+ if(state.t<0.01){
+  lctx.beginPath();lctx.arc(W/2,H/2,projection.scale(),0,Math.PI*2);lctx.clip();
+ }else if(state.t>0.99){
+  lctx.beginPath();canvasPath(outline);lctx.clip();
+ }
+
+ if(tex){
+  var interacting=!!dragStart||(state.auto&&state.t<0.5&&Date.now()>state.pauseUntil)||animTActive||animRotActive;
+  var isMorph=state.t>=0.001&&state.t<=0.999;
+  var sw=isMorph?300:(interacting?400:720);
+  var sh=isMorph?188:(interacting?250:450);
+  var sc=sampleTexture(tex,sw,sh);
+  lctx.imageSmoothingEnabled=true;lctx.imageSmoothingQuality="high";
+  lctx.drawImage(sc,0,0,W,H);
+ }else{
+  var og=lctx.createRadialGradient(W*0.38,H*0.30,50,W/2,H/2,Math.max(W,H)*0.72);
+  og.addColorStop(0,"#2f6ea8");og.addColorStop(0.5,"#18477a");og.addColorStop(1,"#0a2444");
+  lctx.fillStyle=og;lctx.beginPath();canvasPath(outline);lctx.fill();
+  countries.forEach(function(d){lctx.beginPath();canvasPath(d);lctx.fillStyle=terrainColor(d);lctx.fill();});
+ }
+
+ // 各站低透明度專題色帶（畫在海岸線與國界下方，絕不遮住國家！）
+ if(state.station===2){
+  for(var off=-12;off<=11;off++){
+   var c=off*15,lo=c-7.5,hi=c+7.5;
+   var pieces=lo<-180?[[-180,hi],[lo+360,180]]:(hi>180?[[lo,180],[-180,hi-360]]:[[lo,hi]]);
+   pieces.forEach(function(pc){
+    var g=bandGeom(pc[0],pc[1],-89,89);if(!g)return;
+    lctx.beginPath();canvasPath(g);
+    lctx.fillStyle=off%2?"rgba(255,215,90,.10)":"rgba(79,195,247,.10)";
+    lctx.fill();
+    lctx.strokeStyle="rgba(255,255,255,.20)";lctx.lineWidth=0.55;lctx.stroke();
+   });
+  }
+ }else if(state.station===4&&(state.st4Mode==="both"||state.st4Mode==="wind")){
+  [[30,60,"rgba(79,195,247,.10)"],[0,30,"rgba(255,213,77,.10)"],[-30,0,"rgba(255,213,77,.10)"],[-60,-30,"rgba(79,195,247,.10)"],[60,89,"rgba(207,232,245,.10)"],[-89,-60,"rgba(207,232,245,.10)"]].forEach(function(b){
+   var g=bandGeom(-180,180,b[0],b[1]);if(!g)return;
+   lctx.beginPath();canvasPath(g);lctx.fillStyle=b[2];lctx.fill();
+   lctx.strokeStyle="rgba(255,255,255,.20)";lctx.lineWidth=0.5;lctx.stroke();
+  });
+ }else if(state.station===5){
+  [[66.5,89,"rgba(207,232,245,.18)"],[40,66.5,"rgba(94,139,126,.16)"],[23.5,40,"rgba(127,176,105,.16)"],[-23.5,23.5,"rgba(228,87,46,.16)"],[-40,-23.5,"rgba(127,176,105,.16)"],[-66.5,-40,"rgba(94,139,126,.16)"],[-89,-66.5,"rgba(207,232,245,.18)"]].forEach(function(b){
+   var g=bandGeom(-180,180,b[0],b[1]);if(!g)return;
+   lctx.beginPath();canvasPath(g);lctx.fillStyle=b[2];lctx.fill();
+  });
+  [[-17,35,8,32],[35,54,12,30],[114,148,-32,-18],[-118,-102,24,34]].forEach(function(r){
+   var g=bandGeom(r[0],r[1],r[2],r[3]);if(!g)return;
+   lctx.beginPath();canvasPath(g);lctx.fillStyle="rgba(233,196,106,.24)";lctx.fill();
+  });
+ }else if(state.station===6){
+  countries.forEach(function(d){
+   var isHi=state.highlightCont&&CONTINENT[countryName(d)]===state.highlightCont;
+   lctx.beginPath();canvasPath(d);
+   lctx.globalAlpha=state.highlightCont?(isHi?0.62:0.16):0.46;
+   lctx.fillStyle=popColor(POP[countryName(d)]);lctx.fill();
+  });
+  lctx.globalAlpha=1;
+ }
+
+ // 精細海岸線與國界線（永遠在色帶之上）
+ lctx.lineJoin="round";
+ if(landMesh){
+  lctx.beginPath();canvasPath(landMesh);
+  lctx.strokeStyle="rgba(232,246,255,.68)";lctx.lineWidth=0.8;lctx.stroke();
+ }
+ if(document.getElementById("layerBorders").checked&&countryBordersMesh){
+  lctx.beginPath();canvasPath(countryBordersMesh);
+  lctx.strokeStyle="rgba(255,250,235,.48)";lctx.lineWidth=0.6;lctx.stroke();
+ }
+
+ // 面積比較高亮（僅在 01 站顯示）
+ if(state.station===1&&state.compareKey){
+  var pair=AREA_PAIRS.filter(function(p){return p.key===state.compareKey;})[0];
+  if(pair){
+   pair.a.ids.forEach(function(id){if(!byId[id])return;lctx.beginPath();canvasPath(byId[id]);lctx.fillStyle="rgba(240,201,92,.36)";lctx.fill();lctx.strokeStyle="#f5d36b";lctx.lineWidth=1.8;lctx.stroke();});
+   pair.b.ids.forEach(function(id){if(!byId[id])return;lctx.beginPath();canvasPath(byId[id]);lctx.fillStyle="rgba(95,211,179,.32)";lctx.fill();lctx.strokeStyle="#6ee2c2";lctx.lineWidth=1.6;lctx.stroke();});
+  }
+ }
+
+ // 懸停與選中國家（淡金填色＋金色描邊）
+ if(hoverId&&byId[hoverId]&&hoverId!==state.selectedId){
+  lctx.beginPath();canvasPath(byId[hoverId]);
+  lctx.fillStyle="rgba(240,201,92,.24)";lctx.fill();
+  lctx.strokeStyle="rgba(240,201,92,.9)";lctx.lineWidth=1.4;lctx.stroke();
+ }
+ if(state.selectedId&&byId[state.selectedId]){
+  lctx.beginPath();canvasPath(byId[state.selectedId]);
+  lctx.fillStyle="rgba(240,201,92,.30)";lctx.fill();
+  lctx.strokeStyle="#f0c95c";lctx.lineWidth=2.3;
+  lctx.shadowColor="rgba(240,201,92,.85)";lctx.shadowBlur=8;lctx.stroke();lctx.shadowBlur=0;
+ }
+
+ // 球體立體光影（純球體時以精準圓形套用）
+ if(state.t<0.01){
+  var S=projection.scale();
+  var sg=lctx.createRadialGradient(W/2-S*0.28,H/2-S*0.28,S*0.12,W/2,H/2,S);
+  sg.addColorStop(0,"rgba(255,255,255,.12)");
+  sg.addColorStop(0.6,"rgba(255,255,255,0)");
+  sg.addColorStop(0.86,"rgba(4,14,34,.14)");
+  sg.addColorStop(1,"rgba(2,10,26,.40)");
+  lctx.fillStyle=sg;lctx.beginPath();lctx.arc(W/2,H/2,S,0,Math.PI*2);lctx.fill();
+ }
+ lctx.restore();
+}
+
+/* === 標籤避讓 === */
+var placedBoxes=[];
+function resetLabelBoxes(){placedBoxes=[];}
+function tryPlaceBox(x,y,w,h,pad){
+ pad=pad||3;
+ var x1=x-w/2-pad,y1=y-h/2-pad,x2=x+w/2+pad,y2=y+h/2+pad;
+ if(x1<6||x2>W-6||y1<6||y2>H-6)return false;
+ for(var i=0;i<placedBoxes.length;i++){
+  var b=placedBoxes[i];
+  if(!(x2<b[0]||x1>b[2]||y2<b[1]||y1>b[3]))return false;
+ }
+ placedBoxes.push([x1,y1,x2,y2]);
+ return true;
+}
+function estLabelWidth(txt,fs){var w=0;for(var i=0;i<txt.length;i++)w+=(txt.charCodeAt(i)>255?fs:fs*0.62);return w;}
+
+/* === SVG 專題前景 === */
+function ovPath(geom,attrs){
+ var p=gStation.append("path");
+ Object.keys(attrs).forEach(function(k){p.attr(k,attrs[k]);});
+ if(!/current-/.test(attrs["class"]||""))p.style("pointer-events","none");
+ var d=pathGen(geom);
+ p.attr("d",d&&!/NaN|Infinity/.test(d)?d:null);
+ return p;
+}
+function ovLine(coords,attrs){return ovPath({type:"LineString",coordinates:coords},attrs);}
+function ovText(lon,lat,txt,cls,dy){
+ var pt=projection([lon,lat]);if(!pt||!visible(lon,lat))return false;
+ var y=pt[1]+(dy||0),fs=cls==="tz-label"?10:(cls==="plate-label"?11.5:11);
+ if(!tryPlaceBox(pt[0],y-fs*0.35,estLabelWidth(txt,fs),fs+4,3))return false;
+ gStation.append("text").attr("class",cls||"ov-label").attr("x",pt[0]).attr("y",y).text(txt);
+ return true;
+}
+function ovMarker(lon,lat,color,title,body,shape){
+ var pt=projection([lon,lat]);if(!pt||!visible(lon,lat))return;
+ var el;
+ if(shape==="tri")el=gStation.append("path").attr("d","M"+pt[0]+","+(pt[1]-7)+" L"+(pt[0]+7)+","+(pt[1]+6)+" L"+(pt[0]-7)+","+(pt[1]+6)+" Z");
+ else if(shape==="dia")el=gStation.append("path").attr("d","M"+pt[0]+","+(pt[1]-7)+" L"+(pt[0]+6)+","+pt[1]+" L"+pt[0]+","+(pt[1]+7)+" L"+(pt[0]-6)+","+pt[1]+" Z");
+ else el=gStation.append("circle").attr("cx",pt[0]).attr("cy",pt[1]).attr("r",5.2);
+ el.attr("class","marker").attr("fill",color).on("click",function(ev){
+  ev.stopPropagation();showInfoHtml('<span class="name">'+title+'</span><br>'+body);
+ });
+}
+function arrow(lon1,lat1,lon2,lat2){
+ var midLon=(lon1+lon2)/2,midLat=(lat1+lat2)/2+(lat1>0?4:-4)*(lon2<lon1?1:-1);
+ var pts=[];
+ for(var i=0;i<=16;i++){var k=i/16;pts.push([(1-k)*(1-k)*lon1+2*(1-k)*k*midLon+k*k*lon2,(1-k)*(1-k)*lat1+2*(1-k)*k*midLat+k*k*lat2]);}
+ var line=ovLine(pts,{"class":"wind-arrow"+(state.st4Paused?" paused":"")});
+ var d=line.attr("d");if(!d)return;
+ var a=projection(pts[14]),b=projection(pts[16]);
+ if(a&&b&&visible(lon2,lat2)){
+  var ang=Math.atan2(b[1]-a[1],b[0]-a[0]),s=7.5;
+  gStation.append("path").attr("d","M"+b[0]+","+b[1]+" L"+(b[0]-s*Math.cos(ang-0.45))+","+(b[1]-s*Math.sin(ang-0.45))+" L"+(b[0]-s*Math.cos(ang+0.45))+","+(b[1]-s*Math.sin(ang+0.45))+" Z").attr("fill","#ffe082").attr("opacity",.95).style("pointer-events","none");
+ }
+ if(!state.st4Paused){
+  var dot=gStation.append("circle").attr("class","stream-dot").attr("r",2.3);
+  dot.append("animateMotion").attr("dur","2.6s").attr("repeatCount","indefinite").attr("path",d);
+ }
+}
+function ovCapsule(lon,lat,txt){
+ var pt=projection([lon,lat]);if(!pt||!visible(lon,lat))return;
+ var w=estLabelWidth(txt,10.5)+16;
+ if(!tryPlaceBox(pt[0],pt[1],w,20,4))return;
+ var g=gStation.append("g").attr("class","pressure-capsule").attr("transform","translate("+pt[0]+","+pt[1]+")");
+ g.append("rect").attr("x",-w/2).attr("y",-9).attr("width",w).attr("height",18).attr("rx",9);
+ g.append("text").attr("y",3.5).text(txt);
+}
+function drawOuterCells(){
+ if(state.t>0.1)return;
+ var R=projection.scale()+18;
+ var bands=[[0,30,"#f97316"],[30,60,"#38bdf8"],[60,86,"#94a3b8"],[0,-30,"#f97316"],[-30,-60,"#38bdf8"],[-60,-86,"#94a3b8"]];
+ [-1,1].forEach(function(side){
+  bands.forEach(function(b){
+   var a1=-b[0]*Math.PI/180,a2=-b[1]*Math.PI/180;
+   var x1=W/2+side*R*Math.cos(a1),y1=H/2+R*Math.sin(a1);
+   var x2=W/2+side*R*Math.cos(a2),y2=H/2+R*Math.sin(a2);
+   var cx=W/2+side*(R+22)*Math.cos((a1+a2)/2),cy=H/2+(R+22)*Math.sin((a1+a2)/2);
+   gStation.append("path").attr("class","cell-arc")
+    .attr("d","M"+x1+","+y1+" Q"+cx+","+cy+" "+x2+","+y2)
+    .attr("fill","none").attr("stroke",b[2]).attr("stroke-width",3).attr("stroke-opacity",.75).attr("stroke-linecap","round");
+  });
+ });
+}
+
+function drawStation(){
+ gStation.selectAll("*").remove();
+ var st=state.station;
+ if(st===1)return;
+ if(st===2){
+  // 國際換日線（180° 示意）
+  ovLine([[180,75],[180,66],[-169,65],[-172,53],[180,48],[180,5],[-172,-5],[-172,-16],[180,-22],[180,-75]],{"class":"idl-line"});
+  ovText(180,22,"國際換日線","ov-label",0);
+  // 太陽直射點
+  if(document.getElementById("st2DayNight").checked){
+   var subLon=wrapLon((720-state.utcMin)*0.25),subLat=state.sunDec;
+   var sp=projection([subLon,subLat]);
+   if(sp&&visible(subLon,subLat)){
+    gStation.append("circle").attr("cx",sp[0]).attr("cy",sp[1]).attr("r",8).attr("fill","#ffd54d").attr("stroke","#fff").attr("stroke-width",2).style("pointer-events","none");
+    ovText(subLon,subLat,"☀ 太陽直射點","ov-label",-13);
+   }
+  }
+  if(state.flight){
+   var f=state.flight,interp=d3.geoInterpolate([121.5,25],[f.lon,f.lat]),pts=[];
+   for(var i=0;i<=60;i++)pts.push(interp(i/60*f.prog));
+   ovLine(pts,{"class":"flight-line"});
+   var end=interp(f.prog);
+   ovMarker(end[0],end[1],"#ffd54d","飛往"+f.name,"距離約 "+f.km.toLocaleString()+" 公里，約飛 "+f.hrs+" 小時。","dot");
+   ovText(f.lon,f.lat,f.name,"ov-label",-10);
+  }
+  CITIES.forEach(function(c){
+   ovMarker(c[1],c[2],"#ffd54d",c[0],"時區 "+c[3]+"，點右側清單可飛到這裡。","dot");
+   ovText(c[1],c[2],c[0],"ov-label",-9);
+  });
+  var step=state.zoom>=1.7?1:(state.zoom>=1.15?2:3);
+  for(var off=-12;off<=11;off+=step){
+   ovText(wrapLon(off*15),52,"UTC"+(off>0?"+"+off:off),"tz-label",0);
+  }
+ }
+ if(st===3){
+  if(document.getElementById("st3Plate").checked)PLATES.forEach(function(pl){ovLine(pl.line,{"class":"plate-line"});ovText(pl.label[0],pl.label[1],pl.name,"plate-label",0);});
+  if(document.getElementById("st3Mount").checked)MOUNTAINS.forEach(function(m){ovMarker(m[1],m[2],"#b07d56",m[0],"最高峰："+m[3]+"。","tri");ovText(m[1],m[2],m[0],"ov-label",-11);});
+  if(document.getElementById("st3River").checked)RIVERS.forEach(function(r){ovMarker(r[1],r[2],"#4fc3f7",r[0],"長度："+r[3]+"。","dot");ovText(r[1],r[2],r[0],"ov-label",-10);});
+  if(document.getElementById("st3Volcano").checked)VOLCANOES.forEach(function(v){ovMarker(v[1],v[2],"#ef5350",v[0],v[3]+"。","dia");ovText(v[1],v[2],v[0],"ov-label",-11);});
+ }
+ if(st===4){
+  var showWind=(state.st4Mode==="both"||state.st4Mode==="wind");
+  var showCurr=(state.st4Mode==="both"||state.st4Mode==="current");
+  var showPres=document.getElementById("st4Pressure").checked;
+  if(showWind&&showPres){
+   drawOuterCells();
+   var refLon=wrapLon(-state.rotate[0]+45);
+   ovCapsule(refLon,0,"赤道低壓帶 0°");
+   ovCapsule(refLon,30,"副熱帶高壓帶 30°N");
+   ovCapsule(refLon,-30,"副熱帶高壓帶 30°S");
+   ovCapsule(refLon,60,"副極地低壓帶 60°N");
+   ovCapsule(refLon,-60,"副極地低壓帶 60°S");
+  }
+  if(showWind){
+   [[30,60,"西風帶"],[0,30,"東北信風帶"],[-30,0,"東南信風帶"],[-60,-30,"西風帶"]].forEach(function(b){
+    ovText(wrapLon(-state.rotate[0]-35),(b[0]+b[1])/2,b[2],"ov-label",0);
+   });
+   for(var lon=-160;lon<=160;lon+=40){
+    arrow(lon,18,lon-18,8);arrow(lon,-18,lon-18,-8);
+    arrow(lon,45,lon+20,45);arrow(lon,-45,lon+20,-45);
+    arrow(lon,72,lon-16,66);
+   }
+  }
+  if(showCurr)CURRENTS.forEach(function(cu){
+   var p=ovLine(cu[2],{"class":(cu[1]?"current-warm":"current-cold")+(state.st4Paused?" paused":"")});
+   p.on("click",function(ev){ev.stopPropagation();showInfoHtml('<span class="name">'+cu[0]+'</span><br>'+(cu[1]?"暖流：把低緯溫暖海水帶往高緯，沿岸較溫暖潮濕。":"涼流：把高緯冰涼海水帶往低緯，沿岸較涼、常有漁場。"));});
+   var mid=cu[2][Math.floor(cu[2].length/2)];ovText(mid[0],mid[1],cu[0],"ov-label",-8);
+  });
+ }
+ if(st===5){
+  ovText(8,20,"撒哈拉乾燥區","ov-label",0);
+  ovText(131,-25,"澳洲乾燥區","ov-label",0);
+  if(state.enso!=="normal"){
+   var warm=state.enso==="elnino";
+   var g=bandGeom(-180,-80,-8,8);
+   if(g)ovPath(g,{fill:warm?"#ff5722":"#29b6f6","class":"enso-pulse",stroke:warm?"#ffab91":"#81d4fa","stroke-width":1.6});
+   ovText(-128,0,warm?"東太平洋海水異常變暖":"東太平洋海水異常變冷","ov-label",0);
+  }
+ }
+ if(st===6){
+  DENSE.forEach(function(d){ovMarker(d[1],d[2],"#ffd54d",d[0]+"人口稠密區","平原、河口與溫和氣候，適合農業與城市發展。","dot");ovText(d[1],d[2],d[0],"ov-label",-10);});
+ }
+}
+
+/* === 地名與海洋標籤 === */
+var labelEls=[];
+PLACES.forEach(function(p){labelEls.push({kind:"place",lon:p[1],lat:p[2],tier:p[3],text:p[0],el:gLabel.append("text").attr("class","place-label"+(p[3]===2?" tier2":"")).text(p[0])});});
+OCEANS.forEach(function(p){labelEls.push({kind:"ocean",lon:p[1],lat:p[2],tier:1,text:p[0],el:gLabel.append("text").attr("class","ocean-label").text(p[0])});});
+var pacificLabel={kind:"ocean",lon:-155,lat:2,tier:1,text:"太平洋",el:gLabel.append("text").attr("class","ocean-label").text("太平洋")};
+labelEls.push(pacificLabel);
+
+/* === 主渲染循環 === */
+var renderQueued=false,animTId=0,animRotId=0,animTActive=false,animRotActive=false;
+function scheduleRender(){if(renderQueued)return;renderQueued=true;requestAnimationFrame(function(){renderQueued=false;render();});}
+function render(){
+ state.rotate[0]=wrapLon(state.rotate[0]);
+ state.rotate[1]=Math.max(-85,Math.min(85,state.rotate[1]));
+ updateProjection();
+ drawLand();
+ // 外框只在純球體或純平面顯示，避免 morph 中段外框跳動
+ if(state.t<0.01){
+  var S=projection.scale();
+  spherePath.style("display","").attr("d","M"+(W/2-S)+","+(H/2)+"a"+S+","+S+" 0 1,0 "+(S*2)+",0a"+S+","+S+" 0 1,0 "+(-S*2)+",0");
+ }else if(state.t>0.99){
+  spherePath.style("display","").attr("d",pathGen(outlineGeom()));
+ }else{
+  spherePath.style("display","none");
+ }
+ resetLabelBoxes();
+
+ if(state.station===1&&state.compareKey){
+  var pair=AREA_PAIRS.filter(function(p){return p.key===state.compareKey;})[0];
+  [pair?pair.a:null,pair?pair.b:null].forEach(function(side,i){
+   var el=compareLabels[i];
+   if(!side){el.style("display","none");return;}
+   var pt=projection([side.lon,side.lat]);
+   if(pt&&visible(side.lon,side.lat)){
+    tryPlaceBox(pt[0],pt[1]-5,estLabelWidth(side.name,14),18,4);
+    el.style("display","").text(side.name).attr("x",pt[0]).attr("y",pt[1]);
+   }else el.style("display","none");
+  });
+ }else{
+  compareLabels[0].style("display","none");compareLabels[1].style("display","none");
+ }
+
+ drawStation();
+
+ var showGrat=document.getElementById("layerGraticule").checked;
+ gratPath.style("display",showGrat?"":"none").attr("d",showGrat?pathGen(graticule):null);
+ latPaths.forEach(function(o){
+  var line={type:"LineString",coordinates:d3.range(-180,181,3).map(function(lon){return[lon,o.d.lat];})};
+  o.path.style("display",showGrat?"":"none").attr("d",showGrat?pathGen(line):null);
+  var refLon=state.t>0.5?wrapLon(-state.rotate[0]-150):wrapLon(-state.rotate[0]+38);
+  var pt=projection([refLon,o.d.lat]);
+  var tx=pt?Math.min(Math.max(pt[0],10),W-115):0,ty=pt?pt[1]-4:0;
+  var show=showGrat&&pt&&visible(refLon,o.d.lat)&&tryPlaceBox(tx+45,ty-4,estLabelWidth(o.d.name,10.5),14,3);
+  o.text.style("display",show?"":"none").attr("x",tx).attr("y",ty);
+ });
+
+ var showDeform=document.getElementById("layerDeform").checked;
+ deformPaths.forEach(function(p){p.style("display",showDeform?"":"none").attr("d",showDeform?pathGen(p.datum()):null);});
+ document.getElementById("deformToggleBtn").classList.toggle("on",showDeform);
+
+ var showLabels=document.getElementById("layerLabels").checked;
+ pacificLabel.lon=(state.t>0.5||visible(-155,2))?-155:168;
+ var ordered=labelEls.slice().sort(function(a,b){
+  var pa=a.kind==="ocean"?0:(a.tier===1?1:2);
+  var pb=b.kind==="ocean"?0:(b.tier===1?1:2);
+  return pa-pb;
+ });
+ ordered.forEach(function(o){
+  var tierShow=o.kind==="ocean"||o.tier===1||state.zoom>1.15||state.t>0.65;
+  var pt=projection([o.lon,o.lat]);
+  var fs=o.kind==="ocean"?13.5:(o.tier===1?11.5:10.5);
+  var w=estLabelWidth(o.text,fs)+(o.kind==="ocean"?14:0),h=fs+4;
+  var show=showLabels&&tierShow&&pt&&visible(o.lon,o.lat)&&tryPlaceBox(pt[0],pt[1]-fs*0.35,w,h,o.kind==="ocean"?6:4);
+  o.el.style("display",show?"":"none").attr("x",pt?pt[0]:0).attr("y",pt?pt[1]:0);
+ });
+
+ document.getElementById("mapStatus").textContent="中心 "+fmtCoord(-state.rotate[0],-state.rotate[1]*(1-state.t))+"・"+state.zoom.toFixed(1)+"×"+(state.t<0.02?"・球體":state.t>0.98?"・平面":"・攤平 "+Math.round(state.t*100)+"%");
+ document.getElementById("flattenRange").value=Math.round(state.t*100);
+ document.getElementById("flattenPct").textContent=Math.round(state.t*100)+"%";
+ document.getElementById("modeGlobe").classList.toggle("on",state.t<0.5);
+ document.getElementById("modeFlat").classList.toggle("on",state.t>=0.5);
+ document.getElementById("flattenBtn").textContent=state.t>0.5?"回到球體":"攤平地球";
+}
+
+function animateT(target){
+ var myId=++animTId;
+ var from=state.t,fromZ=state.zoom,start=performance.now(),dur=880;
+ var toZ=target>0.5?Math.min(state.zoom,1):state.zoom;
+ animTActive=true;
+ function step(now){
+  if(myId!==animTId)return;
+  var k=Math.min(1,(now-start)/dur);
+  var e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+  state.t=from+(target-from)*e;state.zoom=fromZ+(toZ-fromZ)*e;
+  render();
+  if(k<1)requestAnimationFrame(step);else{animTActive=false;render();}
+ }
+ requestAnimationFrame(step);
+}
+function animateRotate(target,targetZoom){
+ var myId=++animRotId;
+ var from=state.rotate.slice(),fromZ=state.zoom,start=performance.now(),dur=680;
+ var dLon=wrapLon(target[0]-from[0]),tLat=Math.max(-85,Math.min(85,target[1]));
+ animRotActive=true;
+ function step(now){
+  if(myId!==animRotId)return;
+  var k=Math.min(1,(now-start)/dur);
+  var e=1-Math.pow(1-k,3);
+  state.rotate=[wrapLon(from[0]+dLon*e),from[1]+(tLat-from[1])*e];
+  if(targetZoom!=null)state.zoom=fromZ+(targetZoom-fromZ)*e;
+  render();
+  if(k<1)requestAnimationFrame(step);else{animRotActive=false;render();}
+ }
+ requestAnimationFrame(step);
+}
+
+/* === 資訊卡 === */
+function showInfoHtml(html){document.getElementById("infoBody").innerHTML=html;document.getElementById("infoBox").classList.remove("hidden");}
+document.getElementById("closeInfo").addEventListener("click",function(){document.getElementById("infoBox").classList.add("hidden");});
+function countryName(f){return(f.properties&&f.properties.name)||"—";}
+function showInfo(f,lonlat){
+ var en=countryName(f),zh=ZH[en]||en;
+ var areaKm2=d3.geoArea(f)*6371*6371;
+ var areaTxt=areaKm2>=10000?Math.round(areaKm2/10000).toLocaleString()+" 萬平方公里（約）":Math.round(areaKm2).toLocaleString()+" 平方公里（約）";
+ showInfoHtml('<span class="name">'+zh+'</span> <span class="en">'+en+'</span><br>所在洲：'+(CONTINENT[en]||"—")+(POP[en]?"<br>人口：約 "+fmtPop(POP[en]):"")+"<br>面積："+areaTxt+(lonlat?"<br>點選座標："+fmtCoord(lonlat[0],lonlat[1]):""));
+}
+function selectCountry(f,lonlat,flyTo){
+ state.selectedId=String(f.id);showInfo(f,lonlat);render();
+ if(flyTo){var c=d3.geoCentroid(f);animateRotate([-c[0],-Math.max(-60,Math.min(60,c[1]))]);}
+}
+
+/* === 載入 Natural Earth 50m（備援 110m） === */
+function initCountries(world,usedFallback){
+ if(!usedFallback&&topojson.presimplify&&topojson.simplify&&topojson.quantile){
+  try{var topo=topojson.presimplify(world);world=topojson.simplify(topo,topojson.quantile(topo,0.12));}catch(e){}
+ }
+ countries=topojson.feature(world,world.objects.countries).features;
+ landMesh=topojson.mesh(world,world.objects.countries,function(a,b){return a===b;});
+ countryBordersMesh=topojson.mesh(world,world.objects.countries,function(a,b){return a!==b;});
+ countries.forEach(function(f){byId[String(f.id)]=f;});
+ if(usedFallback)showInfoHtml("高解析地圖資料載入失敗，已改用一般解析度（110m）。點地圖上的國家，這裡會顯示它的資訊。");
+ var list=document.getElementById("countryList");
+ countries.map(countryName).sort().forEach(function(en){
+  [en,ZH[en]].forEach(function(v){if(!v)return;var o=document.createElement("option");o.value=v;list.appendChild(o);});
+ });
+ document.getElementById("loading").style.display="none";
+ document.getElementById("app").style.display="flex";
+ layoutCanvas();
+ render();
+ animateRotate([-121,-23.5],1.0);
+}
+d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json")
+ .then(function(world){initCountries(world,false);})
+ .catch(function(){
+  d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json")
+   .then(function(world){initCountries(world,true);})
+   .catch(function(err){showError("世界地圖資料（world-atlas / Natural Earth）下載失敗："+(err&&err.message?err.message:err));});
+ });
+
+/* === 01 站與圖層控制 === */
+document.querySelectorAll("#basemapBtns button").forEach(function(b){
+ b.addEventListener("click",function(){
+  state.basemap=b.dataset.base;
+  document.querySelectorAll("#basemapBtns button").forEach(function(x){x.classList.toggle("on",x===b);});
+  render();
+ });
+});
+var projBtns=document.getElementById("projBtns");
+PROJECTIONS.forEach(function(p){
+ var b=document.createElement("button");b.textContent=p.name;b.dataset.key=p.key;
+ if(p.key===state.projKey)b.classList.add("on");
+ b.addEventListener("click",function(){setProjection(p.key,true);});
+ projBtns.appendChild(b);
+});
+function setProjection(key,flatten){
+ state.projKey=key;
+ projBtns.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.key===key);});
+ document.getElementById("projDesc").textContent=PROJECTIONS.filter(function(x){return x.key===key;})[0].desc;
+ if(flatten&&state.t<0.98)animateT(1);else render();
+}
+document.getElementById("projDesc").textContent=PROJECTIONS.filter(function(x){return x.key===state.projKey;})[0].desc;
+document.getElementById("modeGlobe").addEventListener("click",function(){animateT(0);});
+document.getElementById("modeFlat").addEventListener("click",function(){animateT(1);});
+document.getElementById("flattenBtn").addEventListener("click",function(){animateT(state.t>0.5?0:1);});
+document.getElementById("deformToggleBtn").addEventListener("click",function(){var cb=document.getElementById("layerDeform");cb.checked=!cb.checked;render();});
+document.getElementById("flattenRange").addEventListener("input",function(e){animTId++;animTActive=false;state.t=+e.target.value/100;render();});
+["layerGraticule","layerLabels","layerBorders","layerDeform"].forEach(function(id){document.getElementById(id).addEventListener("change",render);});
+function pauseAuto(){state.pauseUntil=Date.now()+4000;}
+document.getElementById("autoRotateBtn").addEventListener("click",function(){state.auto=!state.auto;this.classList.toggle("on",state.auto);});
+setInterval(function(){if(state.auto&&state.t<0.5&&Date.now()>state.pauseUntil&&!dragStart&&!animTActive&&!animRotActive&&countries.length){state.rotate[0]=wrapLon(state.rotate[0]-0.22);render();}},55);
+
+var compareBtns=document.getElementById("compareBtns");
+AREA_PAIRS.forEach(function(pair){
+ var b=document.createElement("button");b.textContent=pair.label;b.dataset.key=pair.key;
+ b.addEventListener("click",function(){setCompare(state.compareKey===pair.key?null:pair.key);});
+ compareBtns.appendChild(b);
+});
+var clearBtn=document.createElement("button");clearBtn.textContent="清除比較";clearBtn.addEventListener("click",function(){setCompare(null);});compareBtns.appendChild(clearBtn);
+function setCompare(key){
+ state.compareKey=key;
+ compareBtns.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.key===key);});
+ var pair=AREA_PAIRS.filter(function(p){return p.key===key;})[0];
+ var box=document.getElementById("compareResult"),bars=document.getElementById("compareBars");
+ if(!pair){box.textContent="選一組比較，看看地圖上的大小和真實面積差多少。";bars.innerHTML="";render();return;}
+ var big=pair.a.area>pair.b.area?pair.a:pair.b,small=pair.a.area>pair.b.area?pair.b:pair.a;
+ var maxA=big.area;
+ bars.innerHTML=
+  '<div class="bar-item"><div class="bar-head"><span>'+pair.a.name+'</span><strong>'+pair.a.area.toLocaleString()+' 萬 km²</strong></div><div class="bar-track"><div class="bar-fill" style="width:'+Math.max(4,pair.a.area/maxA*100)+'%;background:#d9a441"></div></div></div>'+
+  '<div class="bar-item"><div class="bar-head"><span>'+pair.b.name+'</span><strong>'+pair.b.area.toLocaleString()+' 萬 km²</strong></div><div class="bar-track"><div class="bar-fill" style="width:'+Math.max(4,pair.b.area/maxA*100)+'%;background:#2e7d6b"></div></div></div>';
+ box.innerHTML=big.name+"真實面積約為"+small.name+"的 <strong>"+(big.area/small.area).toFixed(1)+" 倍</strong>。在地圖上看起來是這樣嗎？換一種投影再比一次。";
+ animateRotate(pair.view);if(state.t<0.98)animateT(1);else render();
+}
+
+function doSearch(){
+ var raw=document.getElementById("searchInput").value.trim(),q=raw.toLowerCase();if(!q)return;
+ var found=countries.filter(function(f){var en=countryName(f);return en.toLowerCase()===q||(ZH[en]||"")===raw;})[0]
+  ||countries.filter(function(f){var en=countryName(f);return en.toLowerCase().indexOf(q)>=0||(ZH[en]||"").indexOf(raw)>=0;})[0];
+ if(found)selectCountry(found,d3.geoCentroid(found),true);
+ else showInfoHtml("找不到這個國家，請換中文或英文名稱再試。");
+}
+document.getElementById("searchBtn").addEventListener("click",doSearch);
+document.getElementById("searchInput").addEventListener("keydown",function(e){if(e.key==="Enter")doSearch();});
+window.addEventListener("keydown",function(e){if(e.key==="/"&&document.activeElement.tagName!=="INPUT"){e.preventDefault();document.getElementById("searchInput").focus();}});
+document.querySelectorAll("[data-guide]").forEach(function(b){
+ b.addEventListener("click",function(){
+  var k=b.dataset.guide;
+  if(k==="mercator"){setProjection("mercator",true);setCompare("gl-af");}
+  if(k==="mollweide"){setProjection("mollweide",true);if(!state.compareKey)setCompare("gl-af");}
+  if(k==="deform"){document.getElementById("layerDeform").checked=true;if(state.t<0.98)animateT(1);else render();}
+ });
+});
+
+/* === 拖曳、縮放與點選 === */
+var dragStart=null,pinchDist=0;
+function svgPoint(e){
+ var r=svg.node().getBoundingClientRect();
+ var scale=Math.min(r.width/W,r.height/H);
+ return[(e.clientX-r.left-(r.width-W*scale)/2)/scale,(e.clientY-r.top-(r.height-H*scale)/2)/scale];
+}
+function findCountryAt(pt){
+ var ll=screenToLonLat(pt[0],pt[1]);if(!ll)return null;
+ for(var i=countries.length-1;i>=0;i--){if(d3.geoContains(countries[i],ll))return{feature:countries[i],lonlat:ll};}
+ return null;
+}
+svg.node().addEventListener("pointerdown",function(e){pauseAuto();animRotId++;animRotActive=false;dragStart={pt:svgPoint(e),rotate:state.rotate.slice()};});
+svg.node().addEventListener("pointermove",function(e){
+ if(!dragStart){
+  if(e.pointerType==="mouse"&&countries.length){
+   var hit=findCountryAt(svgPoint(e)),found=hit?String(hit.feature.id):null;
+   svg.classed("hover-land",!!found);
+   if(found!==hoverId){hoverId=found;scheduleRender();}
+  }
+  return;
+ }
+ var pt=svgPoint(e),dx=pt[0]-dragStart.pt[0],dy=pt[1]-dragStart.pt[1],sens=0.35/state.zoom;
+ state.rotate[0]=wrapLon(dragStart.rotate[0]+dx*sens);
+ state.rotate[1]=Math.max(-85,Math.min(85,dragStart.rotate[1]-dy*sens*(1-state.t*0.75)));
+ scheduleRender();
+});
+svg.node().addEventListener("pointerup",function(e){
+ var wasDrag=dragStart&&Math.hypot(svgPoint(e)[0]-dragStart.pt[0],svgPoint(e)[1]-dragStart.pt[1])>6;
+ dragStart=null;
+ if(wasDrag){render();return;}
+ if(e.target&&e.target.closest&&e.target.closest(".marker,.current-warm,.current-cold"))return;
+ var hit=findCountryAt(svgPoint(e));
+ if(hit)selectCountry(hit.feature,hit.lonlat,false);
+});
+svg.node().addEventListener("pointerleave",function(){dragStart=null;if(hoverId){hoverId=null;svg.classed("hover-land",false);scheduleRender();}});
+svg.node().addEventListener("wheel",function(e){e.preventDefault();pauseAuto();state.zoom=Math.max(0.6,Math.min(4,state.zoom*(e.deltaY<0?1.12:0.89)));render();},{passive:false});
+svg.node().addEventListener("touchmove",function(e){if(e.touches.length===2){e.preventDefault();var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinchDist>0){state.zoom=Math.max(0.6,Math.min(4,state.zoom*d/pinchDist));render();}pinchDist=d;}},{passive:false});
+svg.node().addEventListener("touchend",function(){pinchDist=0;});
+document.getElementById("zoomIn").addEventListener("click",function(){state.zoom=Math.min(4,state.zoom*1.25);render();});
+document.getElementById("zoomOut").addEventListener("click",function(){state.zoom=Math.max(0.6,state.zoom/1.25);render();});
+document.getElementById("locateTaiwan").addEventListener("click",function(){animateRotate([-121,-23.5]);if(byId["158"])selectCountry(byId["158"],[121,23.5],false);});
+document.getElementById("resetView").addEventListener("click",function(){animateRotate([-121,-23.5],1.0);animateT(0);});
+
+document.querySelectorAll(".tabs button").forEach(function(b){
+ b.addEventListener("click",function(){
+  document.querySelectorAll(".tabs button").forEach(function(x){x.classList.toggle("on",x===b);});
+  document.querySelectorAll(".tab-page").forEach(function(p){p.classList.toggle("on",p.id==="tab-"+b.dataset.tab);});
+  document.getElementById("panel").classList.remove("collapsed");
+ });
+});
+document.getElementById("layerBtn").addEventListener("click",function(){document.getElementById("layerMenu").classList.toggle("open");});
+document.getElementById("drawerHandle").addEventListener("click",function(){document.getElementById("panel").classList.toggle("collapsed");});
+
+/* === 站別切換與 02–06 站互動 === */
+function setStation(n){
+ state.station=n;
+ if(n!==1&&state.compareKey){state.compareKey=null;compareBtns.querySelectorAll("button").forEach(function(b){b.classList.remove("on");});}
+ if(n!==6)state.highlightCont=null;
+ if(window.innerWidth<=820)document.getElementById("infoBox").classList.add("hidden");
+ document.querySelectorAll(".station").forEach(function(b){b.classList.toggle("on",+b.dataset.station===n);});
+ document.querySelector(".tabs").style.display=n===1?"":"none";
+ document.querySelectorAll(".tab-page").forEach(function(p){p.style.display=n===1?"":"none";});
+ document.querySelectorAll(".station-page").forEach(function(p){p.classList.toggle("on",p.id==="station-"+n);});
+ if(n!==1&&state.t>0.02)animateT(0);
+ document.getElementById("panel").classList.remove("collapsed");
+ render();
+}
+document.querySelectorAll(".station").forEach(function(b){b.addEventListener("click",function(){setStation(+b.dataset.station);});});
+
+/* 02 時區與航程 */
+function updateUtcDisplay(){
+ var h=Math.floor(state.utcMin/60),m=state.utcMin%60;
+ document.getElementById("utcText").textContent=(h<10?"0":"")+h+":"+(m<10?"0":"")+m;
+ document.getElementById("utcSlider").value=state.utcMin;
+}
+updateUtcDisplay();
+document.getElementById("utcSlider").addEventListener("input",function(e){state.utcMin=+e.target.value;updateUtcDisplay();render();});
+document.getElementById("st2DayNight").addEventListener("change",render);
+document.querySelectorAll("#seasonBtns button").forEach(function(b){
+ b.addEventListener("click",function(){
+  document.querySelectorAll("#seasonBtns button").forEach(function(x){x.classList.toggle("on",x===b);});
+  var s=b.dataset.season;
+  if(s==="now"){var d=new Date();state.utcMin=d.getUTCHours()*60+d.getUTCMinutes();state.sunDec=23.44*Math.sin(((Math.floor((d-new Date(d.getUTCFullYear(),0,0))/86400000)-81)/365)*2*Math.PI);updateUtcDisplay();}
+  else if(s==="spring"||s==="autumn")state.sunDec=0;
+  else if(s==="summer")state.sunDec=23.44;
+  else if(s==="winter")state.sunDec=-23.44;
+  render();
+ });
+});
+var clockList=document.getElementById("clockList");
+CITIES.forEach(function(c){
+ var b=document.createElement("button");b.className="clock-row";
+ b.innerHTML="<span>"+c[0]+"</span><b data-tz='"+c[3]+"'>--:--:--</b>";
+ b.addEventListener("click",function(){animateRotate([-c[1],-Math.max(-60,Math.min(60,c[2]))]);});
+ clockList.appendChild(b);
+});
+function tickClock(){
+ document.querySelectorAll("[data-tz]").forEach(function(el){
+  try{el.textContent=new Intl.DateTimeFormat("zh-TW",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false,timeZone:el.dataset.tz}).format(new Date());}catch(e){el.textContent="--:--:--";}
+ });
+}
+tickClock();setInterval(tickClock,1000);
+var flightBtns=document.getElementById("flightBtns");
+function recalcFlightText(){
+ if(!state.flight)return;
+ var spd=+document.getElementById("flightSpeed").value||850;
+ state.flight.hrs=(state.flight.km/spd).toFixed(1);
+ document.getElementById("flightResult").innerHTML="臺北 → "+state.flight.name+"：大圓距離約 <strong>"+state.flight.km.toLocaleString()+" 公里</strong>，以 "+spd+" km/h 估算約飛 <strong>"+state.flight.hrs+" 小時</strong>。大圓航線在地球儀上最短。";
+}
+document.getElementById("flightSpeed").addEventListener("change",function(){recalcFlightText();render();});
+FLIGHTS.forEach(function(f){
+ var b=document.createElement("button");b.textContent=f[0];
+ b.addEventListener("click",function(){
+  flightBtns.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b);});
+  var km=Math.round(d3.geoDistance([121.5,25],[f[1],f[2]])*6371);
+  state.flight={name:f[0],lon:f[1],lat:f[2],km:km,hrs:"0",prog:0};
+  recalcFlightText();
+  var mid=d3.geoInterpolate([121.5,25],[f[1],f[2]])(0.5);
+  animateRotate([-mid[0],-Math.max(-50,Math.min(50,mid[1]))]);
+  var start=performance.now();
+  (function step(now){var k=Math.min(1,(now-start)/1400);state.flight.prog=k;render();if(k<1)requestAnimationFrame(step);})(start);
+ });
+ flightBtns.appendChild(b);
+});
+
+/* 03 山河與板塊 */
+["st3Plate","st3Mount","st3River","st3Volcano"].forEach(function(id){document.getElementById(id).addEventListener("change",render);});
+document.querySelectorAll("#st3FocusBtns button").forEach(function(b){
+ b.addEventListener("click",function(){
+  var p=b.dataset.focus.split(",").map(Number);
+  animateRotate([-p[0],-p[1]],p[2]);
+ });
+});
+
+/* 04 風帶與洋流 */
+document.querySelectorAll("#st4ModeBtns button").forEach(function(b){
+ b.addEventListener("click",function(){
+  state.st4Mode=b.dataset.st4;
+  document.querySelectorAll("#st4ModeBtns button").forEach(function(x){x.classList.toggle("on",x===b);});
+  render();
+ });
+});
+document.getElementById("st4Pressure").addEventListener("change",render);
+document.getElementById("st4PauseBtn").addEventListener("click",function(){
+ state.st4Paused=!state.st4Paused;
+ this.textContent=state.st4Paused?"繼續流向動畫":"暫停流向動畫";
+ this.classList.toggle("on",state.st4Paused);
+ render();
+});
+document.getElementById("st4EquatorBtn").addEventListener("click",function(){animateRotate([state.rotate[0],0],1.0);});
+
+/* 05 氣候與聖嬰（剖面圖＋城市氣候圖） */
+var ENSO_DESC={
+ normal:"<strong>正常年：</strong>信風把暖水吹向西太平洋（印尼／臺灣側），東太平洋（祕魯）有涼水上湧，漁獲豐富，臺灣降雨大致正常。",
+ elnino:"<strong>聖嬰年：</strong>信風減弱，暖水往東回流，東太平洋異常變暖。南美西岸暴雨、澳洲與東南亞偏乾；臺灣冬季偏暖、颱風常偏東生成。",
+ lanina:"<strong>反聖嬰年：</strong>信風增強，更多暖水堆積在西太平洋，東太平洋異常偏冷。澳洲與東南亞多雨；臺灣冬季可能偏冷、夏季雨量偏多機會增加。"};
+function drawEnsoDiagram(mode){
+ var s=document.getElementById("ensoDiagram");
+ var warmPath=mode==="elnino"?"M20,44 L280,44 L280,76 L20,70 Z":(mode==="lanina"?"M20,44 L280,44 L280,52 L20,86 Z":"M20,44 L280,44 L280,58 L20,78 Z");
+ var rainX=mode==="elnino"?185:(mode==="lanina"?52:68);
+ var windTxt=mode==="elnino"?"信風減弱 ⟵":(mode==="lanina"?"信風增強 ⟵⟵⟵":"信風 ⟵⟵");
+ s.innerHTML=
+  '<rect x="0" y="0" width="300" height="44" fill="#e8f3fc"/>'+
+  '<rect x="20" y="44" width="260" height="62" fill="#1d4e89"/>'+
+  '<path d="'+warmPath+'" fill="#f97316" fill-opacity="0.88"/>'+
+  '<rect x="0" y="40" width="22" height="66" fill="#6b8e57"/><rect x="278" y="40" width="22" height="66" fill="#a67c52"/>'+
+  '<text x="11" y="96" font-size="9" fill="#fff" text-anchor="middle">西</text><text x="289" y="96" font-size="9" fill="#fff" text-anchor="middle">東</text>'+
+  '<ellipse cx="'+rainX+'" cy="18" rx="28" ry="10" fill="#64748b" fill-opacity="0.85"/>'+
+  '<text x="'+rainX+'" y="21" font-size="9" fill="#fff" text-anchor="middle">對流雨區</text>'+
+  '<text x="150" y="36" font-size="10" fill="#16325b" font-weight="700" text-anchor="middle">'+windTxt+'</text>'+
+  '<text x="150" y="98" font-size="9.5" fill="#cfe8ff" text-anchor="middle">深層冷水（橘色為暖水層，邊界即斜溫層）</text>';
+}
+function setEnso(mode){
+ state.enso=mode;
+ document.querySelectorAll("#ensoBtns button").forEach(function(b){b.classList.toggle("on",b.dataset.enso===mode);});
+ document.getElementById("ensoDesc").innerHTML=ENSO_DESC[mode];
+ drawEnsoDiagram(mode);
+ if(mode!=="normal")animateRotate([145,-4]);
+ render();
+}
+document.querySelectorAll("#ensoBtns button").forEach(function(b){b.addEventListener("click",function(){setEnso(b.dataset.enso);});});
+document.getElementById("ensoDesc").innerHTML=ENSO_DESC.normal;
+drawEnsoDiagram("normal");
+
+var citySel=document.getElementById("climateCitySel");
+CLIMATE_CITIES.forEach(function(c,i){var o=document.createElement("option");o.value=i;o.textContent=c.name;citySel.appendChild(o);});
+function drawClimateChart(idx){
+ var c=CLIMATE_CITIES[idx],s=document.getElementById("climateChart");
+ var maxP=Math.max(350,Math.max.apply(null,c.p));
+ var bars="",pts="",labels="";
+ for(var i=0;i<12;i++){
+  var x=28+i*21;
+  var bh=(c.p[i]/maxP)*82;
+  bars+='<rect x="'+(x-6)+'" y="'+(106-bh)+'" width="12" height="'+bh+'" rx="2" fill="#3b82f6" fill-opacity="0.72"/>';
+  var ty=106-((c.t[i]-0)/35)*82;
+  pts+=(i?" L":"M")+x+","+ty;
+  labels+='<text x="'+x+'" y="122" font-size="8.5" fill="#64748b" text-anchor="middle">'+(i+1)+'</text>';
+ }
+ s.innerHTML=
+  '<line x1="20" y1="106" x2="280" y2="106" stroke="#cbd5e1" stroke-width="1"/>'+
+  bars+'<path d="'+pts+'" fill="none" stroke="#ea580c" stroke-width="2.2"/>'+labels+
+  '<text x="22" y="16" font-size="9.5" fill="#ea580c" font-weight="700">● 均溫(°C)</text>'+
+  '<text x="92" y="16" font-size="9.5" fill="#2563eb" font-weight="700">■ 雨量(mm)</text>'+
+  '<text x="278" y="16" font-size="9" fill="#64748b" text-anchor="end">年雨量約 '+c.p.reduce(function(a,b){return a+b;},0)+' mm</text>';
+}
+citySel.addEventListener("change",function(){var idx=+this.value;drawClimateChart(idx);var c=CLIMATE_CITIES[idx];animateRotate([-c.lon,-c.lat]);});
+drawClimateChart(0);
+
+/* 06 世界人口（各洲長條圖＋前五大） */
+var contPopBars=document.getElementById("contPopBars");
+CONT_POP.forEach(function(cp){
+ var d=document.createElement("div");d.className="bar-item";d.style.cursor="pointer";
+ d.innerHTML='<div class="bar-head"><span>'+cp.name+'</span><strong>約 '+cp.pop+' 億（'+cp.pct+'%）</strong></div><div class="bar-track"><div class="bar-fill" style="width:'+cp.pct+'%;background:'+cp.color+'"></div></div>';
+ d.addEventListener("click",function(){
+  state.highlightCont=(state.highlightCont===cp.name?null:cp.name);
+  animateRotate(cp.view);render();
+ });
+ contPopBars.appendChild(d);
+});
+var topPopList=document.getElementById("topPopList");
+[["印度","India"],["中國","China"],["美國","United States of America"],["印尼","Indonesia"],["巴基斯坦","Pakistan"]].forEach(function(pair){
+ var b=document.createElement("button");b.className="clock-row";
+ b.innerHTML="<span>"+pair[0]+"</span><b>約 "+fmtPop(POP[pair[1]])+"</b>";
+ b.addEventListener("click",function(){var f=countries.filter(function(x){return countryName(x)===pair[1];})[0];if(f)selectCountry(f,d3.geoCentroid(f),true);});
+ topPopList.appendChild(b);
+});
+
+window.addEventListener("resize",function(){layoutCanvas();if(countries.length)render();});
+})();
+</script>
+</body>
+</html>

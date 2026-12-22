@@ -76,17 +76,19 @@ select{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:
 <div class="wrap">
 <header>
   <div class="theme-switch" role="group" aria-label="切換深淺色主題"><button type="button" data-theme-btn="light">永晝</button><button type="button" data-theme-btn="dark">永夜</button><button type="button" data-theme-btn="system">系統</button></div><div class="brand">競業私塾</div>
-  <p style="margin:6px 0 0"><a href="english.html" style="color:var(--accent);text-decoration:none;font-weight:700">← 回英文題庫</a></p>
-  <h1>英文計時作答</h1>
-  <p class="sub">學測／指考第一大題詞彙、會考單題與克漏字，選完立刻下一題，整大題做完才批改。</p>
+  <p style="margin:6px 0 0"><a id="backToEngLink" href="english.html?track=gsat" style="color:var(--accent);text-decoration:none;font-weight:700">← 回高中學測英文</a></p>
+  <h1 id="pageTitle">高中學測英文計時作答</h1>
+  <p class="sub" id="pageSub">學測／指考第一大題詞彙，選完立刻下一題，整大題做完才批改。</p>
 </header>
 
 <section id="setup" class="card">
-  <div class="label">考試別</div>
-  <div class="row" id="examRow">
-    <button data-exam="學測" class="sel">A．學測</button>
-    <button data-exam="指考">B．指考</button>
-    <button data-exam="會考">C．會考</button>
+  <div id="examWrap">
+    <div class="label">考試別</div>
+    <div class="row" id="examRow">
+      <button data-exam="學測" class="sel">A．學測</button>
+      <button data-exam="指考">B．指考</button>
+      <button data-exam="會考" class="hidden">C．會考</button>
+    </div>
   </div>
   <div id="sectionWrap" class="hidden">
     <div class="label">題型</div>
@@ -166,7 +168,21 @@ const LS_MISTAKE = "jingye_vocab_timed_mistakes_v1";
 const LS_HISTORY = "jingye_vocab_timed_history_v1";
 const LS_PRACTICED = "jingye_vocab_cap_practiced_v1";
 const $ = id => document.getElementById(id);
-const state = {exam:"學測", section:"單題", range:"single", sec:60, set:[], idx:0, answers:[], deadline:0, timer:null, mode:"normal", lastConfig:null};
+const TRACK = ((new URLSearchParams(window.location.search)).get("track") || "").toLowerCase() === "cap" ? "cap" : "gsat";
+const state = {exam: TRACK==="cap" ? "會考" : "學測", section:"單題", range:"single", sec:60, set:[], idx:0, answers:[], deadline:0, timer:null, mode:"normal", lastConfig:null};
+
+if(TRACK==="cap"){
+  document.title = "國中英文單題計時｜競業私塾";
+  $("pageTitle").textContent = "國中英文單題計時";
+  $("pageSub").textContent = "國中會考第一大題歷屆單題計時作答，選完立刻下一題，整回做完才批改。";
+  $("backToEngLink").href = "english.html?track=cap";
+  $("backToEngLink").textContent = "← 回國中會考英文";
+  $("examWrap").classList.add("hidden");
+}else{
+  document.title = "高中學測英文計時作答｜競業私塾";
+  $("backToEngLink").href = "english.html?track=gsat";
+  $("backToEngLink").textContent = "← 回高中學測英文";
+}
 
 function yearsOf(exam){return [...new Set(BANK.filter(q=>q.exam===exam).map(q=>q.year))].sort();}
 function poolOf(exam, range, year){
@@ -204,31 +220,15 @@ function refreshYears(){
 }
 function refreshRangeInfo(){
   $("yearSel").classList.toggle("hidden", state.range!=="single");
-  $("sectionWrap").classList.toggle("hidden", state.exam!=="會考");
+  $("sectionWrap").classList.add("hidden");
   document.querySelector('[data-range="ten"]').classList.toggle("hidden", state.exam==="會考");
-  $("timeWrap").classList.toggle("hidden", state.exam==="會考");
-  $("capHint").classList.toggle("hidden", state.exam!=="會考");
-  $("restartBtn").classList.toggle("hidden", state.exam!=="會考");
-  if(state.exam!=="會考"){ $("startBtn").textContent = "開始作答"; }
-  if(state.exam==="會考" && state.section==="克漏字"){
-    const {pool, years} = clozePool(state.range, $("yearSel").value);
-    const done = practiced().filter(id=>id.startsWith("會考-克漏字-")).length;
-    const total = pool.reduce((n,p)=>n+p.questions.length,0);
-    $("rangeInfo").textContent = "會考克漏字 "+years[0]+(years.length>1?("–"+years[years.length-1]):"")+" 年，共 "+pool.length+" 篇、"+total+" 格｜已練 "+done+" 格｜還剩 "+Math.max(0,total-done)+" 格；一次做 1 篇，答完立刻看解析。";
-    $("startBtn").textContent = done>0 ? "繼續測驗（下一組）" : "開始測驗（下一組）";
-    return;
-  }
-  if(state.exam==="會考"){
-    const {pool, years} = poolOf(state.exam, state.range, $("yearSel").value);
-    const doneIds = new Set(practiced());
-    const done = pool.filter(q=>doneIds.has(qid(q))).length;
-    $("rangeInfo").textContent = "會考單題 "+years[0]+(years.length>1?("–"+years[years.length-1]):"")+" 年，本範圍共 "+pool.length+" 題｜已練 "+done+" 題｜還剩 "+(pool.length-done)+" 題；一次 5 題，依序出未練過的題目。";
-    $("startBtn").textContent = done>0 ? "繼續測驗（下一組 5 題）" : "開始測驗（下一組 5 題）";
-    return;
-  }
+  $("timeWrap").classList.remove("hidden");
+  $("capHint").classList.add("hidden");
+  $("restartBtn").classList.add("hidden");
+  $("startBtn").textContent = "開始作答";
   const {pool, years} = poolOf(state.exam, state.range, $("yearSel").value);
-  const per = state.range==="single" ? pool.length : (state.exam==="會考" ? 20 : 10);
-  $("rangeInfo").textContent = state.exam+" "+years[0]+(years.length>1?("–"+years[years.length-1]):"")+" 年，題庫共 "+pool.length+" 題；每一回做 "+per+" 題"+(state.range==="single"?"（照原卷題序）":"（隨機抽題）")+"，做完整大題才批改。";
+  const per = state.range==="single" ? pool.length : 10;
+  $("rangeInfo").textContent = (state.exam==="會考" ? "國中會考單題 " : state.exam+" ")+years[0]+(years.length>1?("–"+years[years.length-1]):"")+" 年，題庫共 "+pool.length+" 題；每一回做 "+per+" 題"+(state.range==="single"?"（照原卷題序）":"（隨機抽題）")+"，做完整回才批改。";
 }
 function pickRow(rowId, attr, cb){
   $(rowId).addEventListener("click", e=>{
@@ -245,29 +245,16 @@ $("yearSel").addEventListener("change", refreshRangeInfo);
 
 function buildSet(){
   const rangeLabel = state.range==="single"?($("yearSel").value+" 年"):state.range==="five"?"近五年":"近十年";
-  if(state.exam==="會考" && state.section==="克漏字"){
-    const {pool} = clozePool(state.range, $("yearSel").value);
-    const doneIds = new Set(practiced());
-    const passage = state.range==="single" ? pool[0] : (pool.find(p=>p.questions.some(q=>!doneIds.has("會考-克漏字-"+p.year+"-"+q.qno))) || pool[0]);
-    const set = passage.questions.map(q=>({...q, exam:"會考", section:"克漏字", year:passage.year, passage:passage.text, passageImg:passage.img||null}));
-    return {set, label:"會考克漏字・"+passage.year+" 年"};
-  }
   const {pool} = poolOf(state.exam, state.range, $("yearSel").value);
-  const label = state.exam+(state.exam==="會考"?"單題":"")+"・"+rangeLabel;
-  if(state.exam==="會考"){
-    const doneIds = new Set(practiced());
-    const ordered = [...pool].sort((a,b)=> a.year===b.year ? +a.qno-+b.qno : +a.year-+b.year);
-    const fresh = ordered.filter(q=>!doneIds.has(qid(q)));
-    return {set:(fresh.length?fresh:ordered).slice(0,5), label};
-  }
+  const label = (state.exam==="會考"?"國中會考單題":"") + (state.exam==="會考"?"":state.exam) + "・" + rangeLabel;
   const set = state.range==="single" ? [...pool].sort((a,b)=>+a.qno-+b.qno) : shuffle(pool).slice(0,10);
   return {set, label};
 }
 function startQuiz(set, label, mode){
   state.set=set; state.idx=0; state.answers=[]; state.mode=mode;
-  state.untimed = set.length>0 && set.every(q=>q.exam==="會考");
-  $("timerBox").classList.toggle("hidden", state.untimed);
-  document.querySelector(".quiz").style.gridTemplateColumns = state.untimed ? "1fr" : "";
+  state.untimed = false;
+  $("timerBox").classList.remove("hidden");
+  document.querySelector(".quiz").style.gridTemplateColumns = "";
   state.lastConfig={label};
   $("setup").classList.add("hidden"); $("result").classList.add("hidden"); $("quiz").classList.remove("hidden");
   window.scrollTo({top:0});
@@ -404,10 +391,9 @@ function finish(){
 }
 function startMistakes(){
   const ids = examMistakeIds();
-  const clozeQs = CLOZE.flatMap(p=>p.questions.map(q=>({...q, exam:"會考", section:"克漏字", year:p.year, passage:p.text, passageImg:p.img||null})));
-  const pool = [...BANK, ...clozeQs].filter(q=>ids.includes(qid(q)));
+  const pool = BANK.filter(q=>ids.includes(qid(q)));
   if(!pool.length) return;
-  startQuiz(state.exam==="會考" ? pool.slice(0,5) : shuffle(pool).slice(0,10), "錯題本重測", "mistake");
+  startQuiz(shuffle(pool).slice(0,10), "錯題本重測", "mistake");
 }
 $("startBtn").addEventListener("click", ()=>{const {set,label}=buildSet(); startQuiz(set,label,"normal");});
 $("mistakeBtn").addEventListener("click", startMistakes);

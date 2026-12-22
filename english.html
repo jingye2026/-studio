@@ -15,22 +15,22 @@
     <div id="topbar-mount"></div>
 
     <!-- 頁面導覽頁首 -->
-    <section class="sheet">
+    <section class="sheet" id="eng-header-sheet">
       <div class="sheet-head">
-        <span class="section-pill">🎯 英文題庫與錯題本</span>
-        <span class="section-sub">免登入直接練｜國中會考 111–115 年＋高中學測 106–115 年＋自動錯題本</span>
+        <span class="section-pill" id="eng-header-pill">🎯 英文題庫與錯題本</span>
+        <span class="section-sub" id="eng-header-sub">免登入直接練｜登入學員帳號自動雲端保存錯題</span>
       </div>
-      <p style="margin:0;color:var(--ink-soft);line-height:1.7;">
-        收錄國中教育會考（單題 102 題含圖片題、克漏字 5 篇）與高中學測（歷屆詞彙 125 題、AI 仿學測原創題、克漏字 25 篇）。答錯自動收入下方「<strong>我的錯題本</strong>」，支援即時四選項中譯解析、AI 錯題診斷與錯題重測（答對自動移出）。
+      <p id="eng-header-desc" style="margin:0;color:var(--ink-soft);line-height:1.7;">
+        答錯自動收入下方「<strong>我的錯題本</strong>」，支援即時四選項中譯解析、AI 錯題診斷與錯題重測（答對自動移出）。
       </p>
-      <nav class="studio-jump-bar" aria-label="快速切換英文練習工具">
-        <a class="studio-jump-pill accent" href="#cap-vocab">📘 會考單題練習（102 題）</a>
-        <a class="studio-jump-pill accent" href="#cap-cloze">📗 會考克漏字（5 篇）</a>
-        <a class="studio-jump-pill" href="#vocab">📙 學測詞彙題（歷屆＋AI）</a>
-        <a class="studio-jump-pill" href="#cloze">📕 學測克漏字（25 篇）</a>
-        <a class="studio-jump-pill accent" href="vocab-timed.html">⏱️ 第一大題計時作答</a>
+      <nav class="studio-jump-bar" id="eng-jump-bar" aria-label="快速切換英文練習工具">
+        <a class="studio-jump-pill accent" data-track-only="cap" href="#cap-vocab">📘 國中會考英文單題（102 題）</a>
+        <a class="studio-jump-pill accent" data-track-only="cap" href="vocab-timed.html?track=cap">⏱️ 國中英文單題計時</a>
+        <a class="studio-jump-pill accent" data-track-only="gsat" href="#vocab">📙 學測詞彙題（歷屆＋AI）</a>
+        <a class="studio-jump-pill" data-track-only="gsat" href="#cloze">📕 學測克漏字（25 篇）</a>
+        <a class="studio-jump-pill accent" data-track-only="gsat" href="vocab-timed.html?track=gsat">⏱️ 學測英文單選計時</a>
         <a class="studio-jump-pill" href="#wrongbook">📌 我的錯題本</a>
-        <a class="studio-jump-pill" href="writing.html">✍️ 前往 AI 作文與國寫批改 →</a>
+        <a class="studio-jump-pill" data-track-only="gsat" href="writing.html">✍️ 前往 AI 作文與國寫批改 →</a>
       </nav>
     </section>
 
@@ -386,14 +386,14 @@
     <!-- 5. 第一大題計時作答 -->
     <section class="sheet" id="vocab-timed">
       <div class="sheet-head">
-        <span class="section-pill">⏱️ 第一大題計時作答</span>
-        <span class="section-sub">學測／指考詞彙計時＋會考單題與克漏字不計時</span>
+        <span class="section-pill" id="timed-card-pill">⏱️ 第一大題計時作答</span>
+        <span class="section-sub" id="timed-card-sub">每題 40／50／60 秒倒數計時，整大題做完批改</span>
       </div>
-      <p style="margin:0;color:var(--ink-soft);font-size:0.93rem;">
-        學測／指考歷屆詞彙單選，每題 40 秒到 1 分鐘自己設定，選完立刻下一題，整大題做完才批改；會考單題與克漏字不計時，一次 5 題答完立刻看解析。錯題自動進錯題本，可重測、可清除紀錄。
+      <p id="timed-card-desc" style="margin:0;color:var(--ink-soft);font-size:0.93rem;">
+        每題 40 秒到 1 分鐘自己設定，選完立刻下一題，整大題做完才批改。錯題自動進錯題本，可重測、可清除紀錄。
       </p>
       <div class="tool-actions" style="margin-top:14px">
-        <a class="btn btn-primary" href="vocab-timed.html" style="text-decoration:none">開始計時作答 →</a>
+        <a class="btn btn-primary" id="timed-card-link" href="vocab-timed.html" style="text-decoration:none">開始計時作答 →</a>
       </div>
     </section>
 
@@ -444,13 +444,90 @@
       if (window.MathAuth && typeof window.MathAuth.init === "function") {
         await window.MathAuth.init();
       }
+      var topParams = new URLSearchParams(window.location.search);
+      var topTrack = (topParams.get("track") || "").toLowerCase();
+      if (topTrack !== "cap" && topTrack !== "gsat") {
+        var topHash = (window.location.hash || "").toLowerCase();
+        topTrack = (topHash === "#vocab" || topHash === "#cloze") ? "gsat" : "cap";
+      }
       window.MathCore.renderTopbar("topbar-mount", {
-        active: "english",
+        active: topTrack === "cap" ? "english-cap" : "english-gsat",
         backHref: "index.html",
         backLabel: "← 回競業私塾首頁"
       });
       window.MathCore.renderFooter("footer-mount");
     });
+
+    /* ---------- 國中會考／高中學測分流顯示（互不混雜） ---------- */
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var track = (params.get("track") || "").toLowerCase();
+      var hash = (window.location.hash || "").toLowerCase();
+      if (track !== "cap" && track !== "gsat") {
+        if (hash === "#vocab" || hash === "#cloze") track = "gsat";
+        else track = "cap";
+      }
+
+      var capOnlyIds = ["cap-vocab"];
+      var gsatOnlyIds = ["vocab", "cloze"];
+      var hiddenIds = ["cap-cloze"];
+
+      function setHidden(id, hide) {
+        var el = document.getElementById(id);
+        if (el) el.hidden = hide;
+      }
+
+      hiddenIds.forEach(function (id) { setHidden(id, true); });
+      capOnlyIds.forEach(function (id) { setHidden(id, track !== "cap"); });
+      gsatOnlyIds.forEach(function (id) { setHidden(id, track !== "gsat"); });
+
+      document.querySelectorAll("[data-track-only]").forEach(function (el) {
+        el.hidden = el.getAttribute("data-track-only") !== track;
+      });
+
+      var wbCapVocab = document.getElementById("wrongbook-cap-vocab-btn");
+      var wbCapCloze = document.getElementById("wrongbook-cap-cloze-btn");
+      var wbVocab = document.getElementById("wrongbook-vocab-btn");
+      var wbCloze = document.getElementById("wrongbook-cloze-btn");
+      if (wbCapVocab) wbCapVocab.hidden = track !== "cap";
+      if (wbCapCloze) wbCapCloze.hidden = true;
+      if (wbVocab) wbVocab.hidden = track !== "gsat";
+      if (wbCloze) wbCloze.hidden = track !== "gsat";
+
+      var pill = document.getElementById("eng-header-pill");
+      var sub = document.getElementById("eng-header-sub");
+      var desc = document.getElementById("eng-header-desc");
+      var tPill = document.getElementById("timed-card-pill");
+      var tSub = document.getElementById("timed-card-sub");
+      var tDesc = document.getElementById("timed-card-desc");
+      var tLink = document.getElementById("timed-card-link");
+
+      if (track === "cap") {
+        document.title = "國中會考英文｜競業私塾";
+        if (pill) pill.textContent = "📘 國中會考英文";
+        if (sub) sub.textContent = "國中會考 111–115 年單題 102 題＋國中英文單題計時";
+        if (desc) desc.innerHTML = "本專區專供國中會考英文練習：包含「<strong>國中會考英文單題</strong>」（逐題解析）與「<strong>國中英文單題計時</strong>」。答錯會自動收入下方錯題本，登入學員帳號可雲端保存。";
+        if (tPill) tPill.textContent = "⏱️ 國中英文單題計時";
+        if (tSub) tSub.textContent = "國中會考歷屆單題｜每題 40／50／60 秒倒數計時";
+        if (tDesc) tDesc.textContent = "專練國中會考第一大題單題計時作答，每題 40 秒到 1 分鐘自行設定，選完立刻下一題，整回做完批改並自動收入錯題本。";
+        if (tLink) {
+          tLink.href = "vocab-timed.html?track=cap";
+          tLink.textContent = "開始國中英文單題計時 →";
+        }
+      } else {
+        document.title = "高中學測英文｜競業私塾";
+        if (pill) pill.textContent = "🎓 高中學測英文";
+        if (sub) sub.textContent = "學測 106–115 年詞彙 125 題＋AI 仿題＋克漏字 25 篇＋單選計時";
+        if (desc) desc.innerHTML = "本專區專供高中學測英文練習：包含「<strong>學測詞彙題（歷屆＋AI）</strong>」、「<strong>學測克漏字</strong>」與「<strong>學測英文單選計時</strong>」。答錯會自動收入下方錯題本，登入學員帳號可雲端保存。";
+        if (tPill) tPill.textContent = "⏱️ 學測英文單選計時";
+        if (tSub) tSub.textContent = "學測／指考第一大題詞彙｜每題 40／50／60 秒倒數計時";
+        if (tDesc) tDesc.textContent = "學測／指考歷屆詞彙單選，每題 40 秒到 1 分鐘自己設定，選完立刻下一題，整大題做完才批改，錯題自動進錯題本。";
+        if (tLink) {
+          tLink.href = "vocab-timed.html?track=gsat";
+          tLink.textContent = "開始學測英文單選計時 →";
+        }
+      }
+    })();
   </script>
 <script>
 /* ---------- 用量計數（只記次數與種類，不記個人資料） ---------- */
