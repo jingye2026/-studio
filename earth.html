@@ -140,15 +140,84 @@ html[data-theme="dark"] .primary-btn{color:#0b1424;background:linear-gradient(13
 .plate-line{fill:none;stroke:rgba(255,120,72,.92);stroke-width:1.8;stroke-dasharray:7 4;stroke-linecap:round}
 .plate-label{font-size:11.5px;fill:#ffc1a8;font-weight:800;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:rgba(5,16,34,.92);stroke-width:3.5;stroke-linejoin:round}
 .marker{cursor:pointer;stroke:rgba(255,255,255,.95);stroke-width:1.3;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
-.wind-arrow{fill:none;stroke:rgba(255,228,140,.88);stroke-width:1.65;stroke-dasharray:4 6;stroke-linecap:round;animation:dashmove 1.1s linear infinite}
+.wind-arrow{fill:none;stroke:rgba(255,226,128,.9);stroke-width:1.85;stroke-linecap:round;filter:drop-shadow(0 0 3px rgba(255,213,77,.45))}
+.wind-arrow.polar{stroke:rgba(186,230,253,.9);filter:drop-shadow(0 0 3px rgba(125,211,252,.45))}
+.wind-arrow.west{stroke:rgba(147,225,216,.92);filter:drop-shadow(0 0 3px rgba(94,234,212,.45))}
 .wind-arrow.paused,.current-warm.paused,.current-cold.paused{animation-play-state:paused}
-.stream-dot{fill:#ffe082;filter:drop-shadow(0 0 4px rgba(255,213,77,.95));pointer-events:none}
-.current-warm{fill:none;stroke:rgba(255,107,94,.95);stroke-width:2.5;stroke-dasharray:8 5;stroke-linecap:round;animation:dashmove 1s linear infinite;cursor:pointer;filter:drop-shadow(0 0 4px rgba(255,107,94,.55))}
-.current-cold{fill:none;stroke:rgba(79,195,247,.95);stroke-width:2.5;stroke-dasharray:8 5;stroke-linecap:round;animation:dashmove 1s linear infinite;cursor:pointer;filter:drop-shadow(0 0 4px rgba(79,195,247,.55))}
+.stream-dot{fill:#fff8dc;filter:drop-shadow(0 0 4px rgba(255,213,77,.98));pointer-events:none}
+.current-glow-warm{fill:none;stroke:rgba(255,107,94,.28);stroke-width:7;stroke-linecap:round;pointer-events:none}
+.current-glow-cold{fill:none;stroke:rgba(79,195,247,.28);stroke-width:7;stroke-linecap:round;pointer-events:none}
+.current-warm{fill:none;stroke:rgba(255,107,94,.96);stroke-width:2.7;stroke-linecap:round;cursor:pointer;filter:drop-shadow(0 0 4px rgba(255,107,94,.65))}
+.current-cold{fill:none;stroke:rgba(79,195,247,.96);stroke-width:2.7;stroke-linecap:round;cursor:pointer;filter:drop-shadow(0 0 4px rgba(79,195,247,.65))}
 .flight-line{fill:none;stroke:#ffd54d;stroke-width:2.4;stroke-dasharray:7 5;stroke-linecap:round;animation:dashmove .8s linear infinite;filter:drop-shadow(0 0 5px rgba(255,213,77,.75))}
 .pressure-capsule{pointer-events:none}
-.pressure-capsule rect{fill:rgba(165,78,34,.9);stroke:rgba(255,255,255,.6);stroke-width:.8}
+.pressure-capsule rect{fill:rgba(165,78,34,.92);stroke:rgba(255,224,180,.72);stroke-width:.95}
+.pressure-capsule.high rect{fill:rgba(24,84,132,.92);stroke:rgba(186,230,253,.75)}
 .pressure-capsule text{font-size:10.5px;fill:#fff;font-weight:800;text-anchor:middle}
+.cell-group{cursor:pointer;transition:opacity .2s}
+.cell-group.dim{opacity:.24}
+.cell-group:hover{filter:brightness(1.12)}
+.cell-flow-dash{fill:none;stroke:rgba(255,248,214,.92);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:7 13;animation:cellflow 1.15s linear infinite;pointer-events:none}
+.cell-flow-dash.paused{animation-play-state:paused}
+@keyframes cellflow{from{stroke-dashoffset:0}to{stroke-dashoffset:-20}}
+.cell-ext-label{font-size:10.5px;fill:#ffd09e;font-weight:800;paint-order:stroke;stroke:rgba(5,16,34,.92);stroke-width:3.2;pointer-events:none}
+.st4-checks{display:flex;flex-wrap:wrap;gap:6px 12px;margin:8px 0}
+.st4-checks label.check{padding:2px 0;font-size:13px}
+.st4-filter{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 8px}
+.st4-filter button{flex:1;min-width:56px;border:1.4px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 8px;font-size:12.5px;font-weight:700;cursor:pointer}
+.st4-filter button.on{background:#125b50;border-color:#125b50;color:#fff}
+.st4-legend-bar{display:flex;align-items:center;justify-content:space-around;gap:8px;background:#0e2438;color:#eef6ff;border-radius:10px;padding:7px 10px;font-size:12px;font-weight:700;margin:8px 0}
+.st4-legend-bar span{display:inline-flex;align-items:center;gap:5px}
+.st4-legend-bar i{display:inline-block;width:9px;height:9px;border-radius:50%}
+.tz-q-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.tz-q-btns button{border:1.4px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:6px 8px;font-size:12.5px;font-weight:700;cursor:pointer;text-align:left}
+.tz-q-btns button.on{border-color:var(--gold);background:var(--gold);color:#fff}
+.tz-step-box{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:12.8px;line-height:1.7}
+.tz-step-box .ans{margin-top:6px;padding:6px 9px;border-radius:8px;background:rgba(46,125,107,.13);border-left:3.5px solid var(--compare);font-weight:700;color:var(--navy)}
+.tz-demo-box{background:rgba(181,136,34,.08);border:1.5px solid rgba(181,136,34,.38);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:12.6px;line-height:1.68}
+.tz-demo-box summary{cursor:pointer;font-weight:800;color:var(--navy);list-style:none}
+.tz-demo-box summary::-webkit-details-marker{display:none}
+.tz-eq{display:inline-block;background:rgba(15,41,66,.08);padding:1px 6px;border-radius:5px;font-family:ui-monospace,Consolas,monospace;font-weight:700;color:var(--navy)}
+html[data-theme="dark"] .tz-eq{background:rgba(255,255,255,.12);color:#fef08a}
+.tz-why{display:block;margin:2px 0 6px 14px;padding-left:8px;border-left:2.5px solid rgba(181,136,34,.55);color:var(--muted);font-size:12.2px}
+.tz-wrong-box{margin:6px 0 8px;padding:7px 10px;border-radius:8px;background:rgba(220,38,38,.1);border-left:3.5px solid #dc2626;color:#991b1b;font-size:12.5px;line-height:1.6}
+html[data-theme="dark"] .tz-wrong-box{color:#fecaca}
+.edu-sec-title{font-weight:800;font-size:13px;color:var(--navy);margin:10px 0 6px;display:flex;align-items:center;gap:5px}
+.edu-tbl{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0 8px;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.edu-tbl th,.edu-tbl td{padding:5px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.45}
+.edu-tbl th{background:rgba(15,41,66,.07);color:var(--navy);font-weight:800;font-size:11.5px;white-space:nowrap}
+html[data-theme="dark"] .edu-tbl th{background:rgba(255,255,255,.08)}
+.edu-tbl tr:last-child td{border-bottom:none}
+.edu-tbl tr.click-row{cursor:pointer}
+.edu-tbl tr.click-row:hover td{background:rgba(181,136,34,.11)}
+.edu-list{display:grid;gap:5px;margin:6px 0 8px}
+.edu-item{border:1.2px solid var(--line);background:var(--card);border-radius:8px;padding:6px 9px;font-size:12.2px;line-height:1.5;cursor:pointer;text-align:left;color:var(--ink)}
+.edu-item:hover{border-color:var(--gold);background:rgba(181,136,34,.08)}
+.edu-item-head{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:800;color:var(--navy)}
+.edu-item-sub{font-size:11.6px;color:var(--muted);margin-top:2px}
+.edu-tag{display:inline-block;padding:1px 6px;border-radius:999px;font-size:10.5px;font-weight:800;white-space:nowrap}
+.edu-tag.warm{background:rgba(239,68,68,.15);color:#b91c1c}
+.edu-tag.cold{background:rgba(14,165,233,.16);color:#0369a1}
+.edu-tag.gold{background:rgba(181,136,34,.16);color:#92400e}
+html[data-theme="dark"] .edu-tag.warm{color:#fca5a5}
+html[data-theme="dark"] .edu-tag.cold{color:#7dd3fc}
+html[data-theme="dark"] .edu-tag.gold{color:#fde68a}
+.edu-kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:6px 0}
+.edu-kpi{background:var(--card);border:1.2px solid var(--line);border-radius:8px;padding:5px 6px;text-align:center}
+.edu-kpi b{display:block;font-size:13px;color:var(--navy)}
+.edu-kpi span{font-size:10.8px;color:var(--muted)}
+.zone-btns{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}
+.zone-btns button{display:inline-flex;align-items:center;gap:5px;border:1.4px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 9px;font-size:12px;font-weight:700;cursor:pointer;transition:.15s}
+.zone-btns button i{display:inline-block;width:10px;height:10px;border-radius:3px;border:1px solid rgba(0,0,0,.22)}
+.zone-btns button:hover{border-color:var(--gold)}
+.zone-btns button.on{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 0 0 2px rgba(181,136,34,.35)}
+.tz-opts{display:grid;gap:6px;margin:8px 0}
+.tz-opts button{text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:7px 10px;font-size:12.8px;font-weight:600;cursor:pointer;line-height:1.45}
+.tz-opts button:hover:not(:disabled){border-color:var(--gold);background:rgba(181,136,34,.08)}
+.tz-opts button.ok{border-color:#15803d;background:rgba(22,163,74,.14);color:#14532d;font-weight:800}
+.tz-opts button.ng{border-color:#dc2626;background:rgba(220,38,38,.12);color:#991b1b;font-weight:700}
+html[data-theme="dark"] .tz-opts button.ok{color:#bbf7d0}
+html[data-theme="dark"] .tz-opts button.ng{color:#fecaca}
 @keyframes dashmove{to{stroke-dashoffset:-22}}
 .enso-pulse{animation:ensopulse 2.4s ease-in-out infinite}
 @keyframes ensopulse{0%,100%{fill-opacity:.34}50%{fill-opacity:.62}}
@@ -242,7 +311,7 @@ footer{padding:5px 14px;font-size:11px;color:var(--muted);line-height:1.55;backg
 <div class="tabs">
 <button data-tab="proj" class="on">投影方式</button>
 <button data-tab="compare">面積比較</button>
-<button data-tab="task">老師任務</button>
+<button data-tab="task">必考重點</button>
 </div>
 <div class="tab-page on" id="tab-proj">
 <div class="station-head"><div class="kicker">01・地圖投影站</div><h3>地球怎麼攤平？</h3><div>球面攤成平面，一定會變形。切換不同投影並拖動攤平滑桿，觀察面積與形狀的變化。</div></div>
@@ -250,23 +319,45 @@ footer{padding:5px 14px;font-size:11px;color:var(--muted);line-height:1.55;backg
 <div class="flatten"><span>球體</span><input type="range" id="flattenRange" min="0" max="100" value="0" aria-label="攤平進度"><span>平面</span><span id="flattenPct">0%</span></div>
 <div class="btn-row"><button class="primary-btn" id="flattenBtn">攤平地球</button><button class="ghost-btn" id="deformToggleBtn">顯示變形圓</button></div>
 <div class="explain-card"><p class="proj-desc" id="projDesc" style="margin:0"></p></div>
+<div class="edu-sec-title">📊 五大投影特性對照表（點列直接切換）：</div>
+<table class="edu-tbl" id="projCompareTbl">
+ <thead><tr><th>投影名稱</th><th>保留性質</th><th>變形處／主要用途</th></tr></thead>
+ <tbody>
+  <tr class="click-row" data-proj="robinson"><td><strong>折衷（Robinson）</strong></td><td>整體平衡</td><td>極區略扁；教科書世界全圖最常用</td></tr>
+  <tr class="click-row" data-proj="mercator"><td><strong>麥卡托（正形）</strong></td><td>角度／方向</td><td>高緯面積大膨脹；航海、Google 地圖</td></tr>
+  <tr class="click-row" data-proj="mollweide"><td><strong>等積（Mollweide）</strong></td><td>面積正確</td><td>高緯邊緣壓扁；比較各國面積、人口密度</td></tr>
+  <tr class="click-row" data-proj="sinusoidal"><td><strong>正弦曲線（等積）</strong></td><td>面積＋中央形狀</td><td>東西兩側歪斜；低中緯分布圖、面積對照</td></tr>
+  <tr class="click-row" data-proj="equirectangular"><td><strong>等距圓柱</strong></td><td>經緯線正交</td><td>兩極被拉成直線；衛星貼圖、快速讀座標</td></tr>
+ </tbody>
+</table>
 </div>
 <div class="tab-page" id="tab-compare">
 <div class="station-head"><div class="kicker">面積比較</div><h3>看起來一樣大，真的嗎？</h3><div>選一組同圖比較，切換「麥卡托」與「等積投影」，對照視覺大小與真實面積的差距。</div></div>
 <div class="compare-btns" id="compareBtns"></div>
 <div class="bar-wrap" id="compareBars"></div>
 <div class="explain-card" id="compareResult">選一組比較，看看地圖上的大小和真實面積差多少。</div>
+<div class="explain-card" style="margin-top:6px">
+ <strong>💡 會考經典面積陷阱：</strong>在麥卡托地圖上，緯度 60° 面積約放大 <strong>4 倍</strong>，緯度 75° 以上更超過 <strong>14 倍</strong>！所以格陵蘭看起來跟非洲差不多大，其實非洲是格陵蘭的 <strong>14 倍</strong>、格陵蘭則是臺灣的 <strong>60 倍</strong>。
+</div>
 </div>
 <div class="tab-page guide" id="tab-task">
-<div class="station-head"><div class="kicker">老師任務</div><h3>找找看</h3><div>哪一種投影讓格陵蘭和非洲的面積比例最接近真實？照步驟點點看：</div></div>
-<ol><li>先切到麥卡托投影，開「格陵蘭 ↔ 非洲」比較，格陵蘭看起來有多大？</li>
-<li>再切到等積投影，同樣的比較，比例變了嗎？</li>
-<li>打開變形圓，看看高緯度的圓被拉長了多少。</li></ol>
-<button data-guide="mercator">① 麥卡托＋比較</button><button data-guide="mollweide">② 等積投影</button><button data-guide="deform">③ 變形圓</button>
+<div class="station-head"><div class="kicker">必考重點</div><h3>地圖投影怎麼考？</h3><div>球面無法無失真地攤成平面，每種投影都在<strong>「面積、形狀、距離、方向」</strong>之間取捨：</div></div>
+<ol>
+ <li><strong>航海／定向看角度</strong> → 選<strong>麥卡托投影</strong>（直線即等角航線），但不能拿來比大小。</li>
+ <li><strong>比國家大小／人口密度</strong> → 選<strong>等積投影</strong>（Mollweide／正弦曲線），面積比例最真實。</li>
+ <li><strong>一般世界分布圖</strong> → 選<strong>折衷投影</strong>（Robinson），視覺最自然。</li>
+</ol>
+<div class="edu-sec-title">🔍 一鍵實作驗證：</div>
+<button data-guide="mercator">① 麥卡托＋格陵蘭 vs 非洲</button><button data-guide="mollweide">② 切等積投影看真實比例</button><button data-guide="deform">③ 開變形圓觀察高緯膨脹</button>
 </div>
 
 <div class="station-page" id="station-2">
-<div class="station-head"><div class="kicker">02・時區與航程站</div><h3>現在幾點？飛多久？</h3><div>地球每 15 經度差 1 小時。深藍陰影是黑夜（晨昏線），橘紅虛線是國際換日線，國家與地名皆清楚可見。</div></div>
+<div class="station-head"><div class="kicker">02・時區與航程站</div><h3>現在幾點？飛多久？</h3><div>地球每 15 經度差 1 小時。深藍陰影是黑夜（晨昏線），橘紅虛線是國際換日線，可切換「國中常考時區題與計算」。</div></div>
+<div class="mode-btns" id="st2SubBtns">
+ <button data-st2sub="globe" class="on">🌍 晝夜與航程</button>
+ <button data-st2sub="exam">🧮 國中常考時區題</button>
+</div>
+<div id="st2GlobePane">
 <label class="check"><input type="checkbox" id="st2DayNight" checked>顯示晝夜晨昏線與太陽直射點</label>
 <div class="flatten" style="margin:6px 0"><span>UTC</span><input type="range" id="utcSlider" min="0" max="1439" value="720" aria-label="UTC 時間"><span id="utcText">12:00</span></div>
 <div class="pill-btns" id="seasonBtns">
@@ -277,11 +368,51 @@ footer{padding:5px 14px;font-size:11px;color:var(--muted);line-height:1.55;backg
 <div class="ctrl-row"><span>巡航時速</span><select id="flightSpeed"><option value="650">650 km/h</option><option value="750">750 km/h</option><option value="850" selected>850 km/h（客機）</option><option value="950">950 km/h</option></select></div>
 <div class="dest-btns" id="flightBtns"></div>
 <div class="explain-card" id="flightResult">選目的地，看看大圓航線、距離與約飛行時間。</div>
+<div class="edu-sec-title">🌞 四季太陽直射與晝夜對照（點列切換節氣）：</div>
+<table class="edu-tbl" id="seasonTbl">
+ <thead><tr><th>節氣</th><th>直射緯度</th><th>北半球晝夜與極圈</th></tr></thead>
+ <tbody>
+  <tr class="click-row" data-srow="spring"><td><strong>春分</strong> (3/21)</td><td>赤道 0°</td><td>全球晝夜等長（各 12 小時）</td></tr>
+  <tr class="click-row" data-srow="summer"><td><strong>夏至</strong> (6/22)</td><td>23.5°N</td><td>北半球晝最長；北極圈<strong>永晝</strong>、南極圈永夜</td></tr>
+  <tr class="click-row" data-srow="autumn"><td><strong>秋分</strong> (9/23)</td><td>赤道 0°</td><td>全球晝夜等長（各 12 小時）</td></tr>
+  <tr class="click-row" data-srow="winter"><td><strong>冬至</strong> (12/22)</td><td>23.5°S</td><td>北半球夜最長；北極圈<strong>永夜</strong>、南極圈永晝</td></tr>
+ </tbody>
+</table>
+<div class="explain-card"><strong>🧭 國際換日線口訣（約 180° 經線）：</strong>由西向東跨越（亞洲→美洲）日期<strong>減一天</strong>；由東向西跨越（美洲→亞洲）日期<strong>加一天</strong>。換日線呈鋸齒狀是為了避開島國，不讓同一國家出現兩個日期。</div>
 <p class="note">飛行時間為直線大圓距離估算，不含起降與轉機；時區與換日線為教學示意。</p>
+</div>
+<div id="st2ExamPane" style="display:none">
+<div class="explain-card" style="margin-top:4px">
+ <strong>🎯 國中會考時區三步驟（絕不搞混換日線）：</strong><br>
+ ① <strong>算時差</strong>：每 15° 差 1 小時（<code>目的地 UTC − 出發地 UTC</code>），<strong>東加西減</strong>。<br>
+ ② <strong>先算抵達時「出發地時間」</strong>：<code>出發時間 ＋ 飛行時數</code>（滿 24 進一天）。<br>
+ ③ <strong>再換算「目的地當地時間」</strong>：把步驟 ② 加上時差（負數借 24 退一天，滿 24 減 24 進一天）。
+</div>
+<details class="tz-demo-box" open>
+ <summary>📖 示範例題（看懂算式＋每一步為什麼要這樣做 ▾）</summary>
+ <div style="margin-top:6px">
+  <strong>題目：</strong>臺北（UTC+8）飛往舊金山（UTC-8）需要 <strong>12 小時</strong>，於 <strong>6 月 10 日 20:00</strong> 從臺北起飛，抵達時舊金山當地是幾月幾日幾點？
+  <div style="margin-top:6px">
+   <strong>① 算時差：</strong><span class="tz-eq">(−8) − (+8) ＝ −16 小時</span>
+   <span class="tz-why">💡 <strong>為什麼這樣算？</strong>地球由西向東自轉，越東邊越早天亮、時間越快（東加西減）。用「目的地 UTC − 出發地 UTC」就能直接得到正負號；得出 −16 代表<strong>同一瞬間</strong>舊金山比臺北慢 16 小時，不用再死背跨換日線要加一天還是減一天。</span>
+   <strong>② 先算抵達時「臺北時間」：</strong><span class="tz-eq">6/10 20:00 ＋ 12h ＝ 6/10 32:00 → 6/11 08:00</span>
+   <span class="tz-why">💡 <strong>為什麼先加飛行時間？</strong>飛機在空中飛的 12 小時，你手上的臺北手錶也在走！先把「還沒調手錶」的抵達時刻算出來（32 − 24 ＝ 8，滿 24 小時進一天），才不會把飛行與時差混在一起算錯。</span>
+   <strong>③ 再換算「舊金山時間」：</strong><span class="tz-eq">6/11 08:00 ＋ (−16h) ＝ 6/11 (−8:00) → 6/10 16:00</span>
+   <span class="tz-why">💡 <strong>為什麼第三步要加上時差？</strong>步驟 ② 的 6/11 08:00 是<strong>臺北時間</strong>，現在人已落地舊金山，要把「同一瞬間」換算成當地時鐘，所以必須加上時差（＋(−16) 就是減 16）。8 − 16 不夠減變成負數，代表倒退回前一天，因此向日期<strong>借 1 天（＋24 小時）</strong>：8 ＋ 24 − 16 ＝ 16，答案是 <strong>6 月 10 日 16:00</strong>。</span>
+  </div>
+ </div>
+</details>
+<div style="font-weight:800;font-size:13px;color:var(--navy);margin-top:8px">📌 國中會考高頻時區題（共 8 題，點題作答看詳解）：</div>
+<div class="tz-q-btns" id="tzExamBtns"></div>
+<div class="tz-step-box" id="tzExamBox"></div>
+<div class="tz-opts" id="tzExamOpts"></div>
+<div class="tz-step-box" id="tzExamSol" style="display:none"></div>
+<div class="btn-row"><button class="ghost-btn" id="tzPrevBtn">← 上一題</button><button class="primary-btn" id="tzNextBtn">下一題 →</button></div>
+</div>
 </div>
 
 <div class="station-page" id="station-3">
-<div class="station-head"><div class="kicker">03・山河與板塊站</div><h3>山河在哪裡？</h3><div>橘色虛線是主要板塊邊界，臺灣位在歐亞板塊與菲律賓海板塊交界，所以地震多、山脈高聳。點標記看介紹。</div></div>
+<div class="station-head"><div class="kicker">03・山河與板塊站</div><h3>山河在哪裡？</h3><div>橘色虛線是主要板塊邊界，臺灣位在歐亞板塊與菲律賓海板塊交界，所以地震多、山脈高聳。點標記或下方清單可飛過去看介紹。</div></div>
 <div class="pill-btns" id="st3FocusBtns">
 <button data-focus="121,23.5,2.2">聚焦臺灣</button><button data-focus="145,25,1.0">環太平洋</button><button data-focus="85,28,1.5">喜馬拉雅</button><button data-focus="-28,15,1.1">大西洋中洋脊</button>
 </div>
@@ -291,39 +422,178 @@ footer{padding:5px 14px;font-size:11px;color:var(--muted);line-height:1.55;backg
 <label class="check"><input type="checkbox" id="st3River" checked>主要河川（●）</label>
 <label class="check"><input type="checkbox" id="st3Volcano" checked>著名火山（◆）</label>
 </div>
-<div class="explain-card"><strong>觀察重點：</strong>把「地形浮雕」底圖與板塊邊界對照看，可以發現喜馬拉雅山脈、安地斯山脈與環太平洋火山帶都緊貼著板塊交界！</div>
+<div class="mode-btns" id="st3SubBtns" style="margin-top:8px">
+ <button data-st3sub="plates" class="on">板塊類型</button>
+ <button data-st3sub="mounts">山脈</button>
+ <button data-st3sub="rivers">河川</button>
+ <button data-st3sub="volcs">火山</button>
+</div>
+<div id="st3SubPlates">
+ <table class="edu-tbl" id="plateTypeTbl">
+  <thead><tr><th>邊界類型</th><th>地質特徵</th><th>代表地點（點選定位）</th></tr></thead>
+  <tbody>
+   <tr class="click-row" data-pfocus="85,28,1.5"><td><strong>聚合型</strong><br>（碰撞擠壓）</td><td>褶皺山脈、海溝、島弧、強震</td><td>喜馬拉雅山脈、<strong>臺灣</strong>、安地斯山脈、馬里亞納海溝</td></tr>
+   <tr class="click-row" data-pfocus="-28,15,1.1"><td><strong>張裂型</strong><br>（拉張分離）</td><td>中洋脊、裂谷、玄武岩噴發</td><td>大西洋中洋脊、<strong>冰島</strong>、東非大裂谷</td></tr>
+   <tr class="click-row" data-pfocus="-120,36,1.8"><td><strong>錯動型</strong><br>（水平滑移）</td><td>轉形斷層、淺層強震、少火山</td><td>美國加州<strong>聖安德烈斯斷層</strong></td></tr>
+  </tbody>
+ </table>
+ <div class="explain-card"><strong>臺灣板塊重點：</strong>菲律賓海板塊向西北擠壓歐亞板塊，形成中央山脈與花東縱谷（兩板塊縫合帶），這也是臺灣多高山與地震的主因！</div>
+</div>
+<div id="st3SubMounts" style="display:none"><div class="edu-list" id="st3MountList"></div></div>
+<div id="st3SubRivers" style="display:none"><div class="edu-list" id="st3RiverList"></div></div>
+<div id="st3SubVolcs" style="display:none"><div class="edu-list" id="st3VolcList"></div></div>
 <p class="note">板塊邊界為簡化示意線，山高與河長為約數。</p>
 </div>
 
 <div class="station-page" id="station-4">
-<div class="station-head"><div class="kicker">04・風帶與洋流站</div><h3>風往哪吹？水往哪流？</h3><div>低緯信風往西吹、中緯西風往東吹；洋流紅色為暖流、藍色為涼流，點洋流可看名稱與影響。</div></div>
-<div class="mode-btns" id="st4ModeBtns"><button data-st4="both" class="on">疊圖</button><button data-st4="wind">行星風系</button><button data-st4="current">表層洋流</button></div>
-<label class="check"><input type="checkbox" id="st4Pressure" checked>顯示氣壓帶與球外三圈環流</label>
+<div class="station-head"><div class="kicker">04・風帶與洋流站</div><h3>風往哪吹？水往哪流？</h3><div>低緯信風往西吹、中緯西風往東吹；點球體左右兩側的「三圈環流」可單獨觀察，點洋流可看名稱與氣候影響。</div></div>
+<div class="mode-btns" id="st4TabBtns">
+ <button data-st4tab="ctrl" class="on">🌀 互動與三圈環流</button>
+ <button data-st4tab="ref">🌊 洋流與氣壓帶總表</button>
+</div>
+<div id="st4CtrlPane">
+<div class="mode-btns" id="st4ModeBtns"><button data-st4="current">表層洋流</button><button data-st4="wind">行星風系</button><button data-st4="both" class="on">疊圖</button></div>
+<div class="st4-checks">
+ <label class="check"><input type="checkbox" id="st4ShowNames" checked>顯示名稱</label>
+ <label class="check"><input type="checkbox" id="st4Pressure" checked>氣壓帶</label>
+ <label class="check"><input type="checkbox" id="st4Cells" checked>側邊環流</label>
+</div>
+<div class="st4-filter" id="st4WindFilter">
+ <button data-wf="all" class="on">全部</button>
+ <button data-wf="trade">信風</button>
+ <button data-wf="west">西風</button>
+ <button data-wf="polar">極地東風</button>
+</div>
 <div class="btn-row"><button class="ghost-btn" id="st4PauseBtn">暫停流向動畫</button><button class="ghost-btn" id="st4EquatorBtn">正視赤道</button></div>
+<div class="st4-legend-bar">
+ <span><i style="background:#f97316"></i>上升（低壓）</span>
+ <span><i style="background:#38bdf8"></i>下沉（高壓）</span>
+ <span>➔ 氣流方向</span>
+</div>
 <div class="legend"><i style="background:#ff6b5e"></i>暖流（暖水帶往高緯）<br><i style="background:#4fc3f7"></i>涼流（涼水帶往低緯）</div>
-<div class="explain-card"><strong>三圈環流口訣：</strong>赤道受熱上升（低壓）→ 30° 副熱帶下沉（高壓，乾燥多沙漠）→ 60° 副極地上升（低壓）→ 兩極冷空氣下沉（高壓）。</div>
-<p class="note">風帶緯度與洋流路徑為教學示意。</p>
+<div class="explain-card" id="st4ExplainCard"><strong>三圈環流・南北半球各三圈：</strong>沿著亮點看一圈——空氣在<strong>赤道（0°）</strong>與<strong>副極地（60°）</strong>受熱或輻合上升（低壓），在<strong>副熱帶（30°）</strong>與<strong>兩極</strong>下沉（高壓）。點擊球外任一側的環流管可單獨觀察，再點一次恢復全部！</div>
+</div>
+<div id="st4RefPane" style="display:none">
+ <div class="edu-sec-title">🌬️ 全球七大氣壓帶與行星風系對照：</div>
+ <table class="edu-tbl">
+  <thead><tr><th>緯度</th><th>氣壓帶／風帶</th><th>氣流與氣候特徵</th></tr></thead>
+  <tbody>
+   <tr><td><strong>0°</strong></td><td>赤道低壓帶</td><td>熱空氣上升 → 終年高溫多對流雨（雨林）</td></tr>
+   <tr><td>0°–30°</td><td>東北／東南信風</td><td>吹向赤道；迎風坡多雨、推動赤道洋流向西</td></tr>
+   <tr><td><strong>30°N/S</strong></td><td>副熱帶高壓帶</td><td>氣流下沉增溫乾燥 → 撒哈拉、澳洲沙漠帶</td></tr>
+   <tr><td>30°–60°</td><td>盛行西風帶</td><td>中緯由西向東吹 → 帶來西歐終年溫和濕潤</td></tr>
+   <tr><td><strong>60°N/S</strong></td><td>副極地低壓帶</td><td>暖西風與極地冷風交會上升 → 多鋒面雨</td></tr>
+   <tr><td>60°–90°</td><td>極地東風／極地高壓</td><td>極地冷空氣下沉外吹 → 寒冷乾燥少雨</td></tr>
+  </tbody>
+ </table>
+ <div class="edu-sec-title">🌊 全球 15 條主要洋流總表（點選直接定位）：</div>
+ <div class="edu-list" id="st4CurrentList"></div>
+</div>
+<p class="note">風帶緯度、側邊環流高度與洋流路徑為教學示意。</p>
 </div>
 
 <div class="station-page" id="station-5">
 <div class="station-head"><div class="kicker">05・氣候與聖嬰站</div><h3>哪裡熱？哪裡冷？</h3><div>半透明色塊呈現主要氣候帶，地形與國界仍看得見。切換聖嬰／反聖嬰觀察赤道太平洋剖面與海水變化。</div></div>
+<div class="mode-btns" id="st5TabBtns">
+ <button data-st5tab="main" class="on">🌡️ 聖嬰與氣候圖</button>
+ <button data-st5tab="ref">🌍 世界氣候總表</button>
+</div>
+<div id="st5MainPane">
 <div class="mode-btns" id="ensoBtns"><button data-enso="normal" class="on">正常年</button><button data-enso="elnino">聖嬰年</button><button data-enso="lanina">反聖嬰年</button></div>
 <svg class="mini-svg" id="ensoDiagram" viewBox="0 0 300 112" aria-label="赤道太平洋斜溫層剖面圖"></svg>
 <div class="explain-card" id="ensoDesc"></div>
-<div class="legend"><i style="background:#e4572e"></i>熱帶<i style="background:#e9c46a"></i>乾燥<i style="background:#7fb069"></i>溫帶<i style="background:#5e8b7e"></i>寒帶<i style="background:#cfe8f5"></i>極地</div>
-<div style="margin-top:8px"><strong>代表城市氣候圖（月均溫／月雨量）：</strong></div>
+<div class="edu-sec-title" style="margin-top:8px">🎨 點選氣候帶（在地球上高亮顯示）：</div>
+<div class="zone-btns" id="st5ZoneBtns">
+ <button data-zone="tropical"><i style="background:#e4572e"></i>熱帶</button>
+ <button data-zone="arid"><i style="background:#e9c46a"></i>乾燥</button>
+ <button data-zone="temperate"><i style="background:#7fb069"></i>溫帶</button>
+ <button data-zone="cold"><i style="background:#5e8b7e"></i>寒帶</button>
+ <button data-zone="polar"><i style="background:#cfe8f5"></i>極地</button>
+ <button data-zone="all" class="on">全部色帶</button>
+ <button data-zone="none">✕ 清除（恢復原狀）</button>
+</div>
+<div class="edu-sec-title">📊 代表城市氣候圖（10 種典型氣候）：</div>
 <div class="ctrl-row"><select id="climateCitySel"></select></div>
 <svg class="mini-svg" id="climateChart" viewBox="0 0 300 132" aria-label="城市氣候圖"></svg>
+<div class="edu-kpi-row" id="climateKpi"></div>
+<div class="explain-card" id="climateCityNote"></div>
+</div>
+<div id="st5RefPane" style="display:none">
+ <div class="explain-card" style="margin-top:4px">
+  <strong>📐 氣候圖三步驟定量判讀法（照數字判絕不出錯）：</strong><br>
+  ① <strong>判半球</strong>：7 月最熱（倒 U 型）＝<strong>北半球</strong>；1 月最熱（U 型）＝<strong>南半球</strong>。<br>
+  ② <strong>判溫度帶（看均溫）</strong>：<br>
+  ・<strong>熱帶</strong>：最冷月均溫 <strong>≥ 18°C</strong>（終年無冬）。<br>
+  ・<strong>溫帶</strong>：最冷月 <strong>−3°C～18°C</strong>，最暖月 <strong>≥ 10°C</strong>。<br>
+  ・<strong>極地（寒帶）</strong>：最暖月 <strong>&lt; 10°C</strong>（苔原 0～10°C；冰原終年 &lt; 0°C）。<br>
+  ③ <strong>先篩乾燥區（看年雨量）</strong>：年雨量 <strong>&lt; 250 mm ＝ 沙漠</strong>；<strong>250～500 mm ＝ 草原</strong>；≥ 500 mm 再依雨季分布判讀下表。
+ </div>
+ <div class="edu-sec-title">🌍 國中／高中必考世界氣候類型定量判定表：</div>
+ <table class="edu-tbl">
+  <thead><tr><th>氣候類型</th><th>溫度判定（°C）</th><th>雨量判定（mm）與分布</th></tr></thead>
+  <tbody>
+   <tr><td><strong>熱帶雨林</strong><br>新加坡、亞馬孫</td><td>最冷月 <strong>≥ 18°C</strong><br>（常 25–28°C，年溫差 &lt; 3°C）</td><td>年雨量 <strong>&gt; 2,000 mm</strong>；<strong>每月皆 ≥ 60 mm</strong>（無乾季，午後對流雨）</td></tr>
+   <tr><td><strong>熱帶季風</strong><br>孟買、中南半島</td><td>最冷月 <strong>≥ 18°C</strong><br>（終年高溫）</td><td>年雨量 <strong>&gt; 1,500 mm</strong>；乾季單月 <strong>&lt; 60 mm</strong>，夏雨季單月可破 <strong>300–800 mm</strong></td></tr>
+   <tr><td><strong>熱帶莽原</strong><br>東非、巴西高原</td><td>最冷月 <strong>≥ 18°C</strong><br>（年溫差約 3–8°C）</td><td>年雨量 <strong>750～1,500 mm</strong>；乾季更長（連續 4–6 月 <strong>&lt; 60 mm</strong>）</td></tr>
+   <tr><td><strong>熱帶沙漠</strong><br>開羅、撒哈拉</td><td>最冷月多 &gt; 10°C<br>日溫差極大（常 &gt; 15°C）</td><td>年雨量 <strong>&lt; 250 mm</strong>（多數月份近 0 mm，副熱帶高壓下沉乾燥）</td></tr>
+   <tr><td><strong>溫帶草原</strong><br>中亞、蒙古</td><td>最冷月常 &lt; 0°C<br>年溫差 &gt; 20°C</td><td>年雨量 <strong>250～500 mm</strong>（半乾燥，多集中夏季）</td></tr>
+   <tr><td><strong>溫帶地中海</strong><br>羅馬、加州</td><td>最冷月 <strong>0°C～18°C</strong><br>最暖月 <strong>&gt; 20°C</strong></td><td>年雨量 <strong>500～900 mm</strong>；<strong>夏乾（最乾月 &lt; 30 mm）、冬雨（最濕月 ≥ 夏乾月 3 倍）</strong></td></tr>
+   <tr><td><strong>溫帶海洋</strong><br>倫敦、西歐</td><td>最冷月 <strong>&gt; 0°C</strong>（2–8°C）<br>最暖月 <strong>&lt; 22°C</strong>、年溫差 <strong>&lt; 15°C</strong></td><td>年雨量 <strong>700～1,200 mm</strong>；<strong>全年有雨、分布均勻（幾乎每月 ≥ 40 mm）</strong></td></tr>
+   <tr><td><strong>副熱帶／溫帶季風</strong><br>臺北、東京</td><td>副熱帶最冷月 <strong>&gt; 10°C</strong><br>溫帶最冷月 <strong>−3°C～10°C</strong></td><td>年雨量 <strong>600～2,500 mm</strong>；<strong>夏雨冬乾（夏季佔全年 ≥ 60%）</strong></td></tr>
+   <tr><td><strong>溫帶大陸</strong><br>莫斯科、北美內陸</td><td>最冷月 <strong>&lt; −3°C</strong><br>最暖月 &gt; 18°C、年溫差 <strong>&gt; 20°C</strong></td><td>年雨量 <strong>400～750 mm</strong>；偏少且集中夏季對流雨</td></tr>
+   <tr><td><strong>極地（苔原／冰原）</strong><br>格陵蘭、南極</td><td>最暖月 <strong>&lt; 10°C</strong><br>（冰原終年 &lt; 0°C）</td><td>年雨量 <strong>&lt; 250 mm</strong>（終年酷寒，多為降雪）</td></tr>
+  </tbody>
+ </table>
+ <div class="edu-sec-title">🌊 聖嬰 vs. 反聖嬰影響快速比較：</div>
+ <table class="edu-tbl">
+  <thead><tr><th>項目</th><th>聖嬰年（El Niño）</th><th>反聖嬰年（La Niña）</th></tr></thead>
+  <tbody>
+   <tr><td><strong>信風強度</strong></td><td>減弱</td><td>增強</td></tr>
+   <tr><td><strong>東太平洋（祕魯）</strong></td><td>異常偏暖、暴雨、漁獲減</td><td>異常偏冷、更乾燥、漁獲豐</td></tr>
+   <tr><td><strong>西太平洋（印尼／澳）</strong></td><td>偏乾旱、易森林大火</td><td>多豪雨、易洪災</td></tr>
+   <tr><td><strong>臺灣影響</strong></td><td>暖冬機率高、颱風常偏東</td><td>冬季較易偏冷、夏秋多雨</td></tr>
+  </tbody>
+ </table>
+</div>
 <p class="note">氣候帶依緯度與主要地區簡化；城市月均溫與降水量為氣候常年約數。</p>
 </div>
 
 <div class="station-page" id="station-6">
 <div class="station-head"><div class="kicker">06・世界人口站</div><h3>人住在哪裡？</h3><div>世界人口約 <strong>82 億</strong>。國家依人口分級半透明填色，地形仍透得出來；點洲別或國家可飛過去觀察。</div></div>
+<div class="mode-btns" id="st6TabBtns">
+ <button data-st6tab="main" class="on">🗺️ 分布與十大國</button>
+ <button data-st6tab="ref">👥 稠密／稀疏與趨勢</button>
+</div>
+<div id="st6MainPane">
 <div class="legend"><i style="background:#7f1d1d"></i>5 億+<i style="background:#c0392b"></i>1–5 億<i style="background:#e67e22"></i>5千萬–1億<i style="background:#f1c40f"></i>2–5千萬<i style="background:#a9dfbf"></i>5百萬–2千萬<i style="background:#d5f5e3"></i>5百萬以下</div>
-<div><strong>各洲人口分布（點選定位）：</strong></div>
+<div class="edu-sec-title">📊 各洲人口分布（點選定位高亮）：</div>
 <div class="bar-wrap" id="contPopBars"></div>
-<div><strong>人口前五大國家：</strong></div>
+<div class="edu-sec-title">🏆 世界人口前十大國（含臺灣對照）：</div>
 <div class="clock-list" id="topPopList"></div>
+</div>
+<div id="st6RefPane" style="display:none">
+ <div class="edu-sec-title">🏙️ 世界四大人口稠密區（點選飛往觀察）：</div>
+ <div class="edu-list" id="denseZoneList"></div>
+ <div class="edu-sec-title">🏜️ 世界四大人口稀疏區（點選飛往觀察）：</div>
+ <div class="edu-list" id="sparseZoneList"></div>
+ <div class="edu-sec-title">📈 世界人口破億成長里程碑：</div>
+ <table class="edu-tbl">
+  <thead><tr><th>年份</th><th>全球人口</th><th>關鍵背景</th></tr></thead>
+  <tbody>
+   <tr><td>1804 年</td><td><strong>10 億</strong></td><td>工業革命起步，農業與衛生開始改善</td></tr>
+   <tr><td>1927 年</td><td><strong>20 億</strong></td><td>歷經 123 年倍增，現代醫學普及</td></tr>
+   <tr><td>1960 年</td><td><strong>30 億</strong></td><td>戰後嬰兒潮與抗生素大幅降低死亡率</td></tr>
+   <tr><td>1987 年</td><td><strong>50 億</strong></td><td>開發中國家人口快速成長</td></tr>
+   <tr><td>2011 年</td><td><strong>70 億</strong></td><td>印度與非洲成為主要成長引擎</td></tr>
+   <tr><td>2022–今</td><td><strong>80 → 82 億</strong></td><td>增速趨緩，東亞與歐洲邁入高齡少子化</td></tr>
+  </tbody>
+ </table>
+ <div class="explain-card"><strong>人口金字塔三類型速記：</strong><br>
+  • <strong>低金字塔（擴張型）</strong>：底寬頂尖、出生率高（如奈及利亞、衣索比亞）。<br>
+  • <strong>彈頭型（靜止型）</strong>：中壯年比例高、成長平緩（如美國、法國）。<br>
+  • <strong>倒金字塔（縮減型）</strong>：底窄頂寬、少子高齡化（如<strong>臺灣</strong>、日本、南韓）。
+ </div>
+</div>
 <p class="note">人口為聯合國近年估計約數，教學示意。</p>
 </div>
 </aside>
@@ -362,7 +632,10 @@ var AFRICA_IDS=["012","024","072","108","120","140","148","178","180","204","226
 var AREA_PAIRS=[
  {key:"gl-af",label:"格陵蘭 ↔ 非洲",view:[-15,-15],a:{name:"格陵蘭",ids:["304"],area:216,lon:-42,lat:72},b:{name:"非洲",ids:AFRICA_IDS,area:3037,lon:20,lat:5}},
  {key:"ru-af",label:"俄羅斯 ↔ 非洲",view:[-45,-25],a:{name:"俄羅斯",ids:["643"],area:1709,lon:95,lat:62},b:{name:"非洲",ids:AFRICA_IDS,area:3037,lon:20,lat:5}},
- {key:"ca-au",label:"加拿大 ↔ 澳洲",view:[170,-20],a:{name:"加拿大",ids:["124"],area:998,lon:-106,lat:57},b:{name:"澳洲",ids:["036"],area:769,lon:134,lat:-25}}];
+ {key:"ca-au",label:"加拿大 ↔ 澳洲",view:[170,-20],a:{name:"加拿大",ids:["124"],area:998,lon:-106,lat:57},b:{name:"澳洲",ids:["036"],area:769,lon:134,lat:-25}},
+ {key:"tw-gl",label:"臺灣 ↔ 格陵蘭",view:[-90,-35],a:{name:"臺灣",ids:["158"],area:3.6,lon:121,lat:23.5},b:{name:"格陵蘭",ids:["304"],area:216,lon:-42,lat:72}},
+ {key:"tw-jp",label:"臺灣 ↔ 日本",view:[-130,-30],a:{name:"臺灣",ids:["158"],area:3.6,lon:121,lat:23.5},b:{name:"日本",ids:["392"],area:37.8,lon:138,lat:36.5}},
+ {key:"aq-au",label:"南極洲 ↔ 澳洲",view:[-135,45],a:{name:"南極洲",ids:["010"],area:1420,lon:0,lat:-82},b:{name:"澳洲",ids:["036"],area:769,lon:134,lat:-25}}];
 var PROJECTIONS=[
  {key:"robinson",name:"折衷投影（Robinson）",raw:function(){return d3.geoRobinsonRaw;},desc:"面積與形狀都不完全正確，但整體比例最自然順眼，課本世界地圖最常用。適合認識全球分布。"},
  {key:"mercator",name:"麥卡托投影",raw:function(){return d3.geoMercatorRaw;},desc:"角度正確、航海定向方便；但高緯度面積被大幅放大，格陵蘭看起來快和非洲一樣大，其實非洲約是它的 14 倍。"},
@@ -380,20 +653,51 @@ var PLATES=[
  {name:"大西洋中洋脊",label:[-24,5],line:[[-18,66],[-20,52],[-28,40],[-40,25],[-42,12],[-28,0],[-14,-15],[-12,-30],[-15,-45],[-18,-54]]},
  {name:"安地斯山脈帶",label:[-70,-22],line:[[-78,5],[-76,-5],[-72,-18],[-70,-30],[-72,-42],[-74,-52]]},
  {name:"東非裂谷",label:[38,2],line:[[40,14],[38,8],[36,0],[34,-8],[35,-18]]}];
-var MOUNTAINS=[["喜馬拉雅山脈",85,28,"聖母峰約 8,849 公尺"],["安地斯山脈",-70,-20,"阿空加瓜山約 6,961 公尺"],["洛磯山脈",-112,42,"埃爾伯特山約 4,401 公尺"],["阿爾卑斯山脈",9,46.5,"白朗峰約 4,808 公尺"],["中央山脈",121,23.8,"玉山約 3,952 公尺"],["阿特拉斯山脈",-6,31,"圖卜卡勒山約 4,167 公尺"],["大分水嶺",149,-30,"科修斯科山約 2,228 公尺"],["天山山脈",80,42,"托木爾峰約 7,439 公尺"]];
-var RIVERS=[["尼羅河",31,22,"約 6,650 公里"],["亞馬孫河",-62,-3,"約 6,400 公里"],["長江",112,31,"約 6,300 公里"],["密西西比河",-91,35,"約 3,730 公里"],["恆河",86,24,"約 2,525 公里"],["濁水溪",120.7,23.8,"約 187 公里，臺灣最長"],["多瑙河",22,45,"約 2,850 公里"],["黃河",110,37,"約 5,464 公里"]];
-var VOLCANOES=[["大屯火山群",121.55,25.18,"臺灣北部活火山群，有溫泉與噴氣孔"],["富士山",138.73,35.36,"日本最高峰（3,776 公尺），成層火山"],["基勞威亞火山",-155.29,19.41,"夏威夷熱點火山，全球最活躍之一"],["維蘇威火山",14.43,40.82,"義大利名火山，西元 79 年掩埋龐貝城"],["喀拉喀托火山",105.42,-6.10,"印尼巽他海峽著名火山"]];
+var MOUNTAINS=[
+ ["喜馬拉雅山脈",85,28,"聖母峰約 8,849 公尺（世界最高），印度板塊與歐亞板塊聚合擠壓隆起"],
+ ["安地斯山脈",-70,-20,"阿空加瓜山約 6,961 公尺，世界最長陸上山脈（納斯卡與南美板塊聚合）"],
+ ["洛磯山脈",-112,42,"埃爾伯特山約 4,401 公尺，北美洲西部主要褶皺山系"],
+ ["阿爾卑斯山脈",9,46.5,"白朗峰約 4,808 公尺，歐洲最高山脈（非洲與歐亞板塊擠壓）"],
+ ["中央山脈",121,23.8,"玉山約 3,952 公尺（東北亞第一高峰），菲律賓海與歐亞板塊擠壓"],
+ ["阿特拉斯山脈",-6,31,"圖卜卡勒山約 4,167 公尺，非洲西北部主要褶皺山脈"],
+ ["大分水嶺",149,-30,"科修斯科山約 2,228 公尺，澳洲東部古老山脈，阻擋太平洋水氣"],
+ ["天山山脈",80,42,"托木爾峰約 7,439 公尺，中亞內陸高山，融雪滋養絲路綠洲"]
+];
+var RIVERS=[
+ ["尼羅河",31,22,"約 6,650 公里（世界最長），自南向北注入地中海，孕育古埃及文明"],
+ ["亞馬孫河",-62,-3,"約 6,400 公里（流域最廣、流量最大），流經熱帶雨林注入大西洋"],
+ ["長江",112,31,"約 6,300 公里（亞洲最長、世界第三），自西向東注入東海"],
+ ["密西西比河",-91,35,"約 3,730 公里（北美最長），向南注入墨西哥灣，流域為農業心臟"],
+ ["黃河",110,37,"約 5,464 公里，流經黃土高原含沙量高，下游形成地上河注入渤海"],
+ ["恆河",86,24,"約 2,525 公里，發源喜馬拉雅山南麓，注入孟加拉灣形成廣大三角洲"],
+ ["多瑙河",22,45,"約 2,850 公里，流經歐洲國家最多（10 國），向東注入黑海"],
+ ["濁水溪",120.7,23.8,"約 187 公里（臺灣最長河川），發源合歡山，向西注入臺灣海峽"]
+];
+var VOLCANOES=[
+ ["大屯火山群",121.55,25.18,"臺灣北部活火山群（七星山 1,120 公尺），具溫泉與硫氣孔地熱景觀"],
+ ["富士山",138.73,35.36,"日本最高峰（3,776 公尺），環太平洋火環帶典型成層火山"],
+ ["基勞威亞火山",-155.29,19.41,"夏威夷熱點盾狀火山，玄武岩岩漿流動性高，全球最活躍火山之一"],
+ ["維蘇威火山",14.43,40.82,"義大利那不勒斯灣名火山，西元 79 年噴發掩埋龐貝古城"],
+ ["喀拉喀托火山",105.42,-6.10,"印尼巽他海峽著名火山，1883 年劇烈噴發引發巨型海嘯"],
+ ["埃亞菲亞德拉火山",-19.62,63.63,"冰島大西洋中洋脊張裂型火山，2010 年噴發火山灰癱瘓歐洲航空"]
+];
 var CURRENTS=[
- ["黑潮",1,[[122,24],[128,29],[133,33],[138,35],[142,37],[146,40]]],
- ["北赤道洋流",1,[[155,12],[140,13],[125,14]]],
- ["加利福尼亞洋流",0,[[-128,42],[-124,35],[-120,28],[-115,22]]],
- ["秘魯涼流",0,[[-76,-45],[-76,-32],[-78,-20],[-82,-8],[-90,0]]],
- ["北大西洋暖流",1,[[-78,32],[-70,38],[-55,42],[-40,48],[-25,55],[-10,60]]],
- ["巴西暖流",1,[[-42,-18],[-48,-28],[-54,-38]]],
- ["東澳暖流",1,[[154,-24],[154,-32],[152,-40]]],
- ["阿古拉斯洋流",1,[[38,-22],[36,-30],[32,-38],[26,-42]]],
- ["西澳涼流",0,[[108,-35],[110,-26],[112,-18]]],
- ["拉布拉多涼流",0,[[-55,56],[-52,48],[-48,42]]]];
+ ["黑潮",1,[[122,24],[128,29],[133,33],[138,35],[142,37],[146,40]],"太平洋","終年流經臺灣東岸與日本南岸，帶來溫暖水氣，與親潮交會形成世界著名北海道漁場。"],
+ ["親潮（千島涼流）",0,[[156,52],[150,46],[145,42],[142,38]],"太平洋","自白令海與堪察加南下的寒流，營養鹽豐富，與黑潮在北海道外海交會形成大漁場與海霧。"],
+ ["北太平洋暖流",1,[[150,40],[170,42],[-170,43],[-150,44],[-135,45]],"太平洋","黑潮向東受西風推動形成，使北美西岸高緯（加拿大溫哥華、阿拉斯加南部）氣候較溫和。"],
+ ["北赤道洋流",1,[[155,12],[140,13],[125,14]],"太平洋","受東北信風推動自東向西流，遇菲律賓轉北成為黑潮，是太平洋環流的重要起點。"],
+ ["加利福尼亞洋流",0,[[-128,42],[-124,35],[-120,28],[-115,22]],"太平洋","北美西岸涼流，使沿岸夏季涼爽多霧，加劇下加州與美國西南部乾燥氣候。"],
+ ["秘魯涼流（洪堡涼流）",0,[[-76,-45],[-76,-32],[-78,-20],[-82,-8],[-90,0]],"太平洋","南美西岸強大涼流伴隨湧升流，造就世界級秘魯漁場，也使沿岸形成極乾燥的阿塔卡馬沙漠。"],
+ ["東澳暖流",1,[[154,-24],[154,-32],[152,-40]],"太平洋","澳洲東岸暖流，增溫增濕，滋養大堡礁與澳洲東南沿海濕潤氣候。"],
+ ["墨西哥灣流",1,[[-80,25],[-76,32],[-70,38],[-58,41]],"大西洋","世界最強大暖流之一，從墨西哥灣將大量熱能輸送至北大西洋。"],
+ ["北大西洋暖流",1,[[-58,41],[-42,48],[-25,55],[-10,60],[6,65]],"大西洋","墨西哥灣流延伸，使西歐與北歐（如挪威高緯海岸）冬季溫暖、形成不凍港。"],
+ ["拉布拉多涼流",0,[[-55,56],[-52,48],[-48,42]],"大西洋","自北極南下帶來冰山，與墨西哥灣流在紐芬蘭外海交會形成大漁場與濃霧。"],
+ ["加那利涼流",0,[[-16,34],[-18,26],[-20,18]],"大西洋","北非西岸涼流，降溫減濕，加劇撒哈拉沙漠向大西洋沿岸延伸。"],
+ ["巴西暖流",1,[[-42,-18],[-48,-28],[-54,-38]],"大西洋","南美東岸暖流，使巴西東南沿海氣溫偏暖、雨量豐沛。"],
+ ["本格拉涼流",0,[[15,-34],[13,-24],[11,-14]],"大西洋","非洲西南岸涼流，使納米比亞沿岸形成乾燥多霧的納米比沙漠與漁場。"],
+ ["西澳涼流",0,[[108,-35],[110,-26],[112,-18]],"印度洋","澳洲西岸涼流，減濕降溫，助長澳洲中西部廣大沙漠氣候。"],
+ ["阿古拉斯洋流",1,[[38,-22],[36,-30],[32,-38],[26,-42]],"印度洋","非洲東南岸暖流，使南非東岸較西岸溫暖多雨。"]
+];
 var DENSE=[["東亞",118,32],["南亞",79,22],["東南亞",106,12],["西歐",6,50],["北美東岸",-76,39],["尼羅河三角洲",31,30],["巴西東南",-47,-22],["日本本州",138,37]];
 var PLACES=[
  ["臺灣",121,23.5,1],["中國",104,35,1],["日本",138,36.5,1],["印度",79,22,1],["俄羅斯",95,62,1],
@@ -407,12 +711,16 @@ var PLACES=[
 var OCEANS=[["大西洋",-32,16],["印度洋",78,-22],["北冰洋",0,84]];
 var IMPORTANT_LATS=[{lat:66.5,name:"北極圈 66.5°N"},{lat:23.5,name:"北回歸線 23.5°N"},{lat:0,name:"赤道 0°"},{lat:-23.5,name:"南回歸線 23.5°S"},{lat:-66.5,name:"南極圈 66.5°S"}];
 var CLIMATE_CITIES=[
- {name:"臺北（副熱帶季風）",lon:121.5,lat:25,t:[16,16.5,18.5,22,25.5,28,29.5,29,27.5,24.5,21.5,18],p:[85,170,180,175,235,325,245,320,310,150,80,75]},
- {name:"新加坡（熱帶雨林）",lon:103.8,lat:1.35,t:[26.5,27,27.5,28,28.5,28.5,28,28,27.5,27.5,27,26.5],p:[240,160,170,155,170,160,150,170,165,190,250,290]},
- {name:"開羅（熱帶沙漠）",lon:31.2,lat:30,t:[14,15.5,18,21.5,25,28,28.5,28.5,26.5,23.5,19,15],p:[5,4,4,2,1,0,0,0,0,1,4,6]},
- {name:"倫敦（溫帶海洋）",lon:-0.1,lat:51.5,t:[5,5.5,7.5,10,13.5,16.5,18.5,18,15.5,12,8,5.5],p:[55,41,42,44,49,45,45,50,49,68,59,55]},
- {name:"東京（溫帶季風）",lon:139.7,lat:35.7,t:[5.5,6,9.5,14.5,19,22,26,27,23.5,18,12.5,7.5],p:[52,56,118,125,153,168,154,168,210,198,92,51]},
- {name:"雪梨（南半球溫帶）",lon:151.2,lat:-33.9,t:[23,23,21.5,19,16,13.5,12.5,13.5,16,18.5,20,22],p:[102,118,130,127,120,132,97,81,68,77,84,78]}
+ {name:"臺北（副熱帶季風）",lon:121.5,lat:25,t:[16,16.5,18.5,22,25.5,28,29.5,29,27.5,24.5,21.5,18],p:[85,170,180,175,235,325,245,320,310,150,80,75],note:"<strong>定量判讀：</strong>7 月最熱（北半球）；最冷月 <strong>16°C</strong>（介於 10°C～18°C 屬副熱帶）、最暖月 29.5°C；年雨量 <strong>2,390 mm</strong>（夏季 5–9 月雨量飆破 230–325 mm，冬季受東北季風迎風亦有 75–170 mm）→ <strong>副熱帶季風氣候</strong>。"},
+ {name:"新加坡（熱帶雨林）",lon:103.8,lat:1.35,t:[26.5,27,27.5,28,28.5,28.5,28,28,27.5,27.5,27,26.5],p:[240,160,170,155,170,160,150,170,165,190,250,290],note:"<strong>定量判讀：</strong>最冷月 <strong>26.5°C（≥ 18°C 屬熱帶）</strong>、年溫差僅 <strong>2°C</strong>；年雨量 <strong>2,270 mm（&gt; 2,000 mm）</strong>且<strong>每月雨量 150–290 mm（全部 ≥ 60 mm 無乾季）</strong>→ <strong>熱帶雨林氣候</strong>。"},
+ {name:"孟買（熱帶季風）",lon:72.88,lat:19.08,t:[24.5,25,27,29,30.5,29.5,28,27.5,28,29,28,26],p:[1,1,0,1,12,520,840,560,310,65,12,2],note:"<strong>定量判讀：</strong>最冷月 <strong>24.5°C（≥ 18°C 屬熱帶）</strong>；年雨量 <strong>2,324 mm（&gt; 1,500 mm）</strong>，但 11–5 月單月皆 <strong>&lt; 60 mm（明顯乾季）</strong>、6–9 月西南季風豪雨單月飆破 <strong>310–840 mm</strong> → <strong>熱帶季風氣候</strong>。"},
+ {name:"開羅（熱帶沙漠）",lon:31.2,lat:30,t:[14,15.5,18,21.5,25,28,28.5,28.5,26.5,23.5,19,15],p:[5,4,4,2,1,0,0,0,0,1,4,6],note:"<strong>定量判讀：</strong>7 月最熱 28.5°C、1 月 14°C；關鍵在<strong>年雨量僅 27 mm（遠低於 250 mm 沙漠門檻）</strong>，6–9 月完全 0 mm → <strong>熱帶沙漠氣候</strong>。"},
+ {name:"羅馬（溫帶地中海型）",lon:12.5,lat:41.9,t:[8,9,11.5,14.5,19,23,26,26,22,17.5,12.5,9],p:[75,70,65,60,45,25,15,25,70,105,115,95],note:"<strong>定量判讀：</strong>7 月最熱 26°C（北半球）、最冷月 <strong>8°C（0°C～18°C 屬溫帶）</strong>；年雨量 <strong>755 mm</strong>，關鍵看雨季：<strong>7 月最乾僅 15 mm（&lt; 30 mm）</strong>，冬季 11 月達 <strong>115 mm（超過夏乾月 7 倍，標準夏乾冬雨）</strong>→ <strong>溫帶地中海型氣候</strong>。"},
+ {name:"倫敦（溫帶海洋性）",lon:-0.1,lat:51.5,t:[5,5.5,7.5,10,13.5,16.5,18.5,18,15.5,12,8,5.5],p:[55,41,42,44,49,45,45,50,49,68,59,55],note:"<strong>定量判讀：</strong>最冷月 <strong>5°C（&gt; 0°C）</strong>、最暖月 <strong>18.5°C（&lt; 22°C）</strong>、<strong>年溫差僅 13.5°C（&lt; 15°C）</strong>；年雨量 592 mm 且<strong>每月皆 41–68 mm 均勻分布（無乾季）</strong>→ <strong>溫帶海洋性氣候</strong>。"},
+ {name:"東京（溫帶季風）",lon:139.7,lat:35.7,t:[5.5,6,9.5,14.5,19,22,26,27,23.5,18,12.5,7.5],p:[52,56,118,125,153,168,154,168,210,198,92,51],note:"<strong>定量判讀：</strong>最冷月 <strong>5.5°C（−3°C～10°C 屬溫帶）</strong>、最暖月 <strong>27°C（&gt; 22°C）</strong>、年溫差達 <strong>21.5°C</strong>；年雨量 <strong>1,545 mm</strong> 且夏秋（5–10 月）雨量遠高於冬季 → <strong>溫帶季風氣候</strong>。"},
+ {name:"莫斯科（溫帶大陸性）",lon:37.6,lat:55.75,t:[-6.5,-6,-1,6.5,13.5,17,19.5,17.5,11.5,5.5,-0.5,-4.5],p:[52,41,35,37,49,80,85,82,68,71,55,52],note:"<strong>定量判讀：</strong>最冷月 <strong>−6.5°C（&lt; −3°C）</strong>、最暖月 19.5°C、<strong>年溫差高達 26°C（&gt; 20°C 典型大陸性）</strong>；年雨量 <strong>707 mm</strong> 集中於 6–8 月夏季 → <strong>溫帶大陸性氣候</strong>。"},
+ {name:"雷克雅維克（副極地海洋）",lon:-21.9,lat:64.15,t:[0,0.5,1,3.5,6.5,9.5,11.5,11,8,4.5,1.5,0],p:[76,72,81,58,44,50,52,62,67,86,73,79],note:"<strong>定量判讀：</strong>緯度 64°N 卻最冷月 <strong>0°C</strong>（受北大西洋暖流保溫）、最暖月僅 <strong>11.5°C（僅 2 個月 ≥ 10°C）</strong>、年溫差 11.5°C、全年有雨 760 mm → <strong>副極地海洋氣候（高緯不凍港特例）</strong>。"},
+ {name:"雪梨（南半球溫帶）",lon:151.2,lat:-33.9,t:[23,23,21.5,19,16,13.5,12.5,13.5,16,18.5,20,22],p:[102,118,130,127,120,132,97,81,68,77,84,78],note:"<strong>定量判讀：</strong>先看曲線為<strong>「U 字型」</strong>（1 月最熱 23°C、7 月最冷 12.5°C）→ 立刻判定為<strong>南半球</strong>！最冷月 12.5°C（0°C～18°C 溫帶）、年雨量 1,214 mm 全年濕潤 → <strong>南半球副熱帶濕潤氣候</strong>。"}
 ];
 
 function fmtPop(m){return m>=100?(m/100).toFixed(m%100?1:0)+" 億":m>=1?Math.round(m*100)+" 萬":Math.round(m*1000)+" 千";}
@@ -424,12 +732,12 @@ function fmtCoord(lon,lat){lon=wrapLon(lon);lat=clampLat(lat);return Math.abs(la
 /* === 狀態 === */
 var nowDate=new Date();
 var state={
- t:0,projKey:"robinson",rotate:[-160,-12],zoom:0.78,
+ t:0,projKey:"robinson",rotate:[-160,-12],zoom:0.78,panX:0,panY:0,
  selectedId:null,compareKey:null,auto:true,pauseUntil:0,
  station:1,flight:null,enso:"normal",basemap:"relief",
  utcMin:nowDate.getUTCHours()*60+nowDate.getUTCMinutes(),
  sunDec:23.44*Math.sin(((Math.floor((nowDate-new Date(nowDate.getUTCFullYear(),0,0))/86400000)-81)/365)*2*Math.PI),
- st4Mode:"both",st4Paused:false,highlightCont:null
+ st4Mode:"both",st4Paused:false,st4WindFilter:"all",st4SelectedCell:null,st5Zone:null,highlightCont:null
 };
 var countries=[],byId={},countryBordersMesh=null,landMesh=null,hoverId=null;
 var svg=d3.select("#map");
@@ -476,12 +784,18 @@ var projection=d3.geoProjection(function(x,y){
  return[o[0]*(1-t)+f[0]*t,o[1]*(1-t)+f[1]*t];
 });
 var pathGen=d3.geoPath(projection);
+function clampPan(){
+ var maxY=state.t>0.1?Math.max(0,(state.zoom-0.82)*H*0.58):0;
+ state.panX=0;
+ state.panY=Math.max(-maxY,Math.min(maxY,state.panY||0));
+}
 function updateProjection(){
+ clampPan();
  var t=state.t;
- var globeScale=Math.min(W,H)/2*0.92;
+ var globeScale=Math.min(W,H)/2*(H>W?0.78:0.90);
  var fs=flatScale(currentRaw());
  projection.rotate([state.rotate[0],state.rotate[1]*(1-t)])
-  .translate([W/2,H/2])
+  .translate([W/2+state.panX,H/2+state.panY])
   .scale((globeScale*(1-t)+fs*t)*state.zoom)
   .clipAngle(t<0.02?90:null)
   .clipExtent([[0,0],[W,H]])
@@ -514,8 +828,8 @@ function flatRawInvert(X,Y,flatRaw){
  return inv;
 }
 function screenToLonLat(px,py){
- var t=state.t,S=projection.scale();
- var X=(px-W/2)/S,Y=(H/2-py)/S;
+ var t=state.t,S=projection.scale(),cx=W/2+state.panX,cy=H/2+state.panY;
+ var X=(px-cx)/S,Y=(cy-py)/S;
  var flatRaw=currentRaw();
  var lam,phi;
  if(t<0.001){
@@ -563,14 +877,24 @@ var canvasPath=d3.geoPath(projection,lctx);
 function layoutCanvas(){
  var stage=document.getElementById("stage"),sw=stage.clientWidth,sh=stage.clientHeight;
  if(!sw||!sh)return;
- var scale=Math.min(sw/W,sh/H),cw=W*scale,ch=H*scale;
+ var ratio=sw/sh,newW,newH;
+ if(ratio>=960/600){
+  newH=600;newW=Math.round(600*ratio);
+ }else{
+  newW=960;newH=Math.round(960/ratio);
+ }
+ if(newW!==W||newH!==H){
+  W=newW;H=newH;
+  flatScaleCache={};
+  svg.attr("viewBox","0 0 "+W+" "+H);
+ }
  var dpr=Math.min(2,window.devicePixelRatio||1);
  var nw=Math.round(W*dpr),nh=Math.round(H*dpr);
  if(landCanvas.width!==nw||landCanvas.height!==nh){
   landCanvas.width=nw;landCanvas.height=nh;
  }
- landCanvas.style.width=cw+"px";landCanvas.style.height=ch+"px";
- landCanvas.style.left=((sw-cw)/2)+"px";landCanvas.style.top=((sh-ch)/2)+"px";
+ landCanvas.style.width=sw+"px";landCanvas.style.height=sh+"px";
+ landCanvas.style.left="0px";landCanvas.style.top="0px";
  lctx.setTransform(dpr,0,0,dpr,0,0);
 }
 if(typeof ResizeObserver!=="undefined"){
@@ -692,11 +1016,12 @@ function sampleTexture(tex,w,h){
  var subLatRad=state.sunDec*Math.PI/180;
  var sinSubLat=Math.sin(subLatRad),cosSubLat=Math.cos(subLatRad);
 
+ var cx=W/2+state.panX,cy=H/2+state.panY;
  for(var y=0;y<h;y++){
-  var py=(y+0.5)/h*H,Y=(H/2-py)/S;
+  var py=(y+0.5)/h*H,Y=(cy-py)/S;
   var prevLam=0,prevPhi=0,hasPrev=false;
   for(var x=0;x<w;x++){
-   var px=(x+0.5)/w*W,X=(px-W/2)/S;
+   var px=(x+0.5)/w*W,X=(px-cx)/S;
    var lam,phi;
    if(t<0.001){
     var rho2=X*X+Y*Y;if(rho2>1.0005)continue;
@@ -787,7 +1112,7 @@ function drawLand(){
  lctx.save();
  // 只有在 t<0.01（純球體）或 t>0.99（純平面）才使用外框裁切；中間 morph 直接由 sampleTexture 精準透明邊緣繪製，絕不發生水平裁切破圖！
  if(state.t<0.01){
-  lctx.beginPath();lctx.arc(W/2,H/2,projection.scale(),0,Math.PI*2);lctx.clip();
+  lctx.beginPath();lctx.arc(W/2+state.panX,H/2+state.panY,projection.scale(),0,Math.PI*2);lctx.clip();
  }else if(state.t>0.99){
   lctx.beginPath();canvasPath(outline);lctx.clip();
  }
@@ -796,7 +1121,7 @@ function drawLand(){
   var interacting=!!dragStart||(state.auto&&state.t<0.5&&Date.now()>state.pauseUntil)||animTActive||animRotActive;
   var isMorph=state.t>=0.001&&state.t<=0.999;
   var sw=isMorph?300:(interacting?400:720);
-  var sh=isMorph?188:(interacting?250:450);
+  var sh=Math.max(120,Math.round(sw*H/W));
   var sc=sampleTexture(tex,sw,sh);
   lctx.imageSmoothingEnabled=true;lctx.imageSmoothingQuality="high";
   lctx.drawImage(sc,0,0,W,H);
@@ -821,20 +1146,51 @@ function drawLand(){
    });
   }
  }else if(state.station===4&&(state.st4Mode==="both"||state.st4Mode==="wind")){
-  [[30,60,"rgba(79,195,247,.10)"],[0,30,"rgba(255,213,77,.10)"],[-30,0,"rgba(255,213,77,.10)"],[-60,-30,"rgba(79,195,247,.10)"],[60,89,"rgba(207,232,245,.10)"],[-89,-60,"rgba(207,232,245,.10)"]].forEach(function(b){
-   var g=bandGeom(-180,180,b[0],b[1]);if(!g)return;
-   lctx.beginPath();canvasPath(g);lctx.fillStyle=b[2];lctx.fill();
-   lctx.strokeStyle="rgba(255,255,255,.20)";lctx.lineWidth=0.5;lctx.stroke();
-  });
+  var showPresBand=document.getElementById("st4Pressure")&&document.getElementById("st4Pressure").checked;
+  if(showPresBand){
+   // 橫跨整顆地球的發光氣壓帶（低壓暖橘紅／高壓冰青藍）
+   [[-4.5,4.5,"rgba(249,115,22,.34)","rgba(255,180,120,.78)"],
+    [26,34,"rgba(56,189,248,.30)","rgba(165,228,255,.72)"],
+    [-34,-26,"rgba(56,189,248,.30)","rgba(165,228,255,.72)"],
+    [56.5,63.5,"rgba(249,115,22,.32)","rgba(255,180,120,.75)"],
+    [-63.5,-56.5,"rgba(249,115,22,.32)","rgba(255,180,120,.75)"]].forEach(function(b){
+    var g=bandGeom(-180,180,b[0],b[1]);if(!g)return;
+    lctx.beginPath();canvasPath(g);lctx.fillStyle=b[2];lctx.fill();
+    var midLat=(b[0]+b[1])/2;
+    var line={type:"LineString",coordinates:d3.range(-180,181,4).map(function(lon){return[lon,midLat];})};
+    lctx.save();lctx.setLineDash([5,4]);lctx.beginPath();canvasPath(line);lctx.strokeStyle=b[3];lctx.lineWidth=1.05;lctx.stroke();lctx.restore();
+   });
+  }
  }else if(state.station===5){
-  [[66.5,89,"rgba(207,232,245,.18)"],[40,66.5,"rgba(94,139,126,.16)"],[23.5,40,"rgba(127,176,105,.16)"],[-23.5,23.5,"rgba(228,87,46,.16)"],[-40,-23.5,"rgba(127,176,105,.16)"],[-66.5,-40,"rgba(94,139,126,.16)"],[-89,-66.5,"rgba(207,232,245,.18)"]].forEach(function(b){
-   var g=bandGeom(-180,180,b[0],b[1]);if(!g)return;
-   lctx.beginPath();canvasPath(g);lctx.fillStyle=b[2];lctx.fill();
-  });
-  [[-17,35,8,32],[35,54,12,30],[114,148,-32,-18],[-118,-102,24,34]].forEach(function(r){
-   var g=bandGeom(r[0],r[1],r[2],r[3]);if(!g)return;
-   lctx.beginPath();canvasPath(g);lctx.fillStyle="rgba(233,196,106,.24)";lctx.fill();
-  });
+  var z=state.st5Zone;
+  if(z!=="none"){
+   var bands=[
+    {k:"polar",lat1:66.5,lat2:89,def:"rgba(207,232,245,.20)",hi:"rgba(186,230,253,.62)",stroke:"rgba(224,242,254,.92)"},
+    {k:"cold",lat1:45,lat2:66.5,def:"rgba(94,139,126,.18)",hi:"rgba(45,175,165,.52)",stroke:"rgba(153,246,228,.88)"},
+    {k:"temperate",lat1:23.5,lat2:45,def:"rgba(127,176,105,.18)",hi:"rgba(74,195,98,.50)",stroke:"rgba(187,247,208,.88)"},
+    {k:"tropical",lat1:-23.5,lat2:23.5,def:"rgba(228,87,46,.18)",hi:"rgba(239,68,68,.50)",stroke:"rgba(254,202,202,.92)"},
+    {k:"temperate",lat1:-45,lat2:-23.5,def:"rgba(127,176,105,.18)",hi:"rgba(74,195,98,.50)",stroke:"rgba(187,247,208,.88)"},
+    {k:"cold",lat1:-66.5,lat2:-45,def:"rgba(94,139,126,.18)",hi:"rgba(45,175,165,.52)",stroke:"rgba(153,246,228,.88)"},
+    {k:"polar",lat1:-89,lat2:-66.5,def:"rgba(207,232,245,.20)",hi:"rgba(186,230,253,.62)",stroke:"rgba(224,242,254,.92)"}
+   ];
+   bands.forEach(function(b){
+    if(z&&z!==b.k)return;
+    var g=bandGeom(-180,180,b.lat1,b.lat2);if(!g)return;
+    lctx.beginPath();canvasPath(g);
+    lctx.fillStyle=(z===b.k)?b.hi:b.def;
+    lctx.fill();
+    if(z===b.k){lctx.strokeStyle=b.stroke;lctx.lineWidth=1.6;lctx.stroke();}
+   });
+   if(!z||z==="arid"){
+    [[-17,35,12,32],[35,58,12,32],[55,88,36,48],[114,148,-32,-18],[-118,-102,24,36],[-73,-66,-30,-15],[12,24,-29,-18]].forEach(function(r){
+     var g=bandGeom(r[0],r[1],r[2],r[3]);if(!g)return;
+     lctx.beginPath();canvasPath(g);
+     lctx.fillStyle=(z==="arid")?"rgba(245,185,55,.58)":"rgba(233,196,106,.24)";
+     lctx.fill();
+     if(z==="arid"){lctx.strokeStyle="rgba(254,240,138,.92)";lctx.lineWidth=1.5;lctx.stroke();}
+    });
+   }
+  }
  }else if(state.station===6){
   countries.forEach(function(d){
    var isHi=state.highlightCont&&CONTINENT[countryName(d)]===state.highlightCont;
@@ -880,13 +1236,13 @@ function drawLand(){
 
  // 球體立體光影（純球體時以精準圓形套用）
  if(state.t<0.01){
-  var S=projection.scale();
-  var sg=lctx.createRadialGradient(W/2-S*0.28,H/2-S*0.28,S*0.12,W/2,H/2,S);
+  var S=projection.scale(),cx=W/2+state.panX,cy=H/2+state.panY;
+  var sg=lctx.createRadialGradient(cx-S*0.28,cy-S*0.28,S*0.12,cx,cy,S);
   sg.addColorStop(0,"rgba(255,255,255,.12)");
   sg.addColorStop(0.6,"rgba(255,255,255,0)");
   sg.addColorStop(0.86,"rgba(4,14,34,.14)");
   sg.addColorStop(1,"rgba(2,10,26,.40)");
-  lctx.fillStyle=sg;lctx.beginPath();lctx.arc(W/2,H/2,S,0,Math.PI*2);lctx.fill();
+  lctx.fillStyle=sg;lctx.beginPath();lctx.arc(cx,cy,S,0,Math.PI*2);lctx.fill();
  }
  lctx.restore();
 }
@@ -934,48 +1290,163 @@ function ovMarker(lon,lat,color,title,body,shape){
   ev.stopPropagation();showInfoHtml('<span class="name">'+title+'</span><br>'+body);
  });
 }
-function arrow(lon1,lat1,lon2,lat2){
- var midLon=(lon1+lon2)/2,midLat=(lat1+lat2)/2+(lat1>0?4:-4)*(lon2<lon1?1:-1);
+function arrow(lon1,lat1,lon2,lat2,kind){
+ var ctrlLon=(lon1+lon2)/2,ctrlLat=(lat1+lat2)/2+(lat1>0?5:-5)*(lon2<lon1?1:-1);
  var pts=[];
- for(var i=0;i<=16;i++){var k=i/16;pts.push([(1-k)*(1-k)*lon1+2*(1-k)*k*midLon+k*k*lon2,(1-k)*(1-k)*lat1+2*(1-k)*k*midLat+k*k*lat2]);}
- var line=ovLine(pts,{"class":"wind-arrow"+(state.st4Paused?" paused":"")});
+ for(var i=0;i<=18;i++){var k=i/18;pts.push([(1-k)*(1-k)*lon1+2*(1-k)*k*ctrlLon+k*k*lon2,(1-k)*(1-k)*lat1+2*(1-k)*k*ctrlLat+k*k*lat2]);}
+ var cls="wind-arrow"+(kind==="west"?" west":kind==="polar"?" polar":"")+(state.st4Paused?" paused":"");
+ var line=ovLine(pts,{"class":cls});
  var d=line.attr("d");if(!d)return;
- var a=projection(pts[14]),b=projection(pts[16]);
+ var a=projection(pts[15]),b=projection(pts[18]);
+ var col=kind==="west"?"#93e1d8":(kind==="polar"?"#bae6fd":"#ffe280");
  if(a&&b&&visible(lon2,lat2)){
-  var ang=Math.atan2(b[1]-a[1],b[0]-a[0]),s=7.5;
-  gStation.append("path").attr("d","M"+b[0]+","+b[1]+" L"+(b[0]-s*Math.cos(ang-0.45))+","+(b[1]-s*Math.sin(ang-0.45))+" L"+(b[0]-s*Math.cos(ang+0.45))+","+(b[1]-s*Math.sin(ang+0.45))+" Z").attr("fill","#ffe082").attr("opacity",.95).style("pointer-events","none");
+  var ang=Math.atan2(b[1]-a[1],b[0]-a[0]),s=8.2;
+  gStation.append("path").attr("d","M"+b[0]+","+b[1]+" L"+(b[0]-s*Math.cos(ang-0.44))+","+(b[1]-s*Math.sin(ang-0.44))+" L"+(b[0]-s*Math.cos(ang+0.44))+","+(b[1]-s*Math.sin(ang+0.44))+" Z").attr("fill",col).attr("opacity",.96).style("pointer-events","none");
  }
  if(!state.st4Paused){
-  var dot=gStation.append("circle").attr("class","stream-dot").attr("r",2.3);
-  dot.append("animateMotion").attr("dur","2.6s").attr("repeatCount","indefinite").attr("path",d);
+  var dot=gStation.append("circle").attr("class","stream-dot").attr("r",2.2).attr("fill",col);
+  dot.append("animateMotion").attr("dur","2.4s").attr("repeatCount","indefinite").attr("path",d);
  }
 }
-function ovCapsule(lon,lat,txt){
+function ovCapsule(lon,lat,txt,isHigh){
  var pt=projection([lon,lat]);if(!pt||!visible(lon,lat))return;
  var w=estLabelWidth(txt,10.5)+16;
  if(!tryPlaceBox(pt[0],pt[1],w,20,4))return;
- var g=gStation.append("g").attr("class","pressure-capsule").attr("transform","translate("+pt[0]+","+pt[1]+")");
+ var g=gStation.append("g").attr("class","pressure-capsule"+(isHigh?" high":"")).attr("transform","translate("+pt[0]+","+pt[1]+")");
  g.append("rect").attr("x",-w/2).attr("y",-9).attr("width",w).attr("height",18).attr("rx",9);
  g.append("text").attr("y",3.5).text(txt);
 }
+var CELL_INFO={
+ hadley:"<strong>哈德雷環流（0°～30°，低緯環流）：</strong>赤道終年受熱空氣強烈<strong>上升</strong>形成赤道低壓帶（多對流雨），高空流向副熱帶約 30° 處冷卻<strong>下沉</strong>形成副熱帶高壓帶（晴朗乾燥，世界主要沙漠多在此緯度），地表氣流再吹回赤道形成<strong>東北／東南信風</strong>。",
+ ferrel:"<strong>費雷爾環流（30°～60°，中緯環流）：</strong>為間接環流——30° 下沉氣流部分往高緯吹形成<strong>盛行西風</strong>，在 60° 附近與極地冷空氣相遇被迫<strong>上升</strong>形成副極地低壓帶（多鋒面雨），高空回流至 30° 下沉。",
+ polar:"<strong>極地環流（60°～90°，高緯環流）：</strong>兩極終年嚴寒，冷空氣重而<strong>下沉</strong>形成極地高壓，地表吹往低緯偏轉成<strong>極地東風</strong>，至 60° 與暖濕西風輻合<strong>上升</strong>，高空再流回極地上空下沉。"
+};
+function updateSt4Explain(){
+ var el=document.getElementById("st4ExplainCard");
+ if(!el)return;
+ if(state.st4SelectedCell&&CELL_INFO[state.st4SelectedCell]){
+  el.innerHTML=CELL_INFO[state.st4SelectedCell]+'<div style="margin-top:4px;font-size:11.5px;color:var(--muted)">（再點一次該環流管即可恢復顯示全部三圈）</div>';
+ }else{
+  el.innerHTML='<strong>三圈環流・南北半球各三圈：</strong>沿著亮點看一圈——空氣在<strong>赤道（0°）</strong>與<strong>副極地（60°）</strong>受熱或輻合上升（低壓），在<strong>副熱帶（30°）</strong>與<strong>兩極</strong>下沉（高壓）。點擊球外任一側的環流管可單獨觀察，再點一次恢復全部！';
+ }
+}
+var st4CellParticles=[],st4CellRafId=null;
+function stopSt4CellAnim(){
+ if(st4CellRafId){cancelAnimationFrame(st4CellRafId);st4CellRafId=null;}
+ st4CellParticles=[];
+}
+function runSt4CellAnim(now){
+ if(state.station!==4||state.st4Paused||!st4CellParticles.length){st4CellRafId=null;return;}
+ var dur=3200;
+ for(var i=0;i<st4CellParticles.length;i++){
+  var p=st4CellParticles[i];
+  if(!p.pathNode||!p.len)continue;
+  var frac=((now/dur)+p.phase)%1;
+  var pt=p.pathNode.getPointAtLength(frac*p.len);
+  p.dot.setAttribute("cx",pt.x.toFixed(1));
+  p.dot.setAttribute("cy",pt.y.toFixed(1));
+  // 依所在位置變色：前段上升暖橘、高空暖黃、下沉冰藍、貼地青白
+  var col=frac<0.16?"#ffedd5":(frac<0.5?"#fde047":(frac<0.66?"#7dd3fc":"#e0f2fe"));
+  p.dot.setAttribute("fill",col);
+ }
+ st4CellRafId=requestAnimationFrame(runSt4CellAnim);
+}
 function drawOuterCells(){
- if(state.t>0.1)return;
- var R=projection.scale()+18;
- var bands=[[0,30,"#f97316"],[30,60,"#38bdf8"],[60,86,"#94a3b8"],[0,-30,"#f97316"],[-30,-60,"#38bdf8"],[-60,-86,"#94a3b8"]];
+ stopSt4CellAnim();
+ if(state.t>0.12)return;
+ var S=projection.scale();
+ var rIn=S+9,rOut=S+34;
+ // [key, aStartDeg, aEndDeg, riseAtStart]：正角=北半球，負角=南半球
+ var cells=[
+  ["hadley",2,28,true],
+  ["ferrel",32,58,false],
+  ["polar",62,85,true],
+  ["hadley",-2,-28,true],
+  ["ferrel",-32,-58,false],
+  ["polar",-62,-85,true]
+ ];
+ function ptOn(side,r,deg){
+  var rad=-deg*Math.PI/180;
+  return [W/2+side*r*Math.cos(rad),H/2+r*Math.sin(rad)];
+ }
+ function addArrowHead(g,p1,p2,color){
+  var ang=Math.atan2(p2[1]-p1[1],p2[0]-p1[0]),sz=6.5;
+  g.append("path")
+   .attr("d","M"+p2[0]+","+p2[1]+" L"+(p2[0]-sz*Math.cos(ang-0.48))+","+(p2[1]-sz*Math.sin(ang-0.48))+" L"+(p2[0]-sz*Math.cos(ang+0.48))+","+(p2[1]-sz*Math.sin(ang+0.48))+" Z")
+   .attr("fill",color).style("pointer-events","none");
+ }
  [-1,1].forEach(function(side){
-  bands.forEach(function(b){
-   var a1=-b[0]*Math.PI/180,a2=-b[1]*Math.PI/180;
-   var x1=W/2+side*R*Math.cos(a1),y1=H/2+R*Math.sin(a1);
-   var x2=W/2+side*R*Math.cos(a2),y2=H/2+R*Math.sin(a2);
-   var cx=W/2+side*(R+22)*Math.cos((a1+a2)/2),cy=H/2+(R+22)*Math.sin((a1+a2)/2);
-   gStation.append("path").attr("class","cell-arc")
-    .attr("d","M"+x1+","+y1+" Q"+cx+","+cy+" "+x2+","+y2)
-    .attr("fill","none").attr("stroke",b[2]).attr("stroke-width",3).attr("stroke-opacity",.75).attr("stroke-linecap","round");
+  cells.forEach(function(c){
+   var key=c[0],d1=c[1],d2=c[2],riseAtStart=c[3];
+   var isDim=state.st4SelectedCell&&state.st4SelectedCell!==key;
+   var grp=gStation.append("g").attr("class","cell-group"+(isDim?" dim":""));
+   grp.on("click",function(ev){
+    ev.stopPropagation();
+    state.st4SelectedCell=(state.st4SelectedCell===key?null:key);
+    updateSt4Explain();
+    render();
+   });
+   // 建構封閉環流路徑（依真實氣流流向排序，方便亮點順向繞圈）
+   var steps=10,pts=[];
+   if(riseAtStart){
+    // d1 處上升(rIn->rOut) -> 外弧(d1->d2) -> d2 處下沉(rOut->rIn) -> 內弧(d2->d1)
+    pts.push(ptOn(side,rIn,d1),ptOn(side,rOut,d1));
+    for(var i=1;i<=steps;i++)pts.push(ptOn(side,rOut,d1+(d2-d1)*(i/steps)));
+    pts.push(ptOn(side,rIn,d2));
+    for(var j=1;j<steps;j++)pts.push(ptOn(side,rIn,d2+(d1-d2)*(j/steps)));
+   }else{
+    // d2 處上升(rIn->rOut) -> 外弧(d2->d1) -> d1 處下沉(rOut->rIn) -> 內弧(d1->d2)
+    pts.push(ptOn(side,rIn,d2),ptOn(side,rOut,d2));
+    for(var i=1;i<=steps;i++)pts.push(ptOn(side,rOut,d2+(d1-d2)*(i/steps)));
+    pts.push(ptOn(side,rIn,d1));
+    for(var j=1;j<steps;j++)pts.push(ptOn(side,rIn,d1+(d2-d1)*(j/steps)));
+   }
+   var dStr="M"+pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" L")+" Z";
+   // 外層深色立體管壁＋亮邊
+   grp.append("path").attr("d",dStr).attr("fill","none").attr("stroke","rgba(7,20,38,.92)").attr("stroke-width",10).attr("stroke-linejoin","round");
+   grp.append("path").attr("d",dStr).attr("fill","none").attr("stroke","rgba(148,197,235,.55)").attr("stroke-width",6.4).attr("stroke-linejoin","round");
+   // 上升段（橘紅）與下沉段（冰藍）強調色＋方向箭頭
+   var riseDeg=riseAtStart?d1:d2,sinkDeg=riseAtStart?d2:d1;
+   var rP1=ptOn(side,rIn,riseDeg),rP2=ptOn(side,rOut,riseDeg);
+   var sP1=ptOn(side,rOut,sinkDeg),sP2=ptOn(side,rIn,sinkDeg);
+   grp.append("line").attr("x1",rP1[0]).attr("y1",rP1[1]).attr("x2",rP2[0]).attr("y2",rP2[1]).attr("stroke","#f97316").attr("stroke-width",5.2).attr("stroke-linecap","round");
+   addArrowHead(grp,rP1,rP2,"#ffedd5");
+   grp.append("line").attr("x1",sP1[0]).attr("y1",sP1[1]).attr("x2",sP2[0]).attr("y2",sP2[1]).attr("stroke","#38bdf8").attr("stroke-width",5.2).attr("stroke-linecap","round");
+   addArrowHead(grp,sP1,sP2,"#e0f2fe");
+   // 管內動態流動虛線（純 CSS 持續流動）
+   var flowPath=grp.append("path").attr("d",dStr).attr("class","cell-flow-dash"+(state.st4Paused?" paused":""));
+   // 外弧與內弧中段方向箭頭
+   var midIdx=Math.floor(steps/2)+1;
+   addArrowHead(grp,pts[midIdx-1],pts[midIdx],"#fde68a");
+   var inIdx=steps+2+Math.floor(steps/2);
+   if(pts[inIdx]&&pts[inIdx-1])addArrowHead(grp,pts[inIdx-1],pts[inIdx],"#bae6fd");
+   // JS requestAnimationFrame 驅動的 3 顆明顯發光氣流粒子（沿閉合管路連續繞行）
+   var pathNode=flowPath.node();
+   var totalLen=pathNode&&pathNode.getTotalLength?pathNode.getTotalLength():0;
+   if(totalLen>0){
+    [0,0.333,0.666].forEach(function(phase){
+     var initPt=pathNode.getPointAtLength(phase*totalLen);
+     var dot=grp.append("circle")
+      .attr("cx",initPt.x.toFixed(1)).attr("cy",initPt.y.toFixed(1))
+      .attr("r",3.4).attr("fill","#fff7d6").attr("stroke","rgba(7,20,38,.75)").attr("stroke-width",0.8)
+      .style("filter","drop-shadow(0 0 5px #fbbf24)").style("pointer-events","none");
+     st4CellParticles.push({pathNode:pathNode,len:totalLen,phase:phase,dot:dot.node()});
+    });
+   }
+  });
+  // 60°N / 60°S 上升外圍文字標註
+  [[60,"60°N 上升"],[-60,"60°S 上升"]].forEach(function(lb){
+   var p=ptOn(side,rOut+18,lb[0]);
+   gStation.append("text").attr("class","cell-ext-label").attr("x",p[0]).attr("y",p[1]+3).attr("text-anchor",side<0?"end":"start").text(lb[1]);
   });
  });
+ if(!state.st4Paused&&st4CellParticles.length){
+  st4CellRafId=requestAnimationFrame(runSt4CellAnim);
+ }
 }
 
 function drawStation(){
+ stopSt4CellAnim();
  gStation.selectAll("*").remove();
  var st=state.station;
  if(st===1)return;
@@ -1019,29 +1490,62 @@ function drawStation(){
   var showWind=(state.st4Mode==="both"||state.st4Mode==="wind");
   var showCurr=(state.st4Mode==="both"||state.st4Mode==="current");
   var showPres=document.getElementById("st4Pressure").checked;
-  if(showWind&&showPres){
+  var showCells=document.getElementById("st4Cells").checked;
+  var showNames=document.getElementById("st4ShowNames").checked;
+  var wf=state.st4WindFilter||"all";
+  if(showWind&&showCells){
    drawOuterCells();
-   var refLon=wrapLon(-state.rotate[0]+45);
-   ovCapsule(refLon,0,"赤道低壓帶 0°");
-   ovCapsule(refLon,30,"副熱帶高壓帶 30°N");
-   ovCapsule(refLon,-30,"副熱帶高壓帶 30°S");
-   ovCapsule(refLon,60,"副極地低壓帶 60°N");
-   ovCapsule(refLon,-60,"副極地低壓帶 60°S");
+  }
+  if(showWind&&showPres&&showNames){
+   var midLon=wrapLon(-state.rotate[0]);
+   ovCapsule(midLon,0,"赤道低壓帶 0°",false);
+   ovCapsule(midLon,30,"副熱帶高壓帶 30°N",true);
+   ovCapsule(midLon,-30,"副熱帶高壓帶 30°S",true);
+   ovCapsule(midLon,60,"副極地低壓帶 60°N",false);
+   ovCapsule(midLon,-60,"副極地低壓帶 60°S",false);
   }
   if(showWind){
-   [[30,60,"西風帶"],[0,30,"東北信風帶"],[-30,0,"東南信風帶"],[-60,-30,"西風帶"]].forEach(function(b){
-    ovText(wrapLon(-state.rotate[0]-35),(b[0]+b[1])/2,b[2],"ov-label",0);
-   });
-   for(var lon=-160;lon<=160;lon+=40){
-    arrow(lon,18,lon-18,8);arrow(lon,-18,lon-18,-8);
-    arrow(lon,45,lon+20,45);arrow(lon,-45,lon+20,-45);
-    arrow(lon,72,lon-16,66);
+   if(showNames){
+    var lblLon=wrapLon(-state.rotate[0]);
+    if(wf==="all"||wf==="west"){ovText(lblLon,45,"盛行西風","ov-label",0);ovText(lblLon,-45,"盛行西風","ov-label",0);}
+    if(wf==="all"||wf==="trade"){ovText(lblLon,15,"東北信風","ov-label",0);ovText(lblLon,-15,"東南信風","ov-label",0);}
+    if(wf==="all"||wf==="polar"){ovText(lblLon,73,"極地東風","ov-label",0);ovText(lblLon,-73,"極地東風","ov-label",0);}
+   }
+   for(var lon=-165;lon<=165;lon+=30){
+    if(wf==="all"||wf==="trade"){
+     arrow(lon,26,lon-20,5,"trade");
+     arrow(lon,-26,lon-20,-5,"trade");
+    }
+    if(wf==="all"||wf==="west"){
+     arrow(lon,34,lon+22,55,"west");
+     arrow(lon,-34,lon+22,-55,"west");
+    }
+    if(wf==="all"||wf==="polar"){
+     arrow(lon,80,lon-18,64,"polar");
+     arrow(lon,-80,lon-18,-64,"polar");
+    }
    }
   }
   if(showCurr)CURRENTS.forEach(function(cu){
+   ovLine(cu[2],{"class":cu[1]?"current-glow-warm":"current-glow-cold"});
    var p=ovLine(cu[2],{"class":(cu[1]?"current-warm":"current-cold")+(state.st4Paused?" paused":"")});
-   p.on("click",function(ev){ev.stopPropagation();showInfoHtml('<span class="name">'+cu[0]+'</span><br>'+(cu[1]?"暖流：把低緯溫暖海水帶往高緯，沿岸較溫暖潮濕。":"涼流：把高緯冰涼海水帶往低緯，沿岸較涼、常有漁場。"));});
-   var mid=cu[2][Math.floor(cu[2].length/2)];ovText(mid[0],mid[1],cu[0],"ov-label",-8);
+   p.on("click",function(ev){ev.stopPropagation();showInfoHtml('<span class="name">'+cu[0]+'</span>（'+(cu[1]?"暖流":"涼流")+(cu[3]?"・"+cu[3]:"")+'）<br>'+(cu[4]||(cu[1]?"暖流：把低緯溫暖海水帶往高緯，沿岸較溫暖潮濕。":"涼流：把高緯冰涼海水帶往低緯，沿岸較涼、常有漁場。")));});
+   var d=p.attr("d");
+   var pts=cu[2];
+   if(pts.length>=2){
+    var pA=projection(pts[pts.length-2]),pB=projection(pts[pts.length-1]);
+    if(pA&&pB&&visible(pts[pts.length-1][0],pts[pts.length-1][1])){
+     var ang=Math.atan2(pB[1]-pA[1],pB[0]-pA[0]),s=8.5;
+     gStation.append("path").attr("d","M"+pB[0]+","+pB[1]+" L"+(pB[0]-s*Math.cos(ang-0.45))+","+(pB[1]-s*Math.sin(ang-0.45))+" L"+(pB[0]-s*Math.cos(ang+0.45))+","+(pB[1]-s*Math.sin(ang+0.45))+" Z").attr("fill",cu[1]?"#ff8a80":"#80d8ff").style("pointer-events","none");
+    }
+   }
+   if(!state.st4Paused&&d){
+    var dot=gStation.append("circle").attr("r",2.4).attr("fill",cu[1]?"#ffe0d6":"#e0f7fa").style("pointer-events","none");
+    dot.append("animateMotion").attr("dur","2.8s").attr("repeatCount","indefinite").attr("path",d);
+   }
+   if(showNames){
+    var mid=cu[2][Math.floor(cu[2].length/2)];ovText(mid[0],mid[1],cu[0],"ov-label",-9);
+   }
   });
  }
  if(st===5){
@@ -1076,8 +1580,8 @@ function render(){
  drawLand();
  // 外框只在純球體或純平面顯示，避免 morph 中段外框跳動
  if(state.t<0.01){
-  var S=projection.scale();
-  spherePath.style("display","").attr("d","M"+(W/2-S)+","+(H/2)+"a"+S+","+S+" 0 1,0 "+(S*2)+",0a"+S+","+S+" 0 1,0 "+(-S*2)+",0");
+  var S=projection.scale(),cx=W/2+state.panX,cy=H/2+state.panY;
+  spherePath.style("display","").attr("d","M"+(cx-S)+","+cy+"a"+S+","+S+" 0 1,0 "+(S*2)+",0a"+S+","+S+" 0 1,0 "+(-S*2)+",0");
  }else if(state.t>0.99){
   spherePath.style("display","").attr("d",pathGen(outlineGeom()));
  }else{
@@ -1302,7 +1806,7 @@ function findCountryAt(pt){
  for(var i=countries.length-1;i>=0;i--){if(d3.geoContains(countries[i],ll))return{feature:countries[i],lonlat:ll};}
  return null;
 }
-svg.node().addEventListener("pointerdown",function(e){pauseAuto();animRotId++;animRotActive=false;dragStart={pt:svgPoint(e),rotate:state.rotate.slice()};});
+svg.node().addEventListener("pointerdown",function(e){pauseAuto();animRotId++;animRotActive=false;dragStart={pt:svgPoint(e),rotate:state.rotate.slice(),panY:state.panY||0};});
 svg.node().addEventListener("pointermove",function(e){
  if(!dragStart){
   if(e.pointerType==="mouse"&&countries.length){
@@ -1314,7 +1818,12 @@ svg.node().addEventListener("pointermove",function(e){
  }
  var pt=svgPoint(e),dx=pt[0]-dragStart.pt[0],dy=pt[1]-dragStart.pt[1],sens=0.35/state.zoom;
  state.rotate[0]=wrapLon(dragStart.rotate[0]+dx*sens);
- state.rotate[1]=Math.max(-85,Math.min(85,dragStart.rotate[1]-dy*sens*(1-state.t*0.75)));
+ if(state.t>0.5){
+  state.panY=dragStart.panY+dy;
+  clampPan();
+ }else{
+  state.rotate[1]=Math.max(-85,Math.min(85,dragStart.rotate[1]-dy*sens));
+ }
  scheduleRender();
 });
 svg.node().addEventListener("pointerup",function(e){
@@ -1332,7 +1841,7 @@ svg.node().addEventListener("touchend",function(){pinchDist=0;});
 document.getElementById("zoomIn").addEventListener("click",function(){state.zoom=Math.min(4,state.zoom*1.25);render();});
 document.getElementById("zoomOut").addEventListener("click",function(){state.zoom=Math.max(0.6,state.zoom/1.25);render();});
 document.getElementById("locateTaiwan").addEventListener("click",function(){animateRotate([-121,-23.5]);if(byId["158"])selectCountry(byId["158"],[121,23.5],false);});
-document.getElementById("resetView").addEventListener("click",function(){animateRotate([-121,-23.5],1.0);animateT(0);});
+document.getElementById("resetView").addEventListener("click",function(){state.panX=0;state.panY=0;animateRotate([-121,-23.5],1.0);animateT(0);});
 
 document.querySelectorAll(".tabs button").forEach(function(b){
  b.addEventListener("click",function(){
@@ -1416,6 +1925,261 @@ FLIGHTS.forEach(function(f){
  flightBtns.appendChild(b);
 });
 
+/* 02 國中會考高頻時區題（共 8 題互動選擇＋三步驟詳解） */
+document.querySelectorAll("#st2SubBtns button").forEach(function(b){
+ b.addEventListener("click",function(){
+  var sub=b.dataset.st2sub;
+  document.querySelectorAll("#st2SubBtns button").forEach(function(x){x.classList.toggle("on",x===b);});
+  document.getElementById("st2GlobePane").style.display=(sub==="globe"?"":"none");
+  document.getElementById("st2ExamPane").style.display=(sub==="exam"?"":"none");
+ });
+});
+var TZ_EXAMS=[
+ {
+  title:"① 臺北→紐約（飛23h）",
+  q:"臺北（UTC+8）飛到紐約（UTC-5）假設需要 <strong>23 小時</strong>，於 <strong>5 月 1 日 08:00</strong> 從臺北出發。請問抵達紐約時，臺北時間與紐約當地時間分別是？",
+  opts:[
+   "臺北 5/2 07:00；紐約 5/1 18:00",
+   "臺北 5/2 07:00；紐約 5/2 20:00",
+   "臺北 5/1 23:00；紐約 5/1 10:00",
+   "臺北 5/2 07:00；紐約 5/1 06:00"
+  ],
+  ansIdx:0,
+  wrongHints:{
+   1:"算出 5/2 20:00 是把第三步的時差 −13 誤算成 <strong>＋13</strong>（07:00 ＋ 13 ＝ 20:00）！紐約（UTC-5）比臺北（UTC+8）慢 13 小時，所以第三步必須「減 13」，不能加 13。",
+   2:"臺北時間算成 5/1 23:00 代表飛行時數加錯（08:00 ＋ 23 ＝ 31:00，減 24 應進一天變成 5/2 07:00，而不是 23:00）。",
+   3:"算出 5/1 06:00 是借一天時算錯（借 24 小時後是 7 ＋ 24 − 13 ＝ 18:00，不是 06:00）。"
+  },
+  steps:[
+   '① <strong>算時差：</strong><span class="tz-eq">(−5) − (+8) ＝ −13 小時</span><span class="tz-why">💡 為什麼這樣算？用「目的地 UTC − 出發地 UTC」算出 −13，代表同一瞬間紐約永遠比臺北慢 13 小時。</span>',
+   '② <strong>抵達時「臺北時間」：</strong><span class="tz-eq">5/1 08:00 ＋ 23h ＝ 5/1 31:00 → 31 − 24 ＝ 5/2 07:00</span><span class="tz-why">💡 為什麼先加 23 小時？飛機飛了 23 小時，臺北的手錶也過了 23 小時；超過 24 小時就減 24 並進一天。</span>',
+   '③ <strong>換算「紐約當地時間」：</strong><span class="tz-eq">5/2 07:00 ＋ (−13h) ＝ 5/1 (7 ＋ 24 − 13) ＝ 5/1 18:00</span><span class="tz-why">💡 為什麼第三步要加上時差？步驟 ② 是臺北時間，落地紐約要換成當地時鐘，因此加上時差（−13）。7 − 13 不夠減，向 5/2 借一天（＋24 小時）變成 5/1 18:00。</span>'
+  ],
+  view:[-150,-32]
+ },
+ {
+  title:"② 臺北→洛杉磯（換日線）",
+  q:"【會考經典】臺北（120°E，UTC+8）飛洛杉磯（120°W，UTC-8）需要 <strong>12 小時</strong>，臺北 <strong>7 月 20 日 18:00</strong> 起飛，抵達時洛杉磯當地是幾月幾日幾點？",
+  opts:[
+   "7 月 21 日 22:00",
+   "7 月 20 日 14:00",
+   "7 月 21 日 06:00",
+   "7 月 19 日 14:00"
+  ],
+  ansIdx:1,
+  wrongHints:{
+   0:"算出 7/21 22:00 是把第三步的時差 −16 誤算成 <strong>＋16</strong>（7/21 06:00 ＋ 16 ＝ 22:00）！洛杉磯（UTC-8）比臺北（UTC+8）慢 16 小時，要減 16。",
+   2:"7/21 06:00 是步驟 ② 算出來的「<strong>抵達時臺北時間</strong>」，你忘記做第三步「加上時差（−16 小時）」換算成洛杉磯當地時間了！",
+   3:"算出 7/19 14:00 是多扣了一天！步驟 ② 已經是 7/21 06:00，減 16 小時只需借一天退回 <strong>7/20</strong>（不用退到 7/19），而且 UTC 相減本身已包含換日線效果，不必再多減一天。"
+  },
+  steps:[
+   '① <strong>算時差：</strong><span class="tz-eq">(−8) − (+8) ＝ −16 小時</span><span class="tz-why">💡 為什麼這樣算？「目的地 UTC − 出發地 UTC」直接得出 −16，代表同一瞬間洛杉磯比臺北慢 16 小時（公式已自動處理跨國際換日線，不用額外再加減一天）。</span>',
+   '② <strong>抵達時「臺北時間」：</strong><span class="tz-eq">7/20 18:00 ＋ 12h ＝ 7/20 30:00 → 7/21 06:00</span><span class="tz-why">💡 為什麼先加飛行 12 小時？先確認人落地那一刻，臺北手錶已經走到 7/21 早上 06:00（30 − 24 ＝ 6，進一天）。</span>',
+   '③ <strong>換算「洛杉磯當地時間」：</strong><span class="tz-eq">7/21 06:00 ＋ (−16h) ＝ 7/20 (6 ＋ 24 − 16) ＝ 7/20 14:00</span><span class="tz-why">💡 為什麼第三步要加上時差？把落地時的臺北時間換成洛杉磯當地時間，所以加上 −16 小時；6 − 16 不夠減，向 7/21 借一天（＋24）退回 7/20 14:00（比臺北出發時 18:00 還早，這就是向東跨換日線的經典現象！）。</span>'
+  ],
+  view:[180,-30]
+ },
+ {
+  title:"③ 臺北→倫敦（往西飛）",
+  q:"臺北（UTC+8）直飛倫敦（UTC+0）需要 <strong>14 小時</strong>，於 <strong>10 月 10 日 22:00</strong> 從臺北出發。抵達時，臺北與倫敦當地分別是幾月幾日幾點？",
+  opts:[
+   "臺北 10/11 12:00；倫敦 10/11 20:00",
+   "臺北 10/11 12:00；倫敦 10/11 04:00",
+   "臺北 10/11 10:00；倫敦 10/11 02:00",
+   "臺北 10/10 12:00；倫敦 10/10 04:00"
+  ],
+  ansIdx:1,
+  wrongHints:{
+   0:"倫敦算成 20:00 是把時差 −8 誤算成 <strong>＋8</strong>（12:00 ＋ 8 ＝ 20:00）！倫敦在臺北西邊，遵守「東加西減」，時間較慢所以第三步要減 8。",
+   2:"臺北時間算成 10:00 是加法算錯（22 ＋ 14 ＝ 36，36 − 24 ＝ 12:00，不是 10:00）。",
+   3:"日期寫成 10/10 是忘記進一天！22:00 ＋ 14 小時 ＝ 36:00，超過 24 小時必須進一天到 <strong>10 月 11 日</strong>。"
+  },
+  steps:[
+   '① <strong>算時差：</strong><span class="tz-eq">0 − (+8) ＝ −8 小時</span><span class="tz-why">💡 為什麼是 −8？倫敦在臺北的西邊（東加西減），同一瞬間倫敦比臺北慢 8 小時。</span>',
+   '② <strong>抵達時「臺北時間」：</strong><span class="tz-eq">10/10 22:00 ＋ 14h ＝ 10/10 36:00 → 36 − 24 ＝ 10/11 12:00</span><span class="tz-why">💡 為什麼先加 14 小時？先算飛完 14 小時後「還沒調手錶」的臺北時間；超過 24 小時減 24 並進一天。</span>',
+   '③ <strong>換算「倫敦當地時間」：</strong><span class="tz-eq">10/11 12:00 ＋ (−8h) ＝ 10/11 04:00</span><span class="tz-why">💡 為什麼第三步要加上時差？把落地時的臺北時間 12:00 換算成倫敦當地時間，加上時差（−8 小時），12 − 8 ＝ 4 夠減所以日期維持 10/11。</span>'
+  ],
+  view:[-60,-38]
+ },
+ {
+  title:"④ 洛杉磯→臺北（向西跨線）",
+  q:"洛杉磯（UTC-8）飛回臺北（UTC+8）需要 <strong>14 小時</strong>，洛杉磯 <strong>8 月 5 日 12:00</strong> 出發，抵達時臺北當地是幾月幾日幾點？",
+  opts:[
+   "8 月 5 日 18:00",
+   "8 月 6 日 02:00",
+   "8 月 6 日 18:00",
+   "8 月 7 日 02:00"
+  ],
+  ansIdx:2,
+  wrongHints:{
+   0:"日期算成 8/5 是忘記步驟 ② 飛 14 小時已經跨過半夜進入 <strong>8 月 6 日</strong>（12 ＋ 14 ＝ 26 → 8/6 02:00）。",
+   1:"8/6 02:00 是步驟 ② 算出來的「<strong>抵達時洛杉磯時間</strong>」，你忘記做第三步「加上時差 ＋16 小時」換算成臺北當地時間了！",
+   3:"算出 8/7 02:00 是多加了一天！用 UTC 相減（+8 − (−8) ＝ ＋16 小時）已經包含向西跨換日線的效果，02:00 ＋ 16 ＝ 18:00 沒有超過 24，所以停在 <strong>8 月 6 日</strong>即可。"
+  },
+  steps:[
+   '① <strong>算時差：</strong><span class="tz-eq">(+8) − (−8) ＝ ＋16 小時</span><span class="tz-why">💡 為什麼是 ＋16？這次目的地是臺北（+8）、出發地是洛杉磯（−8），臺北比洛杉磯快 16 小時，正負號相減「負負得正」得出 ＋16。</span>',
+   '② <strong>抵達時「洛杉磯時間」：</strong><span class="tz-eq">8/5 12:00 ＋ 14h ＝ 8/5 26:00 → 26 − 24 ＝ 8/6 02:00</span><span class="tz-why">💡 為什麼先加 14 小時？先算飛完 14 小時後，出發地洛杉磯手錶走到的時刻；滿 24 進一天變成 8/6 02:00。</span>',
+   '③ <strong>換算「臺北當地時間」：</strong><span class="tz-eq">8/6 02:00 ＋ (+16h) ＝ 8/6 18:00</span><span class="tz-why">💡 為什麼第三步要加上時差？步驟 ② 是洛杉磯時間，落地臺北後要換成臺北時鐘，因此加上時差 ＋16 小時；2 ＋ 16 ＝ 18 未滿 24，日期維持 8/6。</span>'
+  ],
+  view:[180,-30]
+ },
+ {
+  title:"⑤ 倫敦球賽直播（經度題）",
+  q:"【會考經典・純經度】倫敦（0°）在 <strong>6 月 15 日 15:00</strong> 舉辦決賽，請問臺北（120°E）的球迷應該在當地幾點打開電視看現場直播？",
+  opts:[
+   "6 月 15 日 07:00",
+   "6 月 15 日 23:00",
+   "6 月 16 日 01:00",
+   "6 月 15 日 21:00"
+  ],
+  ansIdx:1,
+  wrongHints:{
+   0:"算出 07:00 是把 15:00 <strong>減了 8 小時</strong>！臺北（120°E）在倫敦（0°）的東邊，遵守「東加西減」，時間比較快，應該加 8 而不是減 8。",
+   2:"算出 6/16 01:00 是時差多算了 2 小時（120° ÷ 15° ＝ 8 小時，不是 10 小時；15 ＋ 8 ＝ 23 還沒滿 24，仍是 6/15）。",
+   3:"算出 21:00 是時差誤算成 6 小時（地球每 15° 差 1 小時，120° ÷ 15° ＝ 8 小時，不是 6 小時）。"
+  },
+  steps:[
+   '① <strong>由經度算時差：</strong><span class="tz-eq">(120° − 0°) ÷ 15° ＝ 8 小時 → ＋8 小時</span><span class="tz-why">💡 為什麼除以 15° 又取正號？地球自轉 360° 要 24 小時，所以每 15° 差 1 小時；臺北在 0° 東邊（東經），越東邊時間越快（東加西減），故為 ＋8 小時。</span>',
+   '② <strong>直播沒有飛行時間（＋0h）：</strong><span class="tz-eq">6/15 15:00 ＋ 0h ＝ 6/15 15:00</span><span class="tz-why">💡 為什麼不用加飛行時間？電視「現場直播」代表兩地看的是<strong>同一瞬間</strong>，沒有移動耗時，步驟 ② 不變。</span>',
+   '③ <strong>加上時差換算臺北時間：</strong><span class="tz-eq">6/15 15:00 ＋ (+8h) ＝ 6/15 23:00</span><span class="tz-why">💡 為什麼加上 ＋8？把同一瞬間的倫敦時間換成臺北時鐘，直接加上時差 ＋8 小時即得 23:00。</span>'
+  ],
+  view:[-60,-35]
+ },
+ {
+  title:"⑥ 跨年煙火誰最早放？",
+  q:"【會考經典・跨年順序】當臺北（120°E）為 <strong>12 月 31 日 23:00</strong> 準備倒數跨年時，雪梨（150°E）當地是幾月幾日幾點？",
+  opts:[
+   "12 月 31 日 21:00（還沒跨年）",
+   "1 月 1 日 01:00（已經跨完年 1 小時）",
+   "1 月 1 日 03:00（已經跨完年 3 小時）",
+   "12 月 31 日 23:00（同時跨年）"
+  ],
+  ansIdx:1,
+  wrongHints:{
+   0:"算出 21:00 是把方向搞反變成「減 2 小時」！150°E 比 120°E 更靠東邊，越東邊越早天亮也越早跨年（東加西減），所以要加 2 小時。",
+   2:"算出 03:00 是時差算成 4 小時（150° − 120° ＝ 30°，30° ÷ 15° ＝ 2 小時，不是 4 小時）。",
+   3:"只有「同一經度／同一時區」才會同時跨年；150°E 與 120°E 差了 30°，時差 2 小時，不會同時跨年。"
+  },
+  steps:[
+   '① <strong>由經度算時差：</strong><span class="tz-eq">(150°E − 120°E) ÷ 15° ＝ 30° ÷ 15° ＝ ＋2 小時</span><span class="tz-why">💡 為什麼是相減再除以 15°？兩地同在東半球（都是東經），經度差用相減得 30°；每 15° 差 1 小時，且雪梨在臺北更東邊（東加西減），故雪梨快 2 小時。</span>',
+   '② <strong>同一瞬間直接加上時差：</strong><span class="tz-eq">12/31 23:00 ＋ 2h ＝ 12/31 25:00 → 25 − 24 ＝ 1/1 01:00</span><span class="tz-why">💡 為什麼變 1 月 1 日 01:00？加上時差後超過 24 小時（滿 24 減 24 進一天），所以從 12 月 31 日進到隔年 1 月 1 日凌晨 01:00！</span>'
+  ],
+  view:[-138,5]
+ },
+ {
+  title:"⑦ 給時間反推船隻經度",
+  q:"【會考進階・反推經度】當格林威治（0°）為中午 <strong>12:00</strong> 時，某艘貨輪測得當地時間為上午 <strong>08:00</strong>，請問這艘船最可能位在哪條經線附近？",
+  opts:[
+   "東經 60°（60°E）",
+   "西經 60°（60°W）",
+   "東經 120°（120°E）",
+   "西經 120°（120°W）"
+  ],
+  ansIdx:1,
+  wrongHints:{
+   0:"選東經 60° 是把東西搞反了！船上時間 08:00 比 0° 經線的 12:00 <strong>慢了 4 小時</strong>；「東快西慢（東加西減）」，時間較慢一定在 0° 的<strong>西邊（西經）</strong>。",
+   2:"120° 對應的是 8 小時時差（8 × 15°），你把題目的 08:00 當成時差 8 小時了！應先算兩地相差 12:00 − 08:00 ＝ 4 小時。",
+   3:"120°W 對應的是慢 8 小時（當地會是 04:00）；題目 08:00 只比 12:00 慢 4 小時，4 × 15° ＝ 60°W。"
+  },
+  steps:[
+   '① <strong>先算時間差與方向：</strong><span class="tz-eq">08:00 − 12:00 ＝ −4 小時（慢 4 小時 → 西邊）</span><span class="tz-why">💡 為什麼知道在西經？地球由西向東轉，「東快西慢」；貨輪時間比格林威治（0°）慢，代表它位在 0° 經線的西側，也就是<strong>西經（W）</strong>。</span>',
+   '② <strong>由時差反推經度：</strong><span class="tz-eq">4 小時 × 15°/小時 ＝ 60° → 西經 60°（60°W）</span><span class="tz-why">💡 為什麼要乘以 15°？因為每差 1 小時對應 15° 經度，相差 4 小時就是距離 0° 經線 60°，加上方向即為 60°W。</span>'
+  ],
+  view:[45,-15]
+ },
+ {
+  title:"⑧ 美國東西岸球賽時差",
+  q:"【會考經典・同半球西經】美國紐約（75°W）於當地晚上 <strong>20:00</strong> 舉行 NBA 總冠軍賽，請問西岸洛杉磯（120°W）的觀眾應在當地幾點看直播？",
+  opts:[
+   "當天 23:00",
+   "當天 17:00",
+   "隔天 01:00",
+   "當天 15:00"
+  ],
+  ansIdx:1,
+  wrongHints:{
+   0:"算出 23:00 是把時差 −3 誤算成 <strong>＋3</strong>！雖然 120 數字比 75 大，但它們都是<strong>西經（W）</strong>，西經度數越大代表越靠西邊，時間反而越慢，所以要減 3。",
+   2:"算出隔天 01:00 是誤加了 5 小時（120°W 與 75°W 相差 45°，45° ÷ 15° ＝ 3 小時，且洛杉磯更西邊應減 3）。",
+   3:"算出 15:00 是時差誤減了 5 小時（120 − 75 ＝ 45°，45° ÷ 15° ＝ 3 小時，20 − 3 ＝ 17:00）。"
+  },
+  steps:[
+   '① <strong>由經度算時差：</strong><span class="tz-eq">(120°W − 75°W) ÷ 15° ＝ 45° ÷ 15° ＝ 3 小時 → −3 小時</span><span class="tz-why">💡 為什麼是 −3 而不是 ＋3？兩地同在西半球（都是西經），西經度數越大代表<strong>越往西邊</strong>！洛杉磯（120°W）在紐約（75°W）的西邊，依「東加西減」要減 3 小時。</span>',
+   '② <strong>加上時差換算洛杉磯時間：</strong><span class="tz-eq">20:00 ＋ (−3h) ＝ 當天 17:00</span><span class="tz-why">💡 為什麼直接減 3？球賽直播是同一瞬間（無飛行時間），把紐約時間加上時差 −3 小時，就能得到洛杉磯當地時間 17:00。</span>'
+  ],
+  view:[98,-36]
+ }
+];
+var curTzIdx=0,tzPicked=null;
+var tzExamBtns=document.getElementById("tzExamBtns");
+function renderTzExam(){
+ var item=TZ_EXAMS[curTzIdx];
+ tzExamBtns.querySelectorAll("button").forEach(function(x,i){x.classList.toggle("on",i===curTzIdx);});
+ document.getElementById("tzExamBox").innerHTML='<div><strong>第 '+(curTzIdx+1)+'／'+TZ_EXAMS.length+' 題：</strong>'+item.q+'</div>';
+ var optsEl=document.getElementById("tzExamOpts");
+ optsEl.innerHTML="";
+ var letters=["A","B","C","D"];
+ item.opts.forEach(function(txt,idx){
+  var b=document.createElement("button");
+  b.textContent="("+letters[idx]+") "+txt;
+  if(tzPicked!==null){
+   b.disabled=true;
+   if(idx===item.ansIdx)b.classList.add("ok");
+   else if(idx===tzPicked)b.classList.add("ng");
+  }
+  b.addEventListener("click",function(){
+   tzPicked=idx;
+   renderTzExam();
+  });
+  optsEl.appendChild(b);
+ });
+ var solEl=document.getElementById("tzExamSol");
+ if(tzPicked!==null){
+  var isOk=(tzPicked===item.ansIdx);
+  solEl.style.display="";
+  var wrongHtml="";
+  if(!isOk&&item.wrongHints&&item.wrongHints[tzPicked]){
+   wrongHtml='<div class="tz-wrong-box"><strong>🔍 你選的 ('+letters[tzPicked]+') 為什麼會錯？</strong><br>'+item.wrongHints[tzPicked]+'</div>';
+  }
+  solEl.innerHTML='<div style="font-weight:800;margin-bottom:5px;color:'+(isOk?"#15803d":"#dc2626")+'">'+(isOk?"✓ 答對了！核對算式與原理：":"✗ 答錯了，先看錯因再對照算式與原理：")+'</div>'+
+   wrongHtml+
+   item.steps.join("")+
+   '<div class="ans">✅ 正解：('+letters[item.ansIdx]+') '+item.opts[item.ansIdx]+'</div>';
+ }else{
+  solEl.style.display="none";
+  solEl.innerHTML="";
+ }
+}
+TZ_EXAMS.forEach(function(item,idx){
+ var b=document.createElement("button");
+ b.textContent=item.title;
+ b.addEventListener("click",function(){
+  curTzIdx=idx;tzPicked=null;
+  renderTzExam();
+  if(item.view)animateRotate(item.view,1.0);
+ });
+ tzExamBtns.appendChild(b);
+});
+document.getElementById("tzPrevBtn").addEventListener("click",function(){
+ curTzIdx=(curTzIdx-1+TZ_EXAMS.length)%TZ_EXAMS.length;tzPicked=null;renderTzExam();
+ if(TZ_EXAMS[curTzIdx].view)animateRotate(TZ_EXAMS[curTzIdx].view,1.0);
+});
+document.getElementById("tzNextBtn").addEventListener("click",function(){
+ curTzIdx=(curTzIdx+1)%TZ_EXAMS.length;tzPicked=null;renderTzExam();
+ if(TZ_EXAMS[curTzIdx].view)animateRotate(TZ_EXAMS[curTzIdx].view,1.0);
+});
+renderTzExam();
+
+/* 01 投影表格點擊 & 02 節氣表格點擊 */
+document.querySelectorAll("#projCompareTbl tr[data-proj]").forEach(function(tr){
+ tr.addEventListener("click",function(){setProjection(tr.dataset.proj,true);});
+});
+document.querySelectorAll("#seasonTbl tr[data-srow]").forEach(function(tr){
+ tr.addEventListener("click",function(){
+  var btn=document.querySelector('#seasonBtns button[data-season="'+tr.dataset.srow+'"]');
+  if(btn)btn.click();
+ });
+});
+
 /* 03 山河與板塊 */
 ["st3Plate","st3Mount","st3River","st3Volcano"].forEach(function(id){document.getElementById(id).addEventListener("change",render);});
 document.querySelectorAll("#st3FocusBtns button").forEach(function(b){
@@ -1424,16 +2188,77 @@ document.querySelectorAll("#st3FocusBtns button").forEach(function(b){
   animateRotate([-p[0],-p[1]],p[2]);
  });
 });
+document.querySelectorAll("#st3SubBtns button").forEach(function(b){
+ b.addEventListener("click",function(){
+  var s=b.dataset.st3sub;
+  document.querySelectorAll("#st3SubBtns button").forEach(function(x){x.classList.toggle("on",x===b);});
+  document.getElementById("st3SubPlates").style.display=(s==="plates"?"":"none");
+  document.getElementById("st3SubMounts").style.display=(s==="mounts"?"":"none");
+  document.getElementById("st3SubRivers").style.display=(s==="rivers"?"":"none");
+  document.getElementById("st3SubVolcs").style.display=(s==="volcs"?"":"none");
+ });
+});
+document.querySelectorAll("#plateTypeTbl tr[data-pfocus]").forEach(function(tr){
+ tr.addEventListener("click",function(){
+  var p=tr.dataset.pfocus.split(",").map(Number);
+  animateRotate([-p[0],-p[1]],p[2]);
+ });
+});
+function fillGeoList(elId,arr,tag,zoom){
+ var box=document.getElementById(elId);if(!box)return;
+ arr.forEach(function(it){
+  var b=document.createElement("button");b.className="edu-item";
+  b.innerHTML='<div class="edu-item-head"><span>'+it[0]+'</span><span class="edu-tag gold">'+tag+'</span></div><div class="edu-item-sub">'+it[3]+'</div>';
+  b.addEventListener("click",function(){
+   animateRotate([-it[1],-it[2]],zoom||1.6);
+   showInfoHtml('<span class="name">'+it[0]+'</span><br>'+it[3]);
+  });
+  box.appendChild(b);
+ });
+}
+fillGeoList("st3MountList",MOUNTAINS,"▲ 山脈",1.6);
+fillGeoList("st3RiverList",RIVERS,"● 河川",1.5);
+fillGeoList("st3VolcList",VOLCANOES,"◆ 火山",2.0);
 
 /* 04 風帶與洋流 */
+document.querySelectorAll("#st4TabBtns button").forEach(function(b){
+ b.addEventListener("click",function(){
+  var tb=b.dataset.st4tab;
+  document.querySelectorAll("#st4TabBtns button").forEach(function(x){x.classList.toggle("on",x===b);});
+  document.getElementById("st4CtrlPane").style.display=(tb==="ctrl"?"":"none");
+  document.getElementById("st4RefPane").style.display=(tb==="ref"?"":"none");
+ });
+});
+(function fillCurrentList(){
+ var box=document.getElementById("st4CurrentList");if(!box)return;
+ CURRENTS.forEach(function(cu){
+  var b=document.createElement("button");b.className="edu-item";
+  var isW=!!cu[1];
+  b.innerHTML='<div class="edu-item-head"><span>'+cu[0]+'</span><span class="edu-tag '+(isW?"warm":"cold")+'">'+(isW?"暖流":"涼流")+(cu[3]?"・"+cu[3]:"")+'</span></div><div class="edu-item-sub">'+(cu[4]||"")+'</div>';
+  b.addEventListener("click",function(){
+   var mid=cu[2][Math.floor(cu[2].length/2)];
+   animateRotate([-mid[0],-mid[1]],1.25);
+   showInfoHtml('<span class="name">'+cu[0]+'</span>（'+(isW?"暖流":"涼流")+(cu[3]?"・"+cu[3]:"")+'）<br>'+(cu[4]||""));
+  });
+  box.appendChild(b);
+ });
+})();
 document.querySelectorAll("#st4ModeBtns button").forEach(function(b){
  b.addEventListener("click",function(){
   state.st4Mode=b.dataset.st4;
   document.querySelectorAll("#st4ModeBtns button").forEach(function(x){x.classList.toggle("on",x===b);});
+  document.getElementById("st4WindFilter").style.display=(state.st4Mode==="current"?"none":"flex");
   render();
  });
 });
-document.getElementById("st4Pressure").addEventListener("change",render);
+document.querySelectorAll("#st4WindFilter button").forEach(function(b){
+ b.addEventListener("click",function(){
+  state.st4WindFilter=b.dataset.wf;
+  document.querySelectorAll("#st4WindFilter button").forEach(function(x){x.classList.toggle("on",x===b);});
+  render();
+ });
+});
+["st4ShowNames","st4Pressure","st4Cells"].forEach(function(id){document.getElementById(id).addEventListener("change",render);});
 document.getElementById("st4PauseBtn").addEventListener("click",function(){
  state.st4Paused=!state.st4Paused;
  this.textContent=state.st4Paused?"繼續流向動畫":"暫停流向動畫";
@@ -1442,7 +2267,46 @@ document.getElementById("st4PauseBtn").addEventListener("click",function(){
 });
 document.getElementById("st4EquatorBtn").addEventListener("click",function(){animateRotate([state.rotate[0],0],1.0);});
 
-/* 05 氣候與聖嬰（剖面圖＋城市氣候圖） */
+/* 05 氣候與聖嬰（剖面圖＋城市氣候圖＋氣候總表） */
+var ZONE_INFO={
+ tropical:{view:[-110,0],title:"🔴 熱帶氣候區（23.5°S ～ 23.5°N）",desc:"最冷月均溫 <strong>≥ 18°C</strong>，終年高溫無冬。依雨量再分為熱帶雨林（&gt;2,000 mm，每月 ≥ 60 mm）、熱帶季風（&gt;1,500 mm，乾濕分明）、熱帶莽原（750–1,500 mm）。"},
+ arid:{view:[-25,-22],title:"🟡 乾燥氣候區（沙漠與草原）",desc:"判定看年雨量：<strong>&lt; 250 mm 為沙漠氣候</strong>（撒哈拉、阿拉伯、澳洲中西部、阿塔卡馬）、<strong>250～500 mm 為草原氣候</strong>（中亞、蒙古）。"},
+ temperate:{view:[-10,-36],title:"🟢 溫帶氣候區（南北緯約 23.5° ～ 45°）",desc:"最冷月 <strong>−3°C ～ 18°C</strong>、最暖月 ≥ 10°C，四季分明。包含溫帶地中海（夏乾冬雨）、溫帶海洋（年溫差 &lt; 15°C、全年有雨）、溫帶季風（夏雨冬乾）。"},
+ cold:{view:[-70,-54],title:"🟦 寒帶／副極地氣候區（南北緯約 45° ～ 66.5°）",desc:"最冷月 <strong>&lt; −3°C</strong>，冬季漫長嚴寒、年溫差極大（常 &gt; 20°C），包含溫帶大陸性與副極地針葉林氣候（西伯利亞、加拿大北部）。"},
+ polar:{view:[-30,-74],title:"❄️ 極地氣候區（南北緯 66.5° ～ 90°）",desc:"最暖月均溫 <strong>&lt; 10°C</strong>（苔原 0～10°C；冰原終年 &lt; 0°C），年降水量 &lt; 250 mm，多為冰雪覆蓋（格陵蘭、南極洲）。"}
+};
+document.querySelectorAll("#st5ZoneBtns button").forEach(function(b){
+ b.addEventListener("click",function(){
+  var z=b.dataset.zone;
+  if(z==="all"){
+   state.st5Zone=null;
+  }else if(z==="none"){
+   state.st5Zone="none";
+   document.getElementById("infoBox").classList.add("hidden");
+  }else if(state.st5Zone===z){
+   state.st5Zone=null;
+  }else{
+   state.st5Zone=z;
+  }
+  document.querySelectorAll("#st5ZoneBtns button").forEach(function(x){
+   x.classList.toggle("on",state.st5Zone?(x.dataset.zone===state.st5Zone):(x.dataset.zone==="all"));
+  });
+  if(state.st5Zone&&ZONE_INFO[state.st5Zone]){
+   var info=ZONE_INFO[state.st5Zone];
+   animateRotate(info.view,1.0);
+   showInfoHtml('<span class="name">'+info.title+'</span><br>'+info.desc);
+  }
+  render();
+ });
+});
+document.querySelectorAll("#st5TabBtns button").forEach(function(b){
+ b.addEventListener("click",function(){
+  var tb=b.dataset.st5tab;
+  document.querySelectorAll("#st5TabBtns button").forEach(function(x){x.classList.toggle("on",x===b);});
+  document.getElementById("st5MainPane").style.display=(tb==="main"?"":"none");
+  document.getElementById("st5RefPane").style.display=(tb==="ref"?"":"none");
+ });
+});
 var ENSO_DESC={
  normal:"<strong>正常年：</strong>信風把暖水吹向西太平洋（印尼／臺灣側），東太平洋（祕魯）有涼水上湧，漁獲豐富，臺灣降雨大致正常。",
  elnino:"<strong>聖嬰年：</strong>信風減弱，暖水往東回流，東太平洋異常變暖。南美西岸暴雨、澳洲與東南亞偏乾；臺灣冬季偏暖、颱風常偏東生成。",
@@ -1485,21 +2349,41 @@ function drawClimateChart(idx){
   var x=28+i*21;
   var bh=(c.p[i]/maxP)*82;
   bars+='<rect x="'+(x-6)+'" y="'+(106-bh)+'" width="12" height="'+bh+'" rx="2" fill="#3b82f6" fill-opacity="0.72"/>';
-  var ty=106-((c.t[i]-0)/35)*82;
+  var ty=106-((c.t[i]-(-10))/45)*82;
   pts+=(i?" L":"M")+x+","+ty;
   labels+='<text x="'+x+'" y="122" font-size="8.5" fill="#64748b" text-anchor="middle">'+(i+1)+'</text>';
  }
+ var sumP=c.p.reduce(function(a,b){return a+b;},0);
+ var avgT=(c.t.reduce(function(a,b){return a+b;},0)/12).toFixed(1);
+ var maxT=Math.max.apply(null,c.t),minT=Math.min.apply(null,c.t),rangeT=(maxT-minT).toFixed(1);
  s.innerHTML=
   '<line x1="20" y1="106" x2="280" y2="106" stroke="#cbd5e1" stroke-width="1"/>'+
   bars+'<path d="'+pts+'" fill="none" stroke="#ea580c" stroke-width="2.2"/>'+labels+
   '<text x="22" y="16" font-size="9.5" fill="#ea580c" font-weight="700">● 均溫(°C)</text>'+
   '<text x="92" y="16" font-size="9.5" fill="#2563eb" font-weight="700">■ 雨量(mm)</text>'+
-  '<text x="278" y="16" font-size="9" fill="#64748b" text-anchor="end">年雨量約 '+c.p.reduce(function(a,b){return a+b;},0)+' mm</text>';
+  '<text x="278" y="16" font-size="9" fill="#64748b" text-anchor="end">年雨量約 '+sumP+' mm</text>';
+ var kpiEl=document.getElementById("climateKpi");
+ if(kpiEl){
+  kpiEl.innerHTML=
+   '<div class="edu-kpi"><b>'+avgT+'°C</b><span>年均溫</span></div>'+
+   '<div class="edu-kpi"><b>'+rangeT+'°C</b><span>年溫差（'+minT+'~'+maxT+'°）</span></div>'+
+   '<div class="edu-kpi"><b>'+sumP+' mm</b><span>年降水量</span></div>';
+ }
+ var noteEl=document.getElementById("climateCityNote");
+ if(noteEl)noteEl.innerHTML=c.note||"";
 }
 citySel.addEventListener("change",function(){var idx=+this.value;drawClimateChart(idx);var c=CLIMATE_CITIES[idx];animateRotate([-c.lon,-c.lat]);});
 drawClimateChart(0);
 
-/* 06 世界人口（各洲長條圖＋前五大） */
+/* 06 世界人口（各洲長條圖＋前十大國＋稠密/稀疏區） */
+document.querySelectorAll("#st6TabBtns button").forEach(function(b){
+ b.addEventListener("click",function(){
+  var tb=b.dataset.st6tab;
+  document.querySelectorAll("#st6TabBtns button").forEach(function(x){x.classList.toggle("on",x===b);});
+  document.getElementById("st6MainPane").style.display=(tb==="main"?"":"none");
+  document.getElementById("st6RefPane").style.display=(tb==="ref"?"":"none");
+ });
+});
 var contPopBars=document.getElementById("contPopBars");
 CONT_POP.forEach(function(cp){
  var d=document.createElement("div");d.className="bar-item";d.style.cursor="pointer";
@@ -1511,12 +2395,43 @@ CONT_POP.forEach(function(cp){
  contPopBars.appendChild(d);
 });
 var topPopList=document.getElementById("topPopList");
-[["印度","India"],["中國","China"],["美國","United States of America"],["印尼","Indonesia"],["巴基斯坦","Pakistan"]].forEach(function(pair){
+[
+ ["1. 印度","India"],["2. 中國","China"],["3. 美國","United States of America"],
+ ["4. 印尼","Indonesia"],["5. 巴基斯坦","Pakistan"],["6. 奈及利亞","Nigeria"],
+ ["7. 巴西","Brazil"],["8. 孟加拉","Bangladesh"],["9. 俄羅斯","Russia"],
+ ["10. 墨西哥","Mexico"],["🇹🇼 臺灣（對照）","Taiwan"]
+].forEach(function(pair){
  var b=document.createElement("button");b.className="clock-row";
  b.innerHTML="<span>"+pair[0]+"</span><b>約 "+fmtPop(POP[pair[1]])+"</b>";
  b.addEventListener("click",function(){var f=countries.filter(function(x){return countryName(x)===pair[1];})[0];if(f)selectCountry(f,d3.geoCentroid(f),true);});
  topPopList.appendChild(b);
 });
+var DENSE_ZONES=[
+ ["東亞（中國東部、日本、臺灣、韓國）",118,32,"季風氣候濕潤、平原肥沃、工商業高度發達，全球人口最密集區之一。"],
+ ["南亞（印度、孟加拉、巴基斯坦）",79,22,"恆河與印度河沖積平原農業歷史悠久，人口成長快速。"],
+ ["西歐（英、法、德、荷、比、義）",6,50,"溫帶海洋性氣候宜人、工業革命發源地、都市化程度高。"],
+ ["北美東岸與五大湖區",-76,39,"海運與內河航運便利、工商金融發達（紐約—華府大都會帶）。"]
+];
+var SPARSE_ZONES=[
+ ["乾燥沙漠區（撒哈拉、阿拉伯、澳洲中西部）",12,23,"副熱帶高壓控制、極度缺水，僅綠洲與尼羅河沿岸有人居住。"],
+ ["高緯極地區（格陵蘭、西伯利亞、南極洲）",-42,72,"終年嚴寒、永凍土與冰層覆蓋，不利農耕與交通。"],
+ ["濕熱雨林區（亞馬孫盆地、剛果盆地）",-62,-3,"終年高溫多雨、林木茂密且蚊蟲疫病多，開發不易。"],
+ ["高寒山地區（青藏高原、安地斯高地）",88,33,"海拔高、空氣稀薄、氣溫低且地形崎嶇，交通困難。"]
+];
+function fillZoneList(elId,arr,tag,cls){
+ var box=document.getElementById(elId);if(!box)return;
+ arr.forEach(function(z){
+  var b=document.createElement("button");b.className="edu-item";
+  b.innerHTML='<div class="edu-item-head"><span>'+z[0]+'</span><span class="edu-tag '+cls+'">'+tag+'</span></div><div class="edu-item-sub">'+z[3]+'</div>';
+  b.addEventListener("click",function(){
+   animateRotate([-z[1],-z[2]],1.35);
+   showInfoHtml('<span class="name">'+z[0]+'</span><br>'+z[3]);
+  });
+  box.appendChild(b);
+ });
+}
+fillZoneList("denseZoneList",DENSE_ZONES,"稠密","warm");
+fillZoneList("sparseZoneList",SPARSE_ZONES,"稀疏","cold");
 
 window.addEventListener("resize",function(){layoutCanvas();if(countries.length)render();});
 })();
