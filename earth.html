@@ -1856,7 +1856,10 @@ document.getElementById("drawerHandle").addEventListener("click",function(){docu
 /* === 站別切換與 02–06 站互動 === */
 function setStation(n){
  state.station=n;
- if(n!==1&&state.compareKey){state.compareKey=null;compareBtns.querySelectorAll("button").forEach(function(b){b.classList.remove("on");});}
+ if(n!==1){
+  if(state.compareKey){state.compareKey=null;compareBtns.querySelectorAll("button").forEach(function(b){b.classList.remove("on");});}
+  var ld=document.getElementById("layerDeform");if(ld&&ld.checked)ld.checked=false;
+ }
  if(n!==6)state.highlightCont=null;
  if(window.innerWidth<=820)document.getElementById("infoBox").classList.add("hidden");
  document.querySelectorAll(".station").forEach(function(b){b.classList.toggle("on",+b.dataset.station===n);});
