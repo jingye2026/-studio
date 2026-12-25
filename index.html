@@ -3,270 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>競業私塾｜專屬您的教育探險家・數學互動站・英文題庫與 AI 作文批改</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;600;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/notebook.css?v=20261217a">
-  <link rel="stylesheet" href="assets/css/studio-tools.css?v=20261217a">
+  <title>競業私塾｜正在前往新站...</title>
+  <link rel="canonical" href="https://jingye-studio.pages.dev/">
+  <meta http-equiv="refresh" content="0; url=https://jingye-studio.pages.dev/">
+  <script>
+    (function () {
+      var targetOrigin = "https://jingye-studio.pages.dev";
+      var path = window.location.pathname || "/";
+      path = path.replace(/^\/-studio(?=\/|$)/i, "");
+      if (!path) path = "/";
+      var dest = targetOrigin + path + (window.location.search || "") + (window.location.hash || "");
+      window.location.replace(dest);
+    })();
+  </script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; background: #f8fafc; color: #0f172a; }
+    .card { text-align: center; padding: 2rem; background: #fff; border-radius: 16px; box-shadow: 0 10px 30px rgba(15, 23, 42, .08); max-width: 420px; }
+    a { display: inline-block; margin-top: 1rem; padding: .75rem 1.5rem; background: #2563eb; color: #fff; text-decoration: none; border-radius: 999px; font-weight: 600; }
+  </style>
 </head>
 <body>
-  <div class="wrap wrap-wide">
-    <div id="topbar-mount"></div>
-
-    <!-- 競業私塾品牌主視覺 + 三大明確入口 -->
-    <section class="sheet jy-hero">
-      <div class="jy-hero-grid">
-        <div class="jy-mascot-wrap">
-          <img class="jy-mascot-img" src="assets/img/detective-fox.png?v=20261211j" alt="競業私塾 教育探險家偵探狐狸">
-        </div>
-
-        <div>
-          <div class="jy-brand-kicker">
-            <span>五人以下小班制</span>
-            <span>｜</span>
-            <span>小六升國一精準評量</span>
-            <span>｜</span>
-            <span>國中三年數學互動站</span>
-          </div>
-
-          <h1 class="jy-brand-title">
-            <span class="jy-gold">競業</span><span class="jy-navy">私塾</span>
-          </h1>
-          <div class="jy-brand-sub">專屬您的教育探險家</div>
-          <p class="jy-brand-desc">
-            把國中數學最容易算錯的規則拆成「一眼看懂」的互動實驗室——先在<strong>免費計算核心區</strong>打穩基本功，再登入私塾學員帳號進攻<strong>解題實戰專區</strong>與會考雷區！
-          </p>
-
-          <div class="stats-row" id="home-stats" style="justify-content:flex-start;margin-top:14px;"></div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px;">
-            <a class="btn btn-sm" href="https://www.facebook.com/profile.php?id=61586266143871&locale=zh_TW" target="_blank" rel="noopener noreferrer"
-               style="background:var(--jy-navy);color:#fff;border-color:var(--jy-navy);">💬 臉書預約試聽評量／聯絡競業私塾 ↗</a>
-            <span id="resume-bar"></span>
-          </div>
-        </div>
-      </div>
-
-      <!-- A.首頁｜各功能入口（分頁導覽，顏色分明） -->
-      <div style="margin-top:22px;padding-top:18px;border-top:1.8px dashed var(--border-soft);">
-        <div style="font-weight:900;font-size:1.05rem;color:var(--jy-navy);margin-bottom:10px;">
-          🏠 A．首頁｜各功能入口
-        </div>
-        <nav aria-label="功能分頁" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
-          <a class="btn btn-sm" href="index.html" style="background:var(--jy-navy);color:#fff;border-color:var(--jy-navy);">🏠 A 首頁</a>
-          <a class="btn btn-sm" href="math.html" style="border-color:#15803d;color:#15803d;">🧮 B 國中數學</a>
-          <a class="btn btn-sm" href="science-calc.html" style="border-color:#0f766e;color:#0f766e;">🔬 C 國中理化計算</a>
-          <a class="btn btn-sm" href="english.html?track=cap" style="border-color:#b58822;color:#b58822;">📘 D 國中會考英文</a>
-          <a class="btn btn-sm" href="english.html?track=gsat" style="border-color:#7c3aed;color:#7c3aed;">🎓 E 高中學測英文</a>
-          <a class="btn btn-sm" href="writing.html" style="border-color:#d94f3d;color:#d94f3d;">✍️ F AI 作文批改</a>
-          <a class="btn btn-sm" href="earth.html" style="border-color:#0284c7;color:#0284c7;">🌍 G 互動地球與洋流</a>
-        </nav>
-        <div class="wayfinder-grid">
-          <div class="wayfinder-card" id="entry-math" style="border-color:#15803d;background:linear-gradient(180deg,var(--surface) 0%,rgba(22,163,74,.14) 100%);">
-            <div class="wf-step">
-              <span style="color:#15803d;">B｜國中數學</span>
-              <span class="zone-pill free">🆓 免費區免登入</span>
-            </div>
-            <h2 class="wf-title">🧮 國中數學</h2>
-            <p class="wf-desc">免費計算核心 14 節：正負數、乘方陷阱、移項、根號、十字交乘；學員解題實戰 8 節：設 x 列式、畢氏定理、相似形、圓形切線、三心與機率。</p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
-              <a class="btn btn-primary btn-sm" href="math.html">免費計算區（14 節）→</a>
-              <a class="btn btn-accent btn-sm" href="math.html?zone=solve">解題實戰（8 節）→</a>
-              <span class="zone-pill locked" id="wf-solve-pill">🔒 解題區需登入</span>
-              <a class="btn btn-sm" href="map.html" style="border-color:#15803d;color:#15803d;">🗺️ 學習地圖</a>
-            </div>
-          </div>
-
-          <div class="wayfinder-card" id="entry-science" style="border-color:#0f766e;background:linear-gradient(180deg,var(--surface) 0%,rgba(13,148,136,.14) 100%);">
-            <div class="wf-step">
-              <span style="color:#0f766e;">C｜國中理化計算</span>
-              <span class="zone-pill free">🆓 免登入</span>
-            </div>
-            <h2 class="wf-title">🔬 國中理化計算</h2>
-            <p class="wf-desc">國二＋國三 23 個計算題型、基礎與中等共 92 題。先寫公式再計算，答錯一步一步看算式，每一步都有「看不懂」說明。</p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
-              <a class="btn btn-primary btn-sm" href="science-calc.html">開始練習 →</a>
-              <a class="btn btn-sm" href="science-calc.html#mistakeBook">我的錯題本</a>
-            </div>
-          </div>
-
-          <div class="wayfinder-card" id="entry-cap" style="border-color:#b58822;background:linear-gradient(180deg,var(--surface) 0%,rgba(181,136,34,.16) 100%);">
-            <div class="wf-step">
-              <span style="color:#b58822;">D｜國中會考英文</span>
-              <span class="zone-pill free">🆓 免登入</span>
-            </div>
-            <h2 class="wf-title">📘 國中會考英文</h2>
-            <p class="wf-desc">111–115 年會考第一大題單題 102 題（含看圖題），提供一般逐題解析與單題計時作答，錯題自動進錯題本。</p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
-              <a class="btn btn-primary btn-sm" href="english.html?track=cap#cap-vocab">國中會考英文單題 →</a>
-              <a class="btn btn-accent btn-sm" href="vocab-timed.html?track=cap">⏱️ 國中英文單題計時 →</a>
-              <a class="btn btn-sm" href="english.html?track=cap#wrongbook">我的錯題本</a>
-            </div>
-          </div>
-
-          <div class="wayfinder-card" id="entry-gsat" style="border-color:#7c3aed;background:linear-gradient(180deg,var(--surface) 0%,rgba(124,58,237,.13) 100%);">
-            <div class="wf-step">
-              <span style="color:#7c3aed;">E｜高中學測英文</span>
-              <span class="zone-pill free">🆓 免登入</span>
-            </div>
-            <h2 class="wf-title">🎓 高中學測英文</h2>
-            <p class="wf-desc">學測英文分三種練法，點下面 a／b／c 直接進：</p>
-            <div style="display:flex;flex-direction:column;gap:8px;margin-top:auto;">
-              <a class="btn btn-sm" href="english.html?track=gsat#vocab" style="justify-content:flex-start;border-color:#7c3aed;color:#7c3aed;">a．學測英文單選（詞彙歷屆＋AI 仿題）→</a>
-              <a class="btn btn-sm" href="english.html?track=gsat#cloze" style="justify-content:flex-start;border-color:#7c3aed;color:#7c3aed;">b．學測英文克漏字（25 篇）→</a>
-              <a class="btn btn-accent btn-sm" href="vocab-timed.html?track=gsat" style="justify-content:flex-start;">c．⏱️ 學測英文單選計時（40／50／60 秒）→</a>
-            </div>
-          </div>
-
-          <div class="wayfinder-card" id="entry-writing" style="border-color:#d94f3d;background:linear-gradient(180deg,var(--surface) 0%,rgba(217,79,61,.11) 100%);">
-            <div class="wf-step">
-              <span style="color:#d94f3d;">F｜AI 批改工具</span>
-              <span class="zone-pill free">🆓 免登入</span>
-            </div>
-            <h2 class="wf-title">✍️ 英文作文與國寫批改</h2>
-            <p class="wf-desc">貼上文字或拍照上傳手寫稿，依大考中心標準取得英文作文 20 分制診斷或國寫知性／感性評分與範文，支援列印與存 PDF。</p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
-              <a class="btn btn-accent btn-sm" href="writing.html">批改英文作文 →</a>
-              <a class="btn btn-sm" href="writing.html#zh">批改國寫</a>
-            </div>
-          </div>
-
-          <div class="wayfinder-card" id="entry-earth" style="border-color:#0284c7;background:linear-gradient(180deg,var(--surface) 0%,rgba(2,132,199,.13) 100%);">
-            <div class="wf-step">
-              <span style="color:#0284c7;">G｜國中地理・地科互動</span>
-              <span class="zone-pill free">🆓 免登入</span>
-            </div>
-            <h2 class="wf-title">🌍 互動地球與風帶洋流</h2>
-            <p class="wf-desc">3D 互動地球與地圖投影實驗室：實際拖轉地球觀察地圖變形、板塊、動態行星風系與表層洋流（暖流／涼流）、氣候與時區。</p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
-              <a class="btn btn-primary btn-sm" href="earth.html">進入互動地球與洋流 →</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- 競業私塾開課科目與教室位置 -->
-    <section class="sheet" id="studio-about">
-      <div class="sheet-head">
-        <span class="section-pill">🏫 關於競業私塾・開課科目與位置</span>
-        <span class="section-sub">每班 5 人以下，把每個孩子看清楚再教</span>
-      </div>
-      <p style="margin:0;color:var(--ink-soft);line-height:1.7;">
-        人數少，老師才有時間逐一確認每位學生的觀念、作業與錯題，進度跟著孩子走，不用跟著大班跑。英文作文與國寫也可先用本站 AI 工具檢核，再帶到課堂討論。
-      </p>
-      <div class="studio-info-grid">
-        <article class="studio-course-card">
-          <span class="studio-course-stage">國小部</span>
-          <h3>國小全科</h3>
-          <p>國語、數學、自然、社會與英文全面陪讀，先把讀書習慣與基礎觀念打穩（每班 5 人以下）。</p>
-        </article>
-        <article class="studio-course-card">
-          <span class="studio-course-stage">國中部</span>
-          <h3>國中全科</h3>
-          <p>配合學校進度複習與預習，段考前加強整理，搭配本站數學互動實驗室與會考題庫逐題弄懂。</p>
-        </article>
-        <article class="studio-course-card">
-          <span class="studio-course-stage">高中部</span>
-          <h3>高中數學</h3>
-          <p>觀念講解配題型練習，針對學測與段考範圍逐步累積解題手感（每班 5 人以下）。</p>
-        </article>
-        <article class="studio-course-card">
-          <span class="studio-course-stage">高中部</span>
-          <h3>高中國文</h3>
-          <p>課文理解、閱讀測驗與國寫練習並進，可先使用本站國寫批改工具自我檢核。</p>
-        </article>
-      </div>
-
-      <div class="studio-visit-box">
-        <div>
-          <div style="font-size:0.86rem;font-weight:800;color:#fde68a;">📍 高雄市・瑞祥高中後門附近</div>
-          <h3>放學走幾步，就到教室</h3>
-          <p style="margin:0;">競業私塾位於瑞祥高中後門一帶，瑞祥的學生放學後步行即可抵達；鄰近學校的學生也方便接送。小班制逐一確認理解、錯題不放過、作文逐篇批改。</p>
-        </div>
-        <div>
-          <div style="font-weight:900;color:#fff;margin-bottom:4px;">招生資訊</div>
-          <ul>
-            <li>國小全科、國中全科</li>
-            <li>高中數學、高中國文</li>
-            <li>每班 5 人以下，額滿為止</li>
-            <li>詳細地址與試聽評量請透過臉書粉專洽詢</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <div id="footer-mount"></div>
+  <div class="card">
+    <h2>競業私塾已搬遷至全新高速站點</h2>
+    <p>正在自動為您導轉至新網址，若未自動跳轉請點擊下方按鈕：</p>
+    <a href="https://jingye-studio.pages.dev/">前往競業私塾新站 →</a>
   </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-  <script src="assets/data/auth-config.js?v=20261211j"></script>
-  <script src="assets/data/catalog.js?v=20261211j"></script>
-  <script src="assets/js/auth.js?v=20261223a"></script>
-  <script src="assets/js/practice-sync.js?v=20261223a"></script>
-  <script src="assets/js/core.js?v=20261211j"></script>
-  <script src="assets/js/tools.js?v=20261211j"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", async () => {
-      if (window.MathAuth && typeof window.MathAuth.init === "function") {
-        await window.MathAuth.init();
-      }
-      window.MathCore.renderTopbar("topbar-mount", { isHome: true, active: "home" });
-      window.MathCore.renderFooter("footer-mount");
-      const units = (window.MATH_CATALOG && window.MATH_CATALOG.units || []).filter((u) => u.ready);
-      const progress = window.MathCore.loadProgress();
-      const visited = units.filter((u) => progress.visited && progress.visited[u.id]).length;
-      document.getElementById("home-stats").innerHTML = `
-        <span class="stat-pill">🧮 國中數學：${units.length} 節</span>
-        <span class="stat-pill">🔬 理化計算：92 題</span>
-        <span class="stat-pill">我的數學進度：${visited} / ${units.length} 節</span>
-      `;
-      const resumeEl = document.getElementById("resume-bar");
-      if (progress.lastUnit) {
-        const lastMeta = window.MathCore.getUnitById(progress.lastUnit);
-        if (lastMeta && lastMeta.ready) {
-          resumeEl.innerHTML = `<a class="btn btn-primary btn-sm" href="unit.html?u=${lastMeta.id}">▶ 繼續上次探險：${lastMeta.code}｜${lastMeta.title} →</a>`;
-        }
-      }
-    });
-  </script>
-<script>
-/* ---------- 用量計數（只記次數與種類，不記個人資料） ---------- */
-(function () {
-  var ENDPOINT = "https://gibwqnsrvbdobbreimxc.supabase.co/functions/v1/ai-tools";
-  function track(kind) {
-    try {
-      fetch(ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "track", kind: kind }),
-        keepalive: true
-      }).catch(function () {});
-    } catch (e) {}
-  }
-  window.JYTrack = track;
-  var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
-  var viewKind = {
-    "": "view_home", "index.html": "view_home", "math.html": "view_math",
-    "science-calc.html": "view_science", "english.html": "view_english",
-    "writing.html": "view_writing", "vocab-timed.html": "view_vocab_timed",
-    "unit.html": "practice_math"
-  }[page];
-  if (viewKind) track(viewKind);
-  var startHooks = {
-    "cap-vocab-start": "practice_cap_vocab", "cap-vocab-again": "practice_cap_vocab",
-    "cap-cloze-start": "practice_cap_cloze", "cap-cloze-again": "practice_cap_cloze",
-    "vocab-past-start": "practice_gsat_vocab", "vocab-again": "practice_gsat_vocab",
-    "cloze-start": "practice_gsat_cloze", "cloze-again": "practice_gsat_cloze"
-  };
-  document.addEventListener("click", function (ev) {
-    var id = ev.target && ev.target.id;
-    if (id && startHooks[id]) track(startHooks[id]);
-    if (id === "startBtn" && page === "science-calc.html") track("practice_science");
-    if (id === "startBtn" && page === "vocab-timed.html") track("practice_vocab_timed");
-  }, true);
-})();
-</script>
 </body>
 </html>
